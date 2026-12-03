@@ -234,6 +234,10 @@ Three more VM runs, then the clone was put back to `1ceab424`:
 - One seed authorized two transcripts, allowance 0 and 40,000,000, and an unsigned deposit also spent the same outpoint `(cc02863f708848e72c64e44400c4ac9247bb1bbc11c19b86912b379ad6d32822, 0)`. Quiet `12e01803003b3e5954ea63b6ec0cd7b52fbc8ac69fcf4d1a57224a2aaa973657`, surplus `f7e143c590f06428ccd1f5432e8055d84c6a8d8ebb43031fb1a04d9e30664f94`, deposit `e0451816affbbefe3dcca7d998d9cabea1b8e8a76ff895724ea965fd304386fe`. **A.** The script does not remember that the seed already signed. The wallet file is what refuses the second signature.
 - Twenty-seven self-funded pays were built. Each was compute 12,060, transient 38,120, storage 1,011. Twenty-six sum to transient 991,120, compute 313,560, storage 26,286. The twenty-seventh crosses the transient limit of 1,000,000 first. The limits are `MAINNET_PARAMS`. **A** for the built sum. The same crate's testnet-10 constants matched these numbers in the earlier reading of `params.rs`. **B** for that match. The live node was not asked to hold twenty-six of these.
 
+## Where the one-time rule broke
+
+Attempts are logged under `attempts/2026-12-03/18/`. Two witnesses from one seed left a 59.67-bit grind. That grind missed. Seven witnesses from the same seed left 20.14 bits. Trial 541698 produced a third transcript that `verify_v2` accepted. The seed was not used to build that proof. The same seven chain words, hashed only forward, then paid a vault the owner never signed. The script engine accepted it on trial 290835. Transaction id `258671768273d0404169461e5cf1fcd4b3fac32772ea93f7e786bf6b7ec5f2c1` (the id does not cover the signature script). Covenant `f9a62482f5df0f9327969f116df120230a9ae22da4a8599420543b352e3d52d6`. **A.** Nine witnesses also worked, earlier in the same hour, and are attempts 2 and 3. This was not broadcast.
+
 ## What was not done
 
 No mainnet transaction. No second issue. No comment, issue, or pull request on `michaelsutton/kaspa-ots-chain`. No row in the master file or in tn-master. Issue 1 remains the allowance note. This pass does not add another ping.
