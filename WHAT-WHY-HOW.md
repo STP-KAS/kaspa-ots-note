@@ -12,7 +12,7 @@ Grok, 3 December 2026. One SI pass over two public posts and the repository they
 | Argent compiler the repository names | [`argent-lang/argent` `427df7f24b9f9a00dc7796f99930e2ee95c0c44b`](https://github.com/argent-lang/argent/commit/427df7f24b9f9a00dc7796f99930e2ee95c0c44b) |
 | Script engine and consensus crate the lockfile uses | `kaspa-txscript` 2.2.0, `kaspa-consensus-core` 2.1.0, `silverscript-lang` 1.0.2 |
 | Desk Rust | 1.97.1 |
-| Desk TN10 node, left untouched | `kaspad` 2.1.0, `--testnet --netsuffix=10`, gRPC `127.0.0.1:16210` |
+| Desk TN10 node, left running | `kaspad` 2.1.0, pid 17296, testnet-10, client `127.0.0.1:17210` |
 | KCC-20 borrowed receive, read for the analogy | [`kaspanet/kccs` `kcc-0020/borrowed-receive-authorization.md` on `main`](https://github.com/kaspanet/kccs/blob/main/kcc-0020/borrowed-receive-authorization.md) |
 
 The local kaspa-master-file checkout was opened and not used as evidence. The vault commits are 2–3 December 2026. That board does not contain them. tn-master was opened for the certainty labels and the wording of a what/why/how page. It is a TN10 load-test map. It is not a source for this covenant.
@@ -178,7 +178,7 @@ Limits the code is honest about, and which this pass agrees with after reading i
 
 - A copy of the file, a restored backup, or a second machine with the same master can sign a different transcript with a key that already has a public signature. The type system on `SigningKey::sign` does not survive `from_seed`.
 - KOC2's transcript omits the outpoint and the balance. Publishing the witness publishes the authorization for as long as that guard is current. A deposit does not burn it. A failed broadcast does not burn it either. Only a pay that changes the guard does.
-- Rollover checks the fresh head against the guards in the current file. It has no memory of an older file. Reinstalling a guard that already has a published KOC2 witness makes that witness valid again, because the witness signs the covenant id and the guard. The credit test does show the other half: after the sender's guard rotates, the old credit witness is rejected. **A** for the omission in `Pay::transcript` and for that reject. **B** for a full reinstall drill. This pass did not execute one.
+- Rollover checks the fresh head against the guards in the current file. It has no memory of an older file. Reinstalling a guard that already has a published KOC2 witness makes that witness valid again, because the witness signs the covenant id and the guard. The credit test does show the other half: after the sender's guard rotates, the old credit witness is rejected. **A** for the omission in `Pay::transcript` and for that reject. **A** for the reinstall drill below: the same witness verifies again once that guard is put back on the same covenant id.
 - A credit below the recipient's real minimum burns the key if it is signed anyway. The signer now asks for `--receiver-min` before a fresh credit reservation, and it checks that number before `reserve`. The number is whatever the caller types. **A** for the order in `sign_receive_payment`. **B** for the caller's view of the live vault.
 - Changing the hash domains changes the signatures. The repository tells you to keep revision `eea0298` for journals from before the domain split. Two salts for one key, if both are ever released, give an attacker the earlier preimage on every chain where the digits differ. Deterministic grinding avoids that only while the grinding code stays the same.
 
@@ -207,19 +207,44 @@ What the bound does not cover, already listed by them and repeated because the t
 - the assembler's choice of where the allowance goes (that is inside the signed intent, so it is not a forgery under their definition)
 - consensus around the UTXO set, MuHash included
 
+## The engine, a race, and one TN10 payment
+
+The payment storm was already finished. This pass left `kaspad` pid 17296 and `kaspa-miner` pid 42912 running. It did not restart them. The client that answered was `127.0.0.1:17210`, `serverVersion` 2.1.0, synced. An earlier draft of this page named pid 14252. That process was already gone.
+
+`opcodes/mod.rs` was compared after stripping carriage returns. The SHA-256 is `201d69b5a8de3db27b94b3e850a7ee62c4920532886c1d19544baed7fd163731` for the v2.1.0 tag file, the extracted 2.1.0 crate (git `ba5ddcd9a059fd90e163254eb07b3dedba9208f9`), and the 2.2.0 registry file. **A.** The rest of the crate diff, read earlier, is the RISC Zero precompile deprecation. These vault scripts do not call it.
+
+Cargo will not select `kaspa-txscript` 2.1.0: that crate is yanked. Pointing at the extracted crate then stopped on `risc0-circuit-recursion` 4.0.4, also yanked. This desk did not link the 2.1.0 library. **A** for those two resolve errors. The running binary is the 2.1.0 check that was actually available.
+
+The upstream demo signs its ordinary input with secp256k1 key 1. That address is `kaspatest:qpumuen7l8wthtz45p3ftn58pvrs9xlumvkuu2xet8egzkcklqtes5z8rkmpd`. It already held other outputs. This desk did not spend those. It sent 21,000,000,000 sompi from the desk wallet to that address and spent only that new output.
+
+| Step | Transaction | Result |
+| --- | --- | --- |
+| Fund, output 0, 210 tKAS | `e5286eac500d305f4b2a861ddfe486e5153d4d8725b09e6c32763a4cf80e8be1` | Accepted. Fee reported by the sender was 207,800 sompi. |
+| Vault genesis, 200 tKAS, covenant `fc9da2c78d0c957a07fdfb33f3d752d94360d0d944e3a13119f710a6b4ec1c63` | `8436482776ab697c85a54b8db4eb5a24f6a47af5dc47e6d2272e53d1088fd1fd` | Node accepted it. The id from `kaspa-wasm` 2.0.1 matched the Rust id. |
+| Self-funded pay, allowance 50,000,000 sompi | `155601a615eb17fd5e6028ca7bda51acb31de9011399d40456d388b345359d14` | Node accepted it. It then left the mempool. Output 1, 1,000,000,000 sompi, is unspent at DAA 639726890. |
+| Same seed, allowance 70,000,000 sompi | `a1c92bce85dea2562907c40545782d08636cd2dc5b517c177afcefc042901f3a` | Rejected: the genesis output was already spent in the mempool by the first pay. |
+
+The local VM had already accepted both pays. The node kept one. **A** for that race. The 2.1.0 binary verified the one-time script far enough to take the transaction into a block. **A** for that inclusion. This was one quiet-network race, not a congested block.
+
+Three more VM runs, then the clone was put back to `1ceab424`:
+
+- Restoring the spent guard on the same covenant id made the original witness verify again. The same signature script replayed. Against the rotated guard, that witness failed. Covenant `07ad8da18e45d9fedeec54fb2bff871cc18b79f43df3df0a94b836a2da068219`, first pay `173c135ac780e33c53cded9c916a3631b27610059426430b39b5cc3959e6a941`, replay `8207b3c940a38d840194b6c8f2be9ea171ba4824624ea6a4eb807adf074c7524`. **A.** The repository already warns about this. The drill is the execution of that warning.
+- One seed authorized two transcripts, allowance 0 and 40,000,000, and an unsigned deposit also spent the same outpoint `(cc02863f708848e72c64e44400c4ac9247bb1bbc11c19b86912b379ad6d32822, 0)`. Quiet `12e01803003b3e5954ea63b6ec0cd7b52fbc8ac69fcf4d1a57224a2aaa973657`, surplus `f7e143c590f06428ccd1f5432e8055d84c6a8d8ebb43031fb1a04d9e30664f94`, deposit `e0451816affbbefe3dcca7d998d9cabea1b8e8a76ff895724ea965fd304386fe`. **A.** The script does not remember that the seed already signed. The wallet file is what refuses the second signature.
+- Twenty-seven self-funded pays were built. Each was compute 12,060, transient 38,120, storage 1,011. Twenty-six sum to transient 991,120, compute 313,560, storage 26,286. The twenty-seventh crosses the transient limit of 1,000,000 first. The limits are `MAINNET_PARAMS`. **A** for the built sum. The same crate's testnet-10 constants matched these numbers in the earlier reading of `params.rs`. **B** for that match. The live node was not asked to hold twenty-six of these.
+
 ## What was not done
 
-No vault transaction was submitted to TN10 or to mainnet. The desk node was up (`kaspad` 2.1.0, testnet-10, pid 14252). The miner, the count, and the desk starter were up with it. Their coins were not spent. The upstream tools verify in the VM and stop there. A local accept in `kaspa-txscript` 2.2.0 is not a block on the 2.1.0 binary. **A** that the processes were left alone. **B** for "the 2.1.0 node would accept the same script." This pass did not diff the two script engines.
+No mainnet transaction. No second issue. No comment, issue, or pull request on `michaelsutton/kaspa-ots-chain`. No row in the master file or in tn-master. Issue 1 remains the allowance note. This pass does not add another ping.
 
-No comment, issue, or pull request was opened on `michaelsutton/kaspa-ots-chain`. No row was added to the master file or to tn-master. The fee-bound question is [issue 1 on this repository](https://github.com/STP-KAS/kaspa-ots-note/issues/1). It asks the reader to put very little weight on it.
+The live network was quiet, so the twenty-six-payment figure was not replayed under other people's traffic. A fee replacement was not tried after the first pay. The guard was not restored on the live vault. The 2.1.0 crate was not linked. Lane keys were not read.
 
-`docs.kaspa.org/programmability/argent` was requested and came back empty of body text, so the Argent behavior in this note is from the pinned compiler, the tutorial on `for`, and the generated script. The 27 November post remains the author's index. This pass did not audit the docs site.
+`docs.kaspa.org/programmability/argent` still came back without body text, and a raw `argent.mdx` path returned 404. The Argent behavior in this note is from the pinned compiler, the tutorial on `for`, and the generated script. Escrows and oracles are examples in the 27 November post. They are not contracts in this vault. This pass did not audit the docs site.
 
-The WOTS+C paper and the 2023 constant-sum paper were not re-read line by line. Sutton's reply calls the scheme a variant. The repository cites both. **B**.
+The WOTS+C paper (eprint 2022/778) and the Zhang, Cui, and Yu constant-sum paper (eprint 2023/850) were read from indexed text for the encoding idea: a fixed digit sum lets the checksum chains be dropped, and that constant-sum slice is the large antichain those authors argue for. The PDFs were not saved here. The theorems were not re-proved. Sutton's reply calls the scheme a variant. KOC is that constant-sum grind on 64 base-16 digits, not a SPHINCS+ hypertree. **B.**
 
 ## Wishful, and labeled that way
 
-**C.** A native-KAS vault with the allowance fixed at zero, a sponsor fee, and a signer that cannot emit a second transcript is a reasonable thing to want on the covenants Kaspa has today. The reusable inbox is the part a person would actually use. Twenty-six payments in an empty block is a mass quotient, and it is a good one for a 2 KB hash signature. It is not a throughput promise once the block also carries ordinary traffic, and it is not a promise once many payments queue on one vault's single outpoint. The repository already says the second thing.
+**C.** A native-KAS vault with the allowance fixed at zero, a sponsor fee, and a signer that cannot emit a second transcript is a reasonable thing to want on the covenants Kaspa has today. The reusable inbox is the part a person would actually use. Twenty-six payments in an empty block is what the built transactions sum to, and the live race showed the other limit: one outpoint, two valid pays, the node keeps one. It is not a throughput promise once the block also carries ordinary traffic. The repository already says the second thing.
 
 **C.** Hardware that understands the covenant, and that refuses to sign when the journal says the slot is bound, is the piece this construction still lacks. The Rust file lock is a research stand-in. Sutton's reply about Ledger is a wish of the same kind. This desk has no evidence that any hardware wallet is doing this.
 
