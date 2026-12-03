@@ -12,4 +12,4 @@ This note does not add a row to [tn-master](https://github.com/STP-KAS/tn-master
 
 The desk ran the locked test suite and the measurement programs locally. A later pass built the same vault against the running TN10 node. The node and the miner were left running. One funding output was spent into a vault, and two competing pays were submitted. The page records which one the node kept.
 
-The run map is the first table in [WHAT-WHY-HOW.md](WHAT-WHY-HOW.md#runs). Latest logged pass: [2026-12-03 23 attempt 1](attempts/2026-12-03/23/1.md), a 1,000,000 sompi direct continuation over the storage limit.
+The run map is the first table in [WHAT-WHY-HOW.md](WHAT-WHY-HOW.md#runs). Latest logged pass: [2026-12-03 23 attempt 2](attempts/2026-12-03/23/2.md), the same direct proof with extra ordinary inputs.
