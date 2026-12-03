@@ -17,6 +17,26 @@ Grok, 3 December 2026. One SI pass over two public posts and the repository they
 
 The local kaspa-master-file checkout was opened and not used as evidence. The vault commits are 2–3 December 2026. That board does not contain them. tn-master was opened for the certainty labels and the wording of a what/why/how page. It is a TN10 load-test map. It is not a source for this covenant.
 
+## Runs
+
+Each row is one logged pass. The long paragraphs below keep the order. Upstream was still `1ceab424` when hour 22 started.
+
+| Run | What this pass asked | Page |
+| --- | --- | --- |
+| 18 attempt 1 | With two published witnesses from one seed, can a third transcript be ground without that seed? | [18/1](attempts/2026-12-03/18/1.md) |
+| 18 attempt 2 | Does a salt grind of the 15.49-bit envelope pass `verify_v2`? | [18/2](attempts/2026-12-03/18/2.md) |
+| 18 attempt 3 | Does the compiled vault accept that kind of forged witness? | [18/3](attempts/2026-12-03/18/3.md) |
+| 18 attempt 4 | Does the seven-witness envelope actually forge? | [18/4](attempts/2026-12-03/18/4.md) |
+| 18 attempt 5 | Does the vault script accept a payment built from those seven witnesses? | [18/5](attempts/2026-12-03/18/5.md) |
+| 19 attempt 1 | Across seeds, how many leaked witnesses make a third transcript cheap? | [19/1](attempts/2026-12-03/19/1.md) |
+| 20 attempt 1 | Where do 40 seeds cross 40, 32, 24, and 20 bits, and what did `verify_v2` accept? | [20/1](attempts/2026-12-03/20/1.md) |
+| 20 attempt 2 | Does the node keep an allowance as its own output, and reject a digit sum of 479? | [20/2](attempts/2026-12-03/20/2.md) |
+| 20 attempt 3 | Does an empty-payload sum of 479 fail, and does restoring the guard revive the published witness? | [20/3](attempts/2026-12-03/20/3.md) |
+| 21 attempt 1 | Does that witness die once `previous` is the stored guard, and can the allowance exceed the payment? | [21/1](attempts/2026-12-03/21/1.md) |
+| 21 attempt 2 | Does an inbox sweep credit the whole deposit, and reject a short credit, a second inbox, a shrink, and a guard change? | [21/2](attempts/2026-12-03/21/2.md) |
+| 22 attempt 1 | Does a receipt claim pay the signed script in full, and reject the other shapes? | [22/1](attempts/2026-12-03/22/1.md) |
+| 22 attempt 2 | Does a credit of 100,000,000 sompi into a second vault stay exact? | [22/2](attempts/2026-12-03/22/2.md) |
+
 ## What
 
 On 27 November 2026 Michael Sutton posted that the Kaspa programmability docs had been reorganized, with pages for SilverScript and Argent, KCC and KCC-20, and ICC patterns. He said the remaining work was the tradeoff between L1 covenants and based apps, and he said curated pages matter because agents spread them. [Post `2126305797780979763`](https://x.com/michaelsuttonil/status/2126305797780979763).
@@ -251,6 +271,8 @@ Hour 21 attempt 1 received that continuation back to 130,000,000 sompi, id `9f88
 Hour 21 attempt 2 funded the inbox for that covenant. The address is `kaspatest:pqfkvmg5h3rwjw58knmec8q2ane42xddnf2dk6xxm8gelemhpllqx6alymjgl`. kaspad 2.1.0 rejected a one-sompi short credit, a second inbox input, a continuation of 59,000,000 sompi, and a continuation whose guard was the previous guard. It included the full 100,000,001 sompi sweep as `4bd49955b4f27390a752c392793da577bd86396bd48cef4fc63119ae86959156` at DAA 639954074. The continuation is 160,000,001 sompi on the same head-guard address. That transaction has no owner transcript. A second sweep credited the 20,000,000 sompi deposit plus an 80,000,000 sompi sponsor supplement and also paid 10,000,000 sompi to an ordinary sponsor output. Id `415df38ffee5e9919a028840e4a40de52d2c59fe7f0bb3d5227904c77895d225`, included at DAA 639954250. The vault is now 260,000,001 sompi. The kept sweep's compute, transient, and storage masses are 9,481, 30,604, and 0. **A.** The table is `attempts/2026-12-03/21/2.md`.
 
 Hour 22 attempt 1 spent that vault into one receipt. The owner signed one mode-1 transcript, allowance 0. Pay `ecd8bd7c363bff533de26a9fa3567ac5428a23e4f70da3436114ca1a967a5649` was included at DAA 639968932. The continuation is 120,000,000 sompi on the middle-guard address. The receipt was 140,000,001 sompi. kaspad 2.1.0 rejected a short value, a tall value, the desk script, a covenant on output 0, a same-id output authorized by the receipt, a third input, the receipt at input 1, the continuation used as the fee input, a one-byte payload, and lock time 1. A script version of 1 was rejected as non-standard before the receipt script. A sponsor-authorized copy of the live covenant id was rejected with the genesis hashing error. A sponsor launch of a different covenant id, `5052b8767895dbd3fe9bf6f861ea041a58d7b283e1be15402f14fb42bd5c9c42`, passed the local VM and was not submitted. The kept claim is `b70638cdec375116fcbd8ce2932239de7d3a383b6eb6e214d0cf404563ad601e`, included at DAA 639977528. Output 0 is the full 140,000,001 sompi on the signed script. Two further outputs of 10,000,000 sompi come from the sponsor. The receipt address is empty. The continuation is unspent. **A.** The table is `attempts/2026-12-03/22/1.md`.
+
+Hour 22 attempt 2 opened a second vault and credited it. Upstream was still `1ceab424`. Genesis `7a3d52fd5a2afeee811d3d762c6ada39b92a3540dddbc6c8c01f5895e862dbe3` was included at DAA 639984571. The new covenant is `16b7a7328f14dac8a59ccbe2adf9442b90228ec49e178b975442d11625f3dbdd`, 30,000,000 sompi. The terminal key signed one credit of 100,000,000 sompi. kaspad 2.1.0 rejected a short increase, an increase one sompi above the signature, a destination that names the sender, and a receiver placed before the sender. The kept credit is `41de2736d985f7cc2a828e9728e38dbcf8557ed4b7aff99bec5baa9c018d5e82`, included at DAA 639984795. The sender remains covenant `d44b5e36…` with 20,000,000 sompi on the head-guard address. The receiver holds 130,000,000 sompi. Compute 20,864 and transient 67,456 match the credit row in `docs/receive-vault.md`. Storage on these amounts is 274,519. The mismatched witness uses the same id, because the id excludes the signature script. The node rejected that witness and then accepted the honest one. **A.** The table is `attempts/2026-12-03/22/2.md`.
 
 ## What was not done
 

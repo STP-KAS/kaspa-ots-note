@@ -11,3 +11,5 @@ Michael Sutton asked for eyes on the security note, the Argent scripts, and the 
 This note does not add a row to [tn-master](https://github.com/STP-KAS/tn-master) or to [kaspa-master-file](https://github.com/STP-KAS/kaspa-master-file). It does not open an issue, a pull request, or a comment on the upstream repository. A later pass on the same page tries one Argent line that makes the KOC2 allowance a minimum fee, then puts the clone back. The question is [issue 1](https://github.com/STP-KAS/kaspa-ots-note/issues/1) on this repository. It is not an upstream report. A tweet is not a pin. An SI model is not a referee.
 
 The desk ran the locked test suite and the measurement programs locally. A later pass built the same vault against the running TN10 node. The node and the miner were left running. One funding output was spent into a vault, and two competing pays were submitted. The page records which one the node kept.
+
+The run map is the first table in [WHAT-WHY-HOW.md](WHAT-WHY-HOW.md#runs). Latest logged pass: [2026-12-03 22 attempt 2](attempts/2026-12-03/22/2.md), a vault-to-vault credit.
