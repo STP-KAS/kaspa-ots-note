@@ -238,6 +238,8 @@ Three more VM runs, then the clone was put back to `1ceab424`:
 
 Attempts are logged under `attempts/2026-12-03/18/`. Two witnesses from one seed left a 59.67-bit grind. That grind missed. Seven witnesses from the same seed left 20.14 bits. Trial 541698 produced a third transcript that `verify_v2` accepted. The seed was not used to build that proof. The same seven chain words, hashed only forward, then paid a vault the owner never signed. The script engine accepted it on trial 290835. Transaction id `258671768273d0404169461e5cf1fcd4b3fac32772ea93f7e786bf6b7ec5f2c1` (the id does not cover the signature script). Covenant `f9a62482f5df0f9327969f116df120230a9ae22da4a8599420543b352e3d52d6`. **A.** Nine witnesses also worked, earlier in the same hour, and are attempts 2 and 3. This was not broadcast.
 
+Hour 19 attempt 1 measured the same prefix envelope on 40 seeds, eight signatures each. The transcripts append the seed hex, so they are not the hour-18 strings. One signature stayed at 256 bits on all 40. The cheapest five-signature prefix was 19.88 bits, on seed `0x06` repeated. The cheapest four-signature prefix was 24.09 bits. The table is `attempts/2026-12-03/19/1.md`. That attempt did not grind a salt. **A.**
+
 ## What was not done
 
 No mainnet transaction. No second issue. No comment, issue, or pull request on `michaelsutton/kaspa-ots-chain`. No row in the master file or in tn-master. Issue 1 remains the allowance note. This pass does not add another ping.
