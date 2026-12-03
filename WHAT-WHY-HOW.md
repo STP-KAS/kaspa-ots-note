@@ -226,6 +226,8 @@ The upstream demo signs its ordinary input with secp256k1 key 1. That address is
 
 The local VM had already accepted both pays. The node kept one. **A** for that race. The 2.1.0 binary verified the one-time script far enough to take the transaction into a block. **A** for that inclusion. This was one quiet-network race, not a congested block.
 
+The successor on that live pay is the repeated byte `0x53`, not a key this desk can sign. The continuation, 18,950,000,000 sompi, stays in the vault. The ordinary 1,000,000,000 sompi is back on the public key-1 address. It was already mature when this desk looked (virtual DAA 639730122, output DAA 639726890, user maturity 100). A return through `createTransactions` answered "Insufficient funds" and was left there. The other outputs on that address were not touched.
+
 Three more VM runs, then the clone was put back to `1ceab424`:
 
 - Restoring the spent guard on the same covenant id made the original witness verify again. The same signature script replayed. Against the rotated guard, that witness failed. Covenant `07ad8da18e45d9fedeec54fb2bff871cc18b79f43df3df0a94b836a2da068219`, first pay `173c135ac780e33c53cded9c916a3631b27610059426430b39b5cc3959e6a941`, replay `8207b3c940a38d840194b6c8f2be9ea171ba4824624ea6a4eb807adf074c7524`. **A.** The repository already warns about this. The drill is the execution of that warning.
