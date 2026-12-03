@@ -246,6 +246,8 @@ Hour 20 attempt 2 submitted three transactions to the running TN10 node, kaspad 
 
 Hour 20 attempt 3 ran on that same covenant. An empty-payload witness with digit sum 479, id `eff8d479cafb9396b83c291823307e220f89f5f1f8e85a9e27cb455de6d382a3`, was rejected: `script ran, but verification failed`. The terminal key reinstalled the original guard, an unsigned receive restored the 130,000,000 sompi balance, and the hour-20 witness was accepted again as `9a938578646ba1456e3ba23cec8472ac6f08d87eed5fa4944c56e629b679db14`, included at DAA 639925110. Its continuation script matches the original output. **A.** `docs/wallet.md` already says that restoring a guard revives a published witness. The replay is the original transcript. The table is `attempts/2026-12-03/20/3.md`.
 
+Hour 21 attempt 1 received that continuation back to 130,000,000 sompi, id `9f886a152da1827873c95155a035fc92716e3bf7a3fe41c9152e5c3fc03fbd2a`, included at DAA 639929247. The same hour-20 witness then failed: `previous` is now the stored guard, and `pay` requires those two words to differ. Id `c0462b60b7488dcf098e1bdb304858e91ba6a14edfa74e756f31e01738d6ef36`. A terminal-key pay with payment 20,000,000 and allowance 50,000,000 was included at DAA 639929482 as `b75e13e34c3a41b1647947c2e1a3a63848955d1ac5e1a0809a5a73d5704922f4`. The allowance is its own output. The fee is the sponsor. **A.** The table is `attempts/2026-12-03/21/1.md`.
+
 ## What was not done
 
 No mainnet transaction. No second issue. No comment, issue, or pull request on `michaelsutton/kaspa-ots-chain`. No row in the master file or in tn-master. Issue 1 remains the allowance note. This pass does not add another ping.
