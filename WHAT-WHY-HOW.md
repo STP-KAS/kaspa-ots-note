@@ -211,7 +211,7 @@ What the bound does not cover, already listed by them and repeated because the t
 
 No vault transaction was submitted to TN10 or to mainnet. The desk node was up (`kaspad` 2.1.0, testnet-10, pid 14252). The miner, the count, and the desk starter were up with it. Their coins were not spent. The upstream tools verify in the VM and stop there. A local accept in `kaspa-txscript` 2.2.0 is not a block on the 2.1.0 binary. **A** that the processes were left alone. **B** for "the 2.1.0 node would accept the same script." This pass did not diff the two script engines.
 
-No comment, issue, or pull request was opened on `michaelsutton/kaspa-ots-chain`. No row was added to the master file or to tn-master. A question about the fee bound is on this note's own issue list. It asks the reader to put very little weight on it.
+No comment, issue, or pull request was opened on `michaelsutton/kaspa-ots-chain`. No row was added to the master file or to tn-master. The fee-bound question is [issue 1 on this repository](https://github.com/STP-KAS/kaspa-ots-note/issues/1). It asks the reader to put very little weight on it.
 
 `docs.kaspa.org/programmability/argent` was requested and came back empty of body text, so the Argent behavior in this note is from the pinned compiler, the tutorial on `for`, and the generated script. The 27 November post remains the author's index. This pass did not audit the docs site.
 
