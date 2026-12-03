@@ -1,0 +1,21 @@
+// Local probe, 3 Dec 2026. Not part of michaelsutton/kaspa-ots-chain.
+// Inserted into contracts/receive_vault.ag at 1ceab424, immediately after
+// `require(self.value - next.value - amount == allowance);` inside Vault.pay.
+// Argent 427df7f lowered these lines into build/receive-vault/sil/Vault.sil
+// unchanged, apart from the compiler's own names on the older equation.
+// The checkout was restored to 1ceab424 afterward.
+// Eight is an unroll cap for this experiment, not a consensus limit.
+
+require(tx.inputs.length >= 1);
+require(tx.inputs.length <= 8);
+require(tx.outputs.length >= 1);
+require(tx.outputs.length <= 8);
+int in_total = 0;
+for (k, 0, tx.inputs.length, 8) {
+    in_total = in_total + tx.inputs[k].value;
+}
+int out_total = 0;
+for (j, 0, tx.outputs.length, 8) {
+    out_total = out_total + tx.outputs[j].value;
+}
+require(in_total - out_total >= allowance);

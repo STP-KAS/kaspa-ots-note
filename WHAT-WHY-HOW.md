@@ -106,7 +106,59 @@ Direct mode was the mode in the probe. Receipt and Credit use the same equation 
 
 KOC1 does not have this spare amount. It requires one input and two outputs, and the transcript covers both output values (`contracts/chain_vault.ag`, `docs/spend.md`). **A** for that reading.
 
-A practical rule, and it is only a rule this desk would use: set the allowance to 0 and let a sponsor pay the fee with their own input. The upstream fee-bump test already shows that shape. It passed here. The sponsor's own signature changes when the fee changes. The vault witness does not. **A.**
+A practical rule, and it is only a rule this desk would use: set the allowance to 0 and let a sponsor pay the fee with their own input. The upstream fee-bump test already shows that shape. It passed here. The sponsor's own signature changes when the fee changes. The vault witness does not. **A.** The next section is the other setting, tried as a script and then removed.
+
+## A fee bound, tried in the VM
+
+The section above is the contract as published. This section is a different contract. It was compiled, run in the local VM, and deleted. The clone is `1ceab424` again.
+
+`docs/receive-wallet.md` says the assembler may put the allowance on a fee or on another output. The short post says someone else can sponsor the payment or bump the fee with their own funds. This desk asked the script to treat the signed allowance as a minimum fee. That is one reading of the short sentence.
+
+On the unmodified script, two Direct builds shared one vault signature script. The allowance was 40,000,000 sompi. The honest build has one input and a fee of 40,000,000. The other build pays those 40,000,000 sompi to an extra ordinary output and leaves a fee of 0. The VM accepted both. That transaction has no second signature. **A.**
+
+A fee of 0 can sit under the relay floor. The same harness, still on the unmodified script, accepted a shape above the floor this program prints for the self-funded fixture, about 2,000,000 sompi. An added input of 5,000,000 sompi pays the fee. The extra output still receives the full 40,000,000. The vault signature script matches the honest one-input witness. Whoever supplies that input keeps 35,000,000 sompi. **A.**
+
+The added lines are in [probe/fee-bound.ag](probe/fee-bound.ag). Argent `427df7f` lowered them into `pay`, after the existing allowance equation:
+
+```text
+require(tx.inputs.length >= 1);
+require(tx.inputs.length <= 8);
+require(tx.outputs.length >= 1);
+require(tx.outputs.length <= 8);
+int in_total = 0;
+for (k, 0, tx.inputs.length, 8) {
+    in_total = in_total + tx.inputs[k].value;
+}
+int out_total = 0;
+for (j, 0, tx.outputs.length, 8) {
+    out_total = out_total + tx.outputs[j].value;
+}
+require(in_total - out_total >= allowance);
+```
+
+The last line is the idea. The loops are there because a SilverScript `for` needs a compile-time unroll cap. Eight is the cap this probe used.
+
+With that script, same engine, still not broadcast:
+
+- The fee-0 redirect failed: `input 0 script failed: script ran, but verification failed`. The honest one-input payment still verified, with the fee equal to the allowance.
+- The 5,000,000 sompi fee with a 40,000,000 sompi side output failed in the script. The error text contains `script ran, but verification failed`.
+- A sponsored build with an allowance of 80,000,000 and the sponsor's own fee left at 50,000,000 failed: `input 1 script failed: script ran, but verification failed`. The honest build of that same intent verified. Its fee was 130,000,000 sompi.
+- The upstream bump of a zero allowance, from 50,000,000 to 100,000,000, still verified. The vault witness stayed the same.
+- The published scenario still verified: the top-up, the same proof after a deposit, two vaults in one transaction, the receipt claim, the credit, and the self-paid direct payment. Eight tests passed. The checked-in SilverScript comparison was skipped, because this copy is not the file in the repository.
+
+**A** for those runs. The functions are in [probe/fee-bound-tests.rs](probe/fee-bound-tests.rs).
+
+A flat extraction still verifies. The assembler pays a fee equal to the allowance from their own input and takes the allowance as an ordinary output. The vault signature script matches the honest witness. The recorded fee was 40,000,000 and the recorded side output was 40,000,000. Profit on that input is zero. The owner still loses the debit they signed. **A** for the run. **C** for whether anyone wants the line. Where the long page is the specification, an allowance of zero remains the setting that matches the code people can clone today.
+
+The earlier sponsor probe, allowance 40,000,000 and sponsor fee 50,000,000, already had a fee above the allowance. This pass did not rebuild that exact transaction on the patched script. The line compares the fee with the allowance, so a fee that is already large enough still satisfies it. **B.**
+
+The probe costs space. The redeem script grew from 7,073 bytes to 7,534. On the self-funded fixture, transient mass grew from 38,120 to 39,964, and the empty-block quotient on that fixture went from 26 to 25. The receipt claim stayed 135 bytes. **A** for those prints. `OpAdd` in `kaspa-txscript` 2.2.0 rejects a sum outside the signed 64-bit range. The cap of 8 does not change that. **A** for the opcode. **B** for never feeding the sum a huge input.
+
+Receipt and Credit were not given their own redirect. The new lines sit above the mode branches, and the scenario's receipt and credit, with a zero allowance, still verified. **B** for a nonzero allowance in those two modes.
+
+Escrows and oracles are examples in the 27 November post. The pinned Argent notes this desk searched describe consumes, emits, observes, and spawns. They do not contain an escrow chapter or an oracle chapter. The contracts in this repository are the vault, the receipt, and the inbox. The receipt is a one-shot claim of its full value to one committed script, and the upstream tests reject a diversion. This pass did not write a second program. The only Argent added here is the fee bound, and it is not in `1ceab424`.
+
+The sum rule, as arithmetic. Sixty-four digits from 0 to 15 have to sum to 480. Two different vectors with that same sum cannot have every digit of the second at least as large as the first. The sums would then force the vectors to be equal, so some digit is smaller. The verifier only hashes forward, and hashing forward only makes a digit larger. A smaller digit needs a preimage. Two digits that must sum to 15 show the shape: an opening of (7, 8) does not hash forward to (8, 7). That is a reading of `contracts/ots.ag` and `src/ots.rs`. It is why one released signature does not open a second digest, if the hash does not invert and the digests do not collide. It is not a re-proof of WOTS+C, and it is not the 960-term bound. **B.**
 
 ## One-time keys
 
@@ -159,7 +211,7 @@ What the bound does not cover, already listed by them and repeated because the t
 
 No vault transaction was submitted to TN10 or to mainnet. The desk node was up (`kaspad` 2.1.0, testnet-10, pid 14252). The miner, the count, and the desk starter were up with it. Their coins were not spent. The upstream tools verify in the VM and stop there. A local accept in `kaspa-txscript` 2.2.0 is not a block on the 2.1.0 binary. **A** that the processes were left alone. **B** for "the 2.1.0 node would accept the same script." This pass did not diff the two script engines.
 
-No comment, issue, or pull request was opened on `michaelsutton/kaspa-ots-chain`. No row was added to the master file or to tn-master.
+No comment, issue, or pull request was opened on `michaelsutton/kaspa-ots-chain`. No row was added to the master file or to tn-master. A question about the fee bound is on this note's own issue list. It asks the reader to put very little weight on it.
 
 `docs.kaspa.org/programmability/argent` was requested and came back empty of body text, so the Argent behavior in this note is from the pinned compiler, the tutorial on `for`, and the generated script. The 27 November post remains the author's index. This pass did not audit the docs site.
 
@@ -175,6 +227,8 @@ The WOTS+C paper and the 2023 constant-sum paper were not re-read line by line. 
 
 **C.** If one sentence from this note is useful to the people who audit the scripts, the sentence is: the allowance is spendable by the assembler, so the safe experimental setting is zero, with the fee on a sponsor input. That is a reading of a prototype. It is not a standard, and it is not the truth.
 
+**C.** The fee bound is a wish about a short sentence. It asks the allowance to be a minimum fee. The longer page already tells the assembler that the allowance may go elsewhere, and the code does that. This desk does not know which sentence is the one the author wants. The measured cost on the self-funded fixture is one of those 26 empty-block slots, and a transaction with more than eight inputs or outputs fails the probe's cap.
+
 ## Sources
 
 Posts:
@@ -189,7 +243,7 @@ Posts:
 
 Repository files at `1ceab424`: `README.md`, `docs/cryptography.md`, `docs/spend.md`, `docs/receive-vault.md`, `docs/receive-wallet.md`, `docs/wallet.md`, `docs/deposit-inbox.md`, `docs/measurements.md`, `contracts/ots.ag`, `contracts/chain_vault.ag`, `contracts/receive_vault.ag`, `contracts/deposit_inbox.ag`, `src/ots.rs`, `src/advanced.rs`, `src/bin/chain-wallet.rs`, `src/bin/receive-vault.rs`.
 
-Other files opened for this pass: `kaspa-txscript` 2.2.0 `standard.rs` (P2SH is unkeyed BLAKE2b), `kaspa-hashes` 2.1.1 `hashers.rs` (CovenantID, TransactionID, TransactionV1Id), `kaspa-consensus-core` 2.1.0 `params.rs` (mass limits and the 250,000-byte signature-script cap, mainnet and testnet-10), Silverscript `for`-loop tutorial, KCC-20 borrowed-receive authorization.
+Other files opened for this pass: `kaspa-txscript` 2.2.0 `standard.rs` (P2SH is unkeyed BLAKE2b) and `opcodes/mod.rs` (`OpAdd` and `OpSub` reject a result outside signed 64-bit), `kaspa-hashes` 2.1.1 `hashers.rs` (CovenantID, TransactionID, TransactionV1Id), `kaspa-consensus-core` 2.1.0 `params.rs` (mass limits and the 250,000-byte signature-script cap, mainnet and testnet-10), Silverscript `for`-loop tutorial and the pinned Argent design notes (consumes, emits, observes, spawns), KCC-20 borrowed-receive authorization.
 
 Secondary pages for the 2 December 2026 NSA advisory, after `nsa.gov` returned access denied: the PQC Handbook summary, iTnews, and the repository's own citation of the press-release URL. They are context for why the post exists. They are not a source for the script behavior.
 
