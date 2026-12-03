@@ -84,7 +84,7 @@ Then the measurement programs, same lockfile, same machine:
 
 The default relay floor the program printed for the self-funded KOC2 payment was 1,906,000 sompi. The demo fee is 50,000,000 sompi. That floor is the crate's default policy. It is not the feerate on the desk tonight, and the desk did not ask the live mempool.
 
-The inbox demo printed a fixture address and verified a sweep locally. The recipient's signature count for that receive was zero. **A** for the local demo. The address is a public fixture, not a funded vault.
+The inbox demo printed a fixture address and verified a sweep locally. The recipient's signature count for that receive was zero. **A** for the local demo. Hour 21 attempt 2 is that sweep on this desk's funded vault.
 
 ## The allowance
 
@@ -247,6 +247,8 @@ Hour 20 attempt 2 submitted three transactions to the running TN10 node, kaspad 
 Hour 20 attempt 3 ran on that same covenant. An empty-payload witness with digit sum 479, id `eff8d479cafb9396b83c291823307e220f89f5f1f8e85a9e27cb455de6d382a3`, was rejected: `script ran, but verification failed`. The terminal key reinstalled the original guard, an unsigned receive restored the 130,000,000 sompi balance, and the hour-20 witness was accepted again as `9a938578646ba1456e3ba23cec8472ac6f08d87eed5fa4944c56e629b679db14`, included at DAA 639925110. Its continuation script matches the original output. **A.** `docs/wallet.md` already says that restoring a guard revives a published witness. The replay is the original transcript. The table is `attempts/2026-12-03/20/3.md`.
 
 Hour 21 attempt 1 received that continuation back to 130,000,000 sompi, id `9f886a152da1827873c95155a035fc92716e3bf7a3fe41c9152e5c3fc03fbd2a`, included at DAA 639929247. The same hour-20 witness then failed: `previous` is now the stored guard, and `pay` requires those two words to differ. Id `c0462b60b7488dcf098e1bdb304858e91ba6a14edfa74e756f31e01738d6ef36`. A terminal-key pay with payment 20,000,000 and allowance 50,000,000 was included at DAA 639929482 as `b75e13e34c3a41b1647947c2e1a3a63848955d1ac5e1a0809a5a73d5704922f4`. The allowance is its own output. The fee is the sponsor. **A.** The table is `attempts/2026-12-03/21/1.md`.
+
+Hour 21 attempt 2 funded the inbox for that covenant. The address is `kaspatest:pqfkvmg5h3rwjw58knmec8q2ane42xddnf2dk6xxm8gelemhpllqx6alymjgl`. kaspad 2.1.0 rejected a one-sompi short credit, a second inbox input, a continuation of 59,000,000 sompi, and a continuation whose guard was the previous guard. It included the full 100,000,001 sompi sweep as `4bd49955b4f27390a752c392793da577bd86396bd48cef4fc63119ae86959156` at DAA 639954074. The continuation is 160,000,001 sompi on the same head-guard address. That transaction has no owner transcript. A second sweep credited the 20,000,000 sompi deposit plus an 80,000,000 sompi sponsor supplement and also paid 10,000,000 sompi to an ordinary sponsor output. Id `415df38ffee5e9919a028840e4a40de52d2c59fe7f0bb3d5227904c77895d225`, included at DAA 639954250. The vault is now 260,000,001 sompi. The kept sweep's compute, transient, and storage masses are 9,481, 30,604, and 0. **A.** The table is `attempts/2026-12-03/21/2.md`.
 
 ## What was not done
 
