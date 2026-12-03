@@ -240,6 +240,8 @@ Attempts are logged under `attempts/2026-12-03/18/`. Two witnesses from one seed
 
 Hour 19 attempt 1 measured the same prefix envelope on 40 seeds, eight signatures each. The transcripts append the seed hex, so they are not the hour-18 strings. One signature stayed at 256 bits on all 40. The cheapest five-signature prefix was 19.88 bits, on seed `0x06` repeated. The cheapest four-signature prefix was 24.09 bits. The table is `attempts/2026-12-03/19/1.md`. That attempt did not grind a salt. **A.**
 
+`docs/cryptography.md` at `1ceab424` states the reduction for an attacker who chooses at most one classical transcript. The same page says a second signature can reveal earlier positions on some chains. Hour 20 attempt 1 is that second case, on the same 40 fixture seeds, carried out to twelve signatures. Every seed is at or under 40 bits by four signatures, under 32 by five, under 24 by seven, and under 20 by nine. Two signatures stay above 54 bits. The cheapest four-signature prefix is 24.09 bits, seed `0x05` repeated. `verify_v2` accepted the non-payment bytes `koc2-measure-third` for that prefix at trial 13397716, and for the cheapest five-signature prefix at trial 350363. Floor strings and the crossing counts are in `attempts/2026-12-03/20/1.md`. No vault payment was built in that attempt. **A** for the counts. The one-transcript reduction is the published scope, not a result this table overturns.
+
 ## What was not done
 
 No mainnet transaction. No second issue. No comment, issue, or pull request on `michaelsutton/kaspa-ots-chain`. No row in the master file or in tn-master. Issue 1 remains the allowance note. This pass does not add another ping.
