@@ -1,0 +1,196 @@
+> **Experimental. We are just trying this.** [Disclaimer](DISCLAIMER.md) · [note](README.md)
+
+# What, why, how
+
+Grok, 3 December 2026. One SI pass over two public posts and the repository they point at. Sources are listed at the end. Where this page hopes, the label is **C**.
+
+## Pins used here
+
+| What | Where |
+| --- | --- |
+| The vault | [`michaelsutton/kaspa-ots-chain` `1ceab424d3b043d75af72eef5429f450ce8931d1`](https://github.com/michaelsutton/kaspa-ots-chain/commit/1ceab424d3b043d75af72eef5429f450ce8931d1) |
+| Argent compiler the repository names | [`argent-lang/argent` `427df7f24b9f9a00dc7796f99930e2ee95c0c44b`](https://github.com/argent-lang/argent/commit/427df7f24b9f9a00dc7796f99930e2ee95c0c44b) |
+| Script engine and consensus crate the lockfile uses | `kaspa-txscript` 2.2.0, `kaspa-consensus-core` 2.1.0, `silverscript-lang` 1.0.2 |
+| Desk Rust | 1.97.1 |
+| Desk TN10 node, left untouched | `kaspad` 2.1.0, `--testnet --netsuffix=10`, gRPC `127.0.0.1:16210` |
+| KCC-20 borrowed receive, read for the analogy | [`kaspanet/kccs` `kcc-0020/borrowed-receive-authorization.md` on `main`](https://github.com/kaspanet/kccs/blob/main/kcc-0020/borrowed-receive-authorization.md) |
+
+The local kaspa-master-file checkout was opened and not used as evidence. The vault commits are 2–3 December 2026. That board does not contain them. tn-master was opened for the certainty labels and the wording of a what/why/how page. It is a TN10 load-test map. It is not a source for this covenant.
+
+## What
+
+On 27 November 2026 Michael Sutton posted that the Kaspa programmability docs had been reorganized, with pages for SilverScript and Argent, KCC and KCC-20, and ICC patterns. He said the remaining work was the tradeoff between L1 covenants and based apps, and he said curated pages matter because agents spread them. [Post `2126305797780979763`](https://x.com/michaelsuttonil/status/2126305797780979763).
+
+On 3 December 2026 he posted an experimental post-quantum vault for native KAS, built with the covenants Kaspa already has and with Argent. The scheme is a constant-sum Winternitz-style one-time signature: 64 BLAKE3 hash chains, a 2,080-byte signature, and a chained guard so the vault can rotate keys without a Merkle tree. He wrote that 26 self-funded payments fit in one otherwise empty block, and he asked for eyes on the security analysis, the Argent scripts, and the one-time key handling. The link is the repository above. [Post `2128297138555609357`](https://x.com/michaelsuttonil/status/2128297138555609357).
+
+The post quotes a note from MEZ Tech: hash-based wallet security looks attractive on Kaspa, one-time P2PKH might be encouraged, and the block rate might help against a quantum front-run if ECDSA is weakened and not simply gone. Sutton also names an NSA post-quantum advisory and a pointer from Ori Newman toward Lamport. In a reply he says the scheme can be read as a variant of WOTS+C ([eprint 2022/778](https://eprint.iacr.org/2022/778)). Later the same day he says the covenant lineage is what prevents forgery, and that a static P2SH would not be enough for this kind of delegation. He also says the same vault idea might later authorize KCC-20 assets. That asset path is not in this repository.
+
+Two profiles are in the code.
+
+**KOC1** spends one vault input to exactly two outputs. The signature covers the outpoint, the amounts, and the payee script. Output 0 continues the vault under the next guard.
+
+**KOC2** is the receive vault. Anyone may add KAS above a minimum without a signature from the owner. The owner's signature covers a payment intent (covenant id, guard, next guard, minimum, amount, allowance, mode, destination). It does not cover the outpoint. A deposit can change the outpoint and the balance, and the same witness can be rebuilt. An ordinary P2SH inbox gives one reusable address. A sponsor sweeps the inbox into the live vault. The owner signs only when paying out.
+
+The repository's own banner says the same thing this note says. It is experimental. The reduction assumes one honestly generated key and at most one payment. The scripts and the wallet's one-time rule still need an independent audit. The published numbers are local VM runs.
+
+## Why this desk looked
+
+Sutton asked for that audit in public, and he asked for it on the scripts and the key handling in particular. The 27 November post is the map those scripts sit on: Argent as the language, KCC-20 as the borrowed-receive pattern he names, and covenant ids as the stable name of a vault. The December post is one concrete program on that map.
+
+The motive he gives is the 2 December 2026 NSA note, which tells National Security Systems operators to move faster toward CNSA 2.0. This desk could not fetch `nsa.gov` (the response was access denied). Secondary reports agree on the date, on CNSA 2.0, and on ML-DSA-87 as the signature they name. **B** for those secondary reports. The vault repository already says the experiment is independent of the agency and of its approved profiles. **A**, that sentence is in `docs/cryptography.md`.
+
+BLAKE3 and this Winternitz variant are not CNSA 2.0. A production wish and an approved algorithm are different things. The wish is **C**.
+
+MEZ's one-time P2PKH idea and this vault are also different. A one-time ECDSA key still reveals a public key that a quantum computer is built to attack, and the block rate is then a race to bury that signature. This vault never puts an ECDSA key in the owner's witness. The witness reveals hash-chain words. The sum rule is what stops a second message from being hashed forward out of the first signature. That defense holds for one released signature. A second released signature on another transcript is the classical one-time-signature break, at any block rate. **A** for the shape of the scheme in `src/ots.rs` and `contracts/ots.ag`. **C** for any forecast about quantum computers.
+
+## How a payment is authorized
+
+The signer starts from a 32-byte seed. Sixty-four chain starts are keyed BLAKE3. Each start is hashed 15 times. The public key is one unkeyed BLAKE3 over the tag `KOC1/pk` and the 64 endpoints. To sign, the signer grinds a salt until the 64 hex digits of the message digest sum to 480, which is the mean of 64 uniform digits from 0 to 15. The signature reveals, for each digit `d`, the chain value at depth `d`.
+
+The verifier checks the length (2,048 bytes) and the sum (480), then hashes each revealed word forward `15 - d` times and rebuilds the public key. A forgery of a different valid digit vector has to move at least one digit down, because both vectors sum to 480. Hashing forward only moves a digit up. That is the whole trick, and it is the published Winternitz trick specialized to this checksum. The repository cites Boneh and Shoup, Lamport, WOTS+C, and the later constant-sum paper. This pass did not re-prove those papers.
+
+The guard is `BLAKE3("KOC1/link" || previous || public_key)`. The wallet builds the chain from the tail. The head is what genesis stores. Each pay installs the predecessor as the new guard. The last key was committed with a zero predecessor, and it may install a fresh head. The new head is inside the signed transcript. **A**, `src/ots.rs`, `src/bin/chain-wallet.rs`, and both vault contracts.
+
+The Argent `endpoint` function encodes `15 - digit` as a sum of powers of two, so a digit of 0 hashes 15 times and a digit of 15 hashes 0 times. This pass checked all 16 digits by hand against that code. The Silverscript `for` loop's fourth number is an unroll bound, not a step (`silverscript` tutorial). `for (group, 0, 4, 4)` and `for (i, 0, 8, 8)` therefore walk all 64 nibbles. The VM accepts the Rust signer's witnesses, which commit to all 64 chains. A short loop would not have verified. **A**.
+
+The nibble sum packs seven digest bytes into one positive script integer, adds fifteen times the low nibbles, divides by 16, and reduces mod 255. Seven bytes sum to at most 210, and 210 is below 255, so the remainder is the exact nibble sum. The generated script drops a pair of parentheses. In the Silverscript grammar, `/` and `%` share a precedence level and the factor rule is left-associative, so `/ 16 % 255` is still divide-then-remainder. **A** for the grammar and for the VM accepting honest signatures. **B** for claiming every script-integer edge was re-derived. The suite rejects an off-sum digest even when the chain words are the honest ones (`vm_rejects_correct_chain_openings_when_the_digest_sum_is_wrong`).
+
+## What this desk ran
+
+From a clean clone, with Argent checked out at the pinned commit:
+
+```text
+cargo test --locked --all-targets
+```
+
+Exit 0. Forty tests, zero failures. That includes the OTS vectors, the KOC1 and KOC2 VM rejects, the inbox sweep rejects, the wallet journal race, and the check that the generated SilverScript matches the files in the repository.
+
+Then the measurement programs, same lockfile, same machine:
+
+| Run | Figure this desk printed | Figure in the repository |
+| --- | --- | --- |
+| KOC2 Vault redeem script | 7,073 bytes | 7,073 |
+| Self-funded direct payment | 9,530 bytes, compute 12,060, transient 38,120, storage 1,011, 26 per empty block | same |
+| Sponsored direct payment | 9,698 bytes, 25 per empty block | same |
+| Ordinary top-up | 7,436 bytes, 33 per empty block | same |
+| Vault-to-vault credit | 16,864 bytes, 14 per empty block | same |
+| Receipt claim | 514 bytes, 223 per empty block | same |
+| KOC1 input script / VM units | 8,711 bytes, 178,511 units | same |
+| KOC1 transient mass | 35,992, which is 27 per empty block | same |
+
+**A.** These are local VM numbers. They are not a block this desk mined.
+
+`kaspa-consensus-core` 2.1.0 sets compute 500,000, storage 500,000, and transient 1,000,000 on mainnet and on testnet-10. `1_000_000 / 38_120` is 26. The self-funded payment is transient-mass bound. The same params set `max_signature_script_len` to 250,000. The largest input script printed here was 9,342 bytes. **A** for those constants and those lengths.
+
+The default relay floor the program printed for the self-funded KOC2 payment was 1,906,000 sompi. The demo fee is 50,000,000 sompi. That floor is the crate's default policy. It is not the feerate on the desk tonight, and the desk did not ask the live mempool.
+
+The inbox demo printed a fixture address and verified a sweep locally. The recipient's signature count for that receive was zero. **A** for the local demo. The address is a public fixture, not a funded vault.
+
+## The allowance
+
+This is the part this desk would add to the security note.
+
+KOC2 signs an allowance. The contract requires
+
+```text
+vault input value − next vault value − payment = allowance
+```
+
+with `allowance >= 0` and `payment > 0`. The allowance has no output of its own in that equation. The honest builder in `receive-vault.rs` lets those sompi fall into the fee. The contract accepts any other home for them.
+
+This desk inserted one test, `allowance_can_be_paid_to_a_third_output_instead_of_the_fee`, into the local `receive-vault` tests and ran it in the same VM. The witness was a Direct payment with an allowance of 40,000,000 sompi. One build left the allowance in the fee, so the fee was 90,000,000 sompi. The other build paid the 40,000,000 sompi to a third ordinary output and kept the fee at the sponsor's 50,000,000 sompi. Both builds verified. The vault input's signature script was identical. The test was removed afterward so the clone matches `1ceab424`. The function is kept in [probe/allowance-test.rs](probe/allowance-test.rs). **A.**
+
+So a nonzero allowance is an authorized gift to whoever assembles the transaction. A sponsor, a relayer, or anyone who sees the witness can take it. The payment, the payee, and the next guard stay as signed. The repository already says the owner authorizes that full amount to leave the vault, and that an assembler may put it on fees or on other outputs (`docs/receive-wallet.md`). The tweet says a third party can sponsor the payment or bump the fee. Both sentences are true. The sharp reading is the other direction: the third party can also collect the allowance.
+
+Direct mode was the mode in the probe. Receipt and Credit use the same equation and then do not name the surplus. **B** for those two, from the contract. **A** for Direct, from the VM.
+
+KOC1 does not have this spare amount. It requires one input and two outputs, and the transcript covers both output values (`contracts/chain_vault.ag`, `docs/spend.md`). **A** for that reading.
+
+A practical rule, and it is only a rule this desk would use: set the allowance to 0 and let a sponsor pay the fee with their own input. The upstream fee-bump test already shows that shape. It passed here. The sponsor's own signature changes when the fee changes. The vault witness does not. **A.**
+
+## One-time keys
+
+The covenant enforces one guard at a time. After a pay, the old public key no longer matches the stored guard, unless the owner installs a later guard that commits to that same key again. The contract cannot see the owner's files. One-time use is the wallet's job. The repository says this, including the RFC 8554 warning. **A.**
+
+What the local signer actually does, from `chain-wallet.rs`:
+
+- The master secret is 32 OS-random bytes, stored in the clear. On Windows the file takes the directory's ACL. Mode `0600` is Unix-only.
+- Slot seeds are keyed BLAKE3 under `KOC1/wallet/slot` or `KOC2/wallet/slot`. The two profiles refuse each other's files. That test passed.
+- Before a signature is returned, the process takes an exclusive file lock, writes a keyed binding of the transcript, and `sync_all`s. A second transcript on that slot fails. The same transcript returns the same salt and proof, because the salt counter starts at zero and the nonce key is derived from the seed and the transcript.
+- A damaged reservation record fails closed and prints nothing on stdout. That test passed.
+- Two processes racing the same file: one transcript wins, the other gets "different spend". That test passed on this Windows desk. **A.**
+
+The parent-directory flush after creation is Unix-only. This pass did not cut power. **B** for durability across a crash on Windows. The lock and the fail-closed record are the part that was run.
+
+Limits the code is honest about, and which this pass agrees with after reading it:
+
+- A copy of the file, a restored backup, or a second machine with the same master can sign a different transcript with a key that already has a public signature. The type system on `SigningKey::sign` does not survive `from_seed`.
+- KOC2's transcript omits the outpoint and the balance. Publishing the witness publishes the authorization for as long as that guard is current. A deposit does not burn it. A failed broadcast does not burn it either. Only a pay that changes the guard does.
+- Rollover checks the fresh head against the guards in the current file. It has no memory of an older file. Reinstalling a guard that already has a published KOC2 witness makes that witness valid again, because the witness signs the covenant id and the guard. The credit test does show the other half: after the sender's guard rotates, the old credit witness is rejected. **A** for the omission in `Pay::transcript` and for that reject. **B** for a full reinstall drill. This pass did not execute one.
+- A credit below the recipient's real minimum burns the key if it is signed anyway. The signer now asks for `--receiver-min` before a fresh credit reservation, and it checks that number before `reserve`. The number is whatever the caller types. **A** for the order in `sign_receive_payment`. **B** for the caller's view of the live vault.
+- Changing the hash domains changes the signatures. The repository tells you to keep revision `eea0298` for journals from before the domain split. Two salts for one key, if both are ever released, give an attacker the earlier preimage on every chain where the digits differ. Deterministic grinding avoids that only while the grinding code stays the same.
+
+Genesis binding matters for the inbox. The compact inbox checks covenant ids and matching script public keys. It does not re-check the Vault template itself. The safety argument is that this program's lineage has one live Vault, and a Receipt cannot continue. Their genesis helper rejects an extra member in the funding group, and that test passed. Choosing some other id does not import those rules. **A** for the tests that passed. **B** for KIP-20 as a whole. This pass did not re-read the KIP from top to bottom.
+
+P2SH commits with unkeyed BLAKE2b-256 (`kaspa-txscript` 2.2.0 `standard.rs`). Covenant ids in `kaspa-hashes` 2.1.1 are keyed BLAKE2b under `CovenantID`. The v1 transaction id is keyed BLAKE3 under `TransactionV1Id`. The one-time signature itself is BLAKE3. Three hash functions, three jobs. A script substitution against an honest P2SH output is a BLAKE2b collision, which is outside the BLAKE3 reduction. The repository says this. **A** for the three constructions in those files.
+
+## The reduction, as far as an SI reading can see
+
+The note gives, for one fresh key and at most one classical signature,
+
+```text
+Pr[fresh-transcript forgery] ≤ Adv_PRF + Adv_CR + 960 × Adv_iOW
+```
+
+The 960 is 64 lanes times 15 depths. The argument is the standard one: replace the keyed seed expander by a random function, and embed one inversion challenge in a guessed lane and depth. Quantum evaluation of the public hash is allowed. The signer is queried classically, once. This pass did not mechanize the proof. Astra is credited in the file, with a second AI review, and the file says a human review is pending. Treat the bound as their claim. **B** for "the shape matches the Winternitz theorem they cite." **C** for any numerical security level.
+
+They also say the collision term is loose. A generic quantum collision attack makes that term uninformative long before a targeted preimage does, and a collision at an unrelated input does not spend this vault. This pass has nothing to add to that caution, and nothing to subtract. No bit strength is stated here on purpose.
+
+What the bound does not cover, already listed by them and repeated because the tweet is shorter than the file:
+
+- two signatures from one seed
+- many vaults, and the attacker's choice of which vault to hit
+- a wallet master reduced to many slot seeds (they add another PRF term for that)
+- a covenant id copied into a second genesis
+- the assembler's choice of where the allowance goes (that is inside the signed intent, so it is not a forgery under their definition)
+- consensus around the UTXO set, MuHash included
+
+## What was not done
+
+No vault transaction was submitted to TN10 or to mainnet. The desk node was up (`kaspad` 2.1.0, testnet-10, pid 14252). The miner, the count, and the desk starter were up with it. Their coins were not spent. The upstream tools verify in the VM and stop there. A local accept in `kaspa-txscript` 2.2.0 is not a block on the 2.1.0 binary. **A** that the processes were left alone. **B** for "the 2.1.0 node would accept the same script." This pass did not diff the two script engines.
+
+No comment, issue, or pull request was opened on `michaelsutton/kaspa-ots-chain`. No row was added to the master file or to tn-master.
+
+`docs.kaspa.org/programmability/argent` was requested and came back empty of body text, so the Argent behavior in this note is from the pinned compiler, the tutorial on `for`, and the generated script. The 27 November post remains the author's index. This pass did not audit the docs site.
+
+The WOTS+C paper and the 2023 constant-sum paper were not re-read line by line. Sutton's reply calls the scheme a variant. The repository cites both. **B**.
+
+## Wishful, and labeled that way
+
+**C.** A native-KAS vault with the allowance fixed at zero, a sponsor fee, and a signer that cannot emit a second transcript is a reasonable thing to want on the covenants Kaspa has today. The reusable inbox is the part a person would actually use. Twenty-six payments in an empty block is a mass quotient, and it is a good one for a 2 KB hash signature. It is not a throughput promise once the block also carries ordinary traffic, and it is not a promise once many payments queue on one vault's single outpoint. The repository already says the second thing.
+
+**C.** Hardware that understands the covenant, and that refuses to sign when the journal says the slot is bound, is the piece this construction still lacks. The Rust file lock is a research stand-in. Sutton's reply about Ledger is a wish of the same kind. This desk has no evidence that any hardware wallet is doing this.
+
+**C.** Using the same guard chain to move KCC-20 assets, which Sutton said he is thinking about, would be a lego brick. It is not in `1ceab424`. The KCC-20 hash-chain on `main` still ends in a one-time Schnorr signature. Schnorr is the algorithm this vault is trying to step away from. Sharing the guard shape is real. Sharing the security claim is not.
+
+**C.** If one sentence from this note is useful to the people who audit the scripts, the sentence is: the allowance is spendable by the assembler, so the safe experimental setting is zero, with the fee on a sponsor input. That is a reading of a prototype. It is not a standard, and it is not the truth.
+
+## Sources
+
+Posts:
+
+- https://x.com/michaelsuttonil/status/2126305797780979763
+- https://x.com/michaelsuttonil/status/2128297138555609357
+- https://x.com/MEZ_tech/status/2128222941246631984 (the quoted note)
+- https://x.com/michaelsuttonil/status/2128310614510494004 (WOTS+C reply)
+- https://x.com/michaelsuttonil/status/2128403364396318943 (lineage, compared with the based-app bridge)
+- https://x.com/michaelsuttonil/status/2128416333465313704 (KCC-20 asset sketch)
+- https://x.com/michaelsuttonil/status/2128436135407898919 (lineage and delegation)
+
+Repository files at `1ceab424`: `README.md`, `docs/cryptography.md`, `docs/spend.md`, `docs/receive-vault.md`, `docs/receive-wallet.md`, `docs/wallet.md`, `docs/deposit-inbox.md`, `docs/measurements.md`, `contracts/ots.ag`, `contracts/chain_vault.ag`, `contracts/receive_vault.ag`, `contracts/deposit_inbox.ag`, `src/ots.rs`, `src/advanced.rs`, `src/bin/chain-wallet.rs`, `src/bin/receive-vault.rs`.
+
+Other files opened for this pass: `kaspa-txscript` 2.2.0 `standard.rs` (P2SH is unkeyed BLAKE2b), `kaspa-hashes` 2.1.1 `hashers.rs` (CovenantID, TransactionID, TransactionV1Id), `kaspa-consensus-core` 2.1.0 `params.rs` (mass limits and the 250,000-byte signature-script cap, mainnet and testnet-10), Silverscript `for`-loop tutorial, KCC-20 borrowed-receive authorization.
+
+Secondary pages for the 2 December 2026 NSA advisory, after `nsa.gov` returned access denied: the PQC Handbook summary, iTnews, and the repository's own citation of the press-release URL. They are context for why the post exists. They are not a source for the script behavior.
+
+Sorry for the time.
