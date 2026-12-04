@@ -12,4 +12,4 @@ This note does not add a row to [tn-master](https://github.com/STP-KAS/tn-master
 
 The desk ran the locked test suite and the measurement programs locally. A later pass built the same vault against the running TN10 node. The node and the miner were left running. One funding output was spent into a vault, and two competing pays were submitted. The page records which one the node kept.
 
-The run map is the first table in [WHAT-WHY-HOW.md](WHAT-WHY-HOW.md#runs). Latest logged pass: [2026-12-04 18 attempt 1](attempts/2026-12-04/18/1.md), one self-funded payment at ten times the sensor rate while the mempool was full.
+The run map is the first table in [WHAT-WHY-HOW.md](WHAT-WHY-HOW.md#runs). Latest logged pass: [2026-12-04 18 attempt 2](attempts/2026-12-04/18/2.md). Virtual DAA kept about 11 per second while chain blocks sat on the compute limit, and two payments of equal mass were first seen at 55 seconds on the lane rate and at 6 seconds at 1.87 times that rate. The ten-times vault payment is [attempt 1](attempts/2026-12-04/18/1.md).
