@@ -12,4 +12,4 @@ This note does not add a row to [tn-master](https://github.com/STP-KAS/tn-master
 
 The desk ran the locked test suite and the measurement programs locally. A later pass built the same vault against the running TN10 node. The node and the miner were left running. One funding output was spent into a vault, and two competing pays were submitted. The page records which one the node kept.
 
-The run map is the first table in [WHAT-WHY-HOW.md](WHAT-WHY-HOW.md#runs). Latest logged pass: [2026-12-04 19 attempt 1](attempts/2026-12-04/19/1.md). Twenty-six self-funded payments, each transient mass 38,120, sat in one chain-block body with the coinbase. The mempool had already drained to the fee floor. The hour-18 congestion counts stay in [attempt 2](attempts/2026-12-04/18/2.md).
+The run map is the first table in [WHAT-WHY-HOW.md](WHAT-WHY-HOW.md#runs). Latest logged pass: [2026-12-04 19 attempt 2](attempts/2026-12-04/19/2.md). The hour-18 payment sits in the previous chain block, whose leftover compute is 7,236, and tonight's chain blocks are full again while the priority feerate is about 6,032. The empty-block count of 26 is [attempt 1](attempts/2026-12-04/19/1.md).
