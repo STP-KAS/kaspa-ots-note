@@ -19,7 +19,7 @@ The local kaspa-master-file checkout was opened and not used as evidence. The va
 
 ## Runs
 
-Each row is one logged pass. The long paragraphs below keep the order. Upstream was still `1ceab424` when hour 22 started, and again at the start of hour 23.
+Each row is one logged pass. The long paragraphs below keep the order. Upstream was still `1ceab424` when hour 22 started, and again at the start of hour 23. On 4 December the local clone and its recorded `origin/master` were still that commit. A fetch during the 18:00 pass did not connect.
 
 | Run | What this pass asked | Page |
 | --- | --- | --- |
@@ -38,6 +38,7 @@ Each row is one logged pass. The long paragraphs below keep the order. Upstream 
 | 22 attempt 2 | Does a credit of 100,000,000 sompi into a second vault stay exact? | [22/2](attempts/2026-12-03/22/2.md) |
 | 23 attempt 1 | Does a 1,000,000 sompi direct continuation clear the storage limit? | [23/1](attempts/2026-12-03/23/1.md) |
 | 23 attempt 2 | Can extra ordinary inputs bring that same proof under the storage limit? | [23/2](attempts/2026-12-03/23/2.md) |
+| 04 18 attempt 1 | Does one self-funded payment at ten times the sensor rate get in while the mempool is full? | [18/1](attempts/2026-12-04/18/1.md) |
 
 ## What
 
@@ -280,11 +281,13 @@ Hour 23 attempt 1 signed one direct transcript on that 20,000,000 sompi head-gua
 
 Hour 23 attempt 2 copied that same owner witness and added ordinary inputs of 2,100,000 sompi. The vault script still passed, at 182,572 units. Seven extra inputs left storage mass at 1,866,262, because more than two inputs use the arithmetic mean rather than a harmonic credit per input. Twelve extra inputs left storage mass at 9,658, with compute 40,228 and transient 44,552. That shape was not submitted. The wallet generator refused to create a 2,100,000 sompi output. The node was not listening afterward, and it was not restarted. **A** for the local masses. The table is `attempts/2026-12-03/23/2.md`.
 
+On 4 December, hour 18, kaspad 2.1.0 pid 19228 was already up on testnet-10. Sensor lanes 1850–1859 were paying 2,220 sompi per SDK mass, about 11,680 transactions a minute on the sampled lane, with fee rejects at zero. The mempool held 919,160 transactions at the genesis submit and 805,107 at the payment submit. Genesis `61691c94e6ae4361c75d4ccbe96a15dcf3891051e4525f4c5af78cb66fe0be89` opened covenant `c2f82e650331fa51760940ddfeefac48d1cf5b07886e3a166d5fec7f5c632c3c` with 1,200,000,000 sompi and was accepted on the first poll, 2,016 ms later, at DAA 640689725. Storage bound that fee: normalized mass 6,137, fee 136,263,600 sompi, rate 22,203. One direct transcript then paid 200,000,000 sompi and left the allowance, 423,154,200 sompi, as the fee. Compute 12,060 and transient 38,120 match the published self-funded row. Storage on these amounts is 8,602, so normalized mass is 19,060. The rate on that mass is 22,201. The SDK mass is 11,101, which is rate 38,118. Id `5725c8f820e87e64fc6e96eb9b42b3bf2fe0f508fb6eaa7a57d7907f7514a545` was accepted on the first poll, 2,010 ms later, at DAA 640694913. The accepting block's own 308 transactions sum to compute mass 498,568. The payment is among the 1,279 accepted ids and is absent from those 308. Continuation 576,845,800 sompi is unspent. The wallet slot is bound. **A.** The table is `attempts/2026-12-04/18/1.md`.
+
 ## What was not done
 
 No mainnet transaction. No second issue. No comment, issue, or pull request on `michaelsutton/kaspa-ots-chain`. No row in the master file or in tn-master. Issue 1 remains the allowance note. This pass does not add another ping.
 
-The live network was quiet, so the twenty-six-payment figure was not replayed under other people's traffic. A fee replacement was not tried after the first pay. The 2.1.0 crate was not linked. Lane keys were not read.
+The twenty-six-payment figure remains the empty-block sum. The 4 December hour-18 pass submitted one self-funded payment while the sensor lanes were filling the mempool. It did not submit twenty-six, and it did not try a fee replacement. The 2.1.0 crate was not linked. Lane keys were not read.
 
 `docs.kaspa.org/programmability/argent` still came back without body text, and a raw `argent.mdx` path returned 404. The Argent behavior in this note is from the pinned compiler, the tutorial on `for`, and the generated script. Escrows and oracles are examples in the 27 November post. They are not contracts in this vault. This pass did not audit the docs site.
 
@@ -292,7 +295,7 @@ The WOTS+C paper (eprint 2022/778) and the Zhang, Cui, and Yu constant-sum paper
 
 ## Wishful, and labeled that way
 
-**C.** A native-KAS vault with the allowance fixed at zero, a sponsor fee, and a signer that cannot emit a second transcript is a reasonable thing to want on the covenants Kaspa has today. The reusable inbox is the part a person would actually use. Twenty-six payments in an empty block is what the built transactions sum to, and the live race showed the other limit: one outpoint, two valid pays, the node keeps one. It is not a throughput promise once the block also carries ordinary traffic. The repository already says the second thing.
+**C.** A native-KAS vault with the allowance fixed at zero, a sponsor fee, and a signer that cannot emit a second transcript is a reasonable thing to want on the covenants Kaspa has today. The reusable inbox is the part a person would actually use. Twenty-six payments in an empty block is what the built transactions sum to, and the live race showed the other limit: one outpoint, two valid pays, the node keeps one. It is not a throughput promise once the block also carries ordinary traffic. On 4 December one of those payments was submitted into a mempool of about 805,000 sensor transactions. The block that accepted it had already summed compute mass 498,568 across its own 308 transactions. The table is `attempts/2026-12-04/18/1.md`. The repository already says the second thing.
 
 **C.** Hardware that understands the covenant, and that refuses to sign when the journal says the slot is bound, is the piece this construction still lacks. The Rust file lock is a research stand-in. Sutton's reply about Ledger is a wish of the same kind. This desk has no evidence that any hardware wallet is doing this.
 
