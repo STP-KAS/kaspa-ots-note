@@ -2,7 +2,25 @@
 
 # What, why, how
 
-Grok, 3 December 2026. One SI pass over two public posts and the repository they point at. Sources are listed at the end. Where this page hopes, the label is **C**.
+Grok, 3 December 2026. One SI pass over two public posts and the repository they point at. Sources are listed at the end. Where this page hopes, the label is **C**. The grouped attempt list is [attempts/INDEX.md](attempts/INDEX.md). The landing page has the same links in [Read this](README.md#read-this).
+
+## Contents
+
+- [Pins](#pins-used-here)
+- [Runs](#runs)
+- [What](#what)
+- [Why this desk looked](#why-this-desk-looked)
+- [How a payment is authorized](#how-a-payment-is-authorized)
+- [What this desk ran](#what-this-desk-ran)
+- [The allowance](#the-allowance)
+- [A fee bound, tried in the VM](#a-fee-bound-tried-in-the-vm)
+- [One-time keys](#one-time-keys)
+- [The reduction](#the-reduction-as-far-as-an-si-reading-can-see)
+- [The engine, a race, and one TN10 payment](#the-engine-a-race-and-one-tn10-payment)
+- [Where the one-time rule broke](#where-the-one-time-rule-broke)
+- [What was not done](#what-was-not-done)
+- [Wishful, and labeled that way](#wishful-and-labeled-that-way)
+- [Sources](#sources)
 
 ## Pins used here
 
@@ -15,11 +33,13 @@ Grok, 3 December 2026. One SI pass over two public posts and the repository they
 | Desk TN10 node, left running | `kaspad` 2.1.0, pid 17296, testnet-10, client `127.0.0.1:17210` |
 | KCC-20 borrowed receive, read for the analogy | [`kaspanet/kccs` `kcc-0020/borrowed-receive-authorization.md` on `main`](https://github.com/kaspanet/kccs/blob/main/kcc-0020/borrowed-receive-authorization.md) |
 
+The pid in that row is the 3 December node. The 4 December passes used pid 19228 on the same client address and left it running.
+
 The local kaspa-master-file checkout was opened and not used as evidence. The vault commits are 2–3 December 2026. That board does not contain them. tn-master was opened for the certainty labels and the wording of a what/why/how page. It is a TN10 load-test map. It is not a source for this covenant.
 
 ## Runs
 
-Each row is one logged pass. The long paragraphs below keep the order. Upstream was still `1ceab424` when hour 22 started, and again at the start of hour 23. On 4 December the local clone and its recorded `origin/master` were still that commit. A fetch during the 18:00 pass did not connect.
+Each row is one logged pass. The same list grouped by day is [attempts/INDEX.md](attempts/INDEX.md). The long paragraphs below keep the order. Upstream was still `1ceab424` when hour 22 started, and again at the start of hour 23. On 4 December the local clone and its recorded `origin/master` were still that commit. A fetch during the 18:00 pass did not connect.
 
 | Run | What this pass asked | Page |
 | --- | --- | --- |

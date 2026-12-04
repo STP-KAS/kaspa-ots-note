@@ -10,6 +10,24 @@ Michael Sutton asked for eyes on the security note, the Argent scripts, and the 
 
 This note does not add a row to [tn-master](https://github.com/STP-KAS/tn-master) or to [kaspa-master-file](https://github.com/STP-KAS/kaspa-master-file). It does not open an issue, a pull request, or a comment on the upstream repository. A later pass on the same page tries one Argent line that makes the KOC2 allowance a minimum fee, then puts the clone back. The question is [issue 1](https://github.com/STP-KAS/kaspa-ots-note/issues/1) on this repository. It is not an upstream report. A tweet is not a pin. An SI model is not a referee.
 
+## Read this
+
+The long page is [WHAT-WHY-HOW.md](WHAT-WHY-HOW.md). The list below is the short way in. The [disclaimer](DISCLAIMER.md) applies to all of it.
+
+| If you want | Open |
+| --- | --- |
+| What the vault is | [What](WHAT-WHY-HOW.md#what) |
+| Every logged pass, grouped | [Attempts](attempts/INDEX.md) |
+| The 4 December congestion passes | [4 December](attempts/INDEX.md#4-december) |
+| Where the hour-18 payment sat | [19 attempt 2](attempts/2026-12-04/19/2.md) |
+| Twenty-six payments in one quiet body | [19 attempt 1](attempts/2026-12-04/19/1.md) |
+| One payment while the mempool was full | [18 attempt 1](attempts/2026-12-04/18/1.md) |
+| Whether the chain kept its block rate | [18 attempt 2](attempts/2026-12-04/18/2.md) |
+| The one-time key | [Where the one-time rule broke](WHAT-WHY-HOW.md#where-the-one-time-rule-broke) |
+| The allowance | [The allowance](WHAT-WHY-HOW.md#the-allowance) and [issue 1](https://github.com/STP-KAS/kaspa-ots-note/issues/1) |
+| What this desk did not do | [What was not done](WHAT-WHY-HOW.md#what-was-not-done) |
+| The local packer | [sim/pack.mjs](sim/pack.mjs) |
+
 The desk ran the locked test suite and the measurement programs locally. A later pass built the same vault against the running TN10 node. The node and the miner were left running. One funding output was spent into a vault, and two competing pays were submitted. The page records which one the node kept.
 
 The run map is the first table in [WHAT-WHY-HOW.md](WHAT-WHY-HOW.md#runs). Latest logged pass: [2026-12-04 19 attempt 2](attempts/2026-12-04/19/2.md). The hour-18 payment sits in the previous chain block, whose leftover compute is 7,236, and tonight's chain blocks are full again while the priority feerate is about 6,032. The empty-block count of 26 is [attempt 1](attempts/2026-12-04/19/1.md).
