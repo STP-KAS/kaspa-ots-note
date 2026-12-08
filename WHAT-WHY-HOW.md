@@ -129,6 +129,7 @@ Each row is one logged pass. The same list grouped by day is [attempts/INDEX.md]
 | 08 21 attempt 2 | Where do the two script units between the table's 631 and the live inbox's 629 come from? | [21/2](attempts/2026-12-08/21/2.md) |
 | 08 21 attempt 3 | At what sompi amount does one amount push grow from 4 bytes to 5, and what does the engine report when only one has grown? | [21/3](attempts/2026-12-08/21/3.md) |
 | 08 21 attempt 4 | Which stack-number encoder wrote those amount bytes, and which compare adds the fifth byte? | [21/4](attempts/2026-12-08/21/4.md) |
+| 08 22 attempt 1 | Does the script builder use that encoder, or a second writer that drops the fifth byte? | [22/1](attempts/2026-12-08/22/1.md) |
 
 ## What
 
@@ -496,6 +497,8 @@ Hour 21 attempt 2 added one test in `tests/deposit_inbox.rs` at `1ceab424`, ran 
 Hour 21 attempt 3 added one test in `tests/deposit_inbox.rs` at `1ceab424`, ran it, and removed it. The deposit stayed 500,000,000 sompi. Both amount opcodes left 4 bytes at 2,147,483,647 sompi and 5 bytes at 2,147,483,648 sompi. A continuation that was the only 5-byte push reported 630 script units. The kept sweep was not loaded. Nothing was broadcast. The page is [21/3](attempts/2026-12-08/21/3.md).
 
 Hour 21 attempt 4 did not run the inbox. `OpTxOutputAmount` and `OpTxInputAmount` call `push_number`, which serializes an `i64` with `serialize_i64` and no fixed width. In `kaspa-txscript` 2.2.0, and in the same file at tag `v2.1.0`, line 142 is `(value & 0x80) != 0`. Line 136 then yields one `0x00` when that flag is still set. That is `ffffff7f` at 2,147,483,647 sompi and `0000008000` at 2,147,483,648 sompi. The sign write does not run on these two positive amounts. The checkout at `47c10594` was not the engine. Nothing was broadcast. The page is [21/4](attempts/2026-12-08/21/4.md).
+
+Hour 22 attempt 1 did not run the inbox. In the same `kaspa-txscript` 2.2.0, and in the same file at tag `v2.1.0`, `add_i64` calls `serialize_i64`. `add_u64` keeps the little-endian prefix through the last non-zero byte and does not compare with `0x80`. That trim leaves `00000080` for 2,147,483,648, not the measured `0000008000`. The amount opcodes do not call `add_u64`. Nothing was broadcast. The page is [22/1](attempts/2026-12-08/22/1.md).
 
 On 4 December, hour 19 attempt 2 walked the parent of that hour-18 accepting block. The payment is in the selected parent `17c3c66821a507664bf5bb0b5fc8b3cbff3df0793b1c3250ea5f70cb048d3d17` at DAA 640694908, index 258 of 298, compute sum 492,764, of which this payment is 12,060. The leftover compute is 7,236, so a second copy does not fit in that body. The same id is also in a non-chain blue at DAA 640694907. At 19:42 local the mempool was 26,826 and rising, virtual DAA rose by 106 in 10.016 seconds, and six chain blocks sat on compute 498,568 or next to it. The priority feerate was 6,032.15. The vault rate of 22,201 is above that bucket. A local greedy packer, which is not the node's builder, keeps one such payment and then fills compute with a stand-in sensor transaction, and it stops an otherwise empty block at 26 because transient mass runs out. The packer is `sim/pack.mjs`. **A** for the bodies and the live sample. **B** for the packer. The table is `attempts/2026-12-04/19/2.md`.
 
