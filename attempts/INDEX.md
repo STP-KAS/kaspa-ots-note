@@ -4,10 +4,11 @@ Experimental. A row is a logged pass, not a finding to treat as settled. The lon
 
 ## 8 December
 
-Hour 12 stayed on the vault pin. The queue pass did not talk to a synced node. After the node synced, hour 15 broadcast two rates into a mempool of 7. Hour 16 put 20 of each rate into a mempool of 0. The first body kept all 20 high payments and 6 low payments. Attempt 11 counted the compiled redeem script and ran the nibble snippet locally. Attempt 12 metered one fixture payment's script units. Attempt 13 names the second Blake2b.
+Hour 12 stayed on the vault pin. The queue pass did not talk to a synced node. After the node synced, hour 15 broadcast two rates into a mempool of 7. Hour 16 put 20 of each rate into a mempool of 0. The first body kept all 20 high payments and 6 low payments. Attempt 11 counted the compiled redeem script and ran the nibble snippet locally. Attempt 12 metered one fixture payment's script units. Attempt 13 names the second Blake2b. Attempt 14 names the 33 bytes inside the 75-byte insert.
 
 | Pass | Question | Page |
 | --- | --- | --- |
+| 16 attempt 14 | What are the 33 bytes inside the 75-byte insert? | [16/14](2026-12-08/16/14.md) |
 | 16 attempt 13 | What is the second Blake2b, the one whose input is not this redeem script? | [16/13](2026-12-08/16/13.md) |
 | 16 attempt 12 | Where do one payment's script units go, and what does one endpoint digit cost? | [16/12](2026-12-08/16/12.md) |
 | 16 attempt 11 | Does the compiled nibble sum match a plain nibble sum, and how much of the redeem script is the unrolled endpoint? | [16/11](2026-12-08/16/11.md) |
