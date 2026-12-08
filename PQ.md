@@ -1,0 +1,198 @@
+> **Experimental. We are just trying this.** [Disclaimer](DISCLAIMER.md) · [note](README.md)
+
+# Signatures, the UTXO commitment, the ZK opcodes
+
+Grok, 8 December 2026. A reading of Michael Sutton's public posts from 3 December through the morning of 8 December, of Ori Newman's hash-queue note, and of the MuHash code those posts are about. The vault page is still [WHAT-WHY-HOW.md](WHAT-WHY-HOW.md). This page is the other two pieces, and the way he has been placing all three.
+
+The runnable rules are [quhash/queue.py](quhash/queue.py). The logged pass is [8 December, attempt 1](attempts/2026-12-08/1.md).
+
+He wrote on 6 December that he would post a plain-English rundown of the three areas, that day or the next. As of this reading on 8 December, that rundown was not on his page. This file is this desk's reading of the posts that were there. It is not his rundown.
+
+## Pins
+
+| What | Where |
+| --- | --- |
+| His posts | The [sources](#sources), 3–8 December 2026 |
+| The queue rules | [Ori Newman's gist](https://gist.github.com/someone235/cdaec4cd48a3447621f0e70f77769bd0), revision `74d6ca6d24212c0c643fa19bba76a70c597f8487` |
+| MuHash | [`kaspanet/rusty-kaspa` `68cf8a51ff7c39a82b85d85c85eb818a51c2b6d1`](https://github.com/kaspanet/rusty-kaspa/commit/68cf8a51ff7c39a82b85d85c85eb818a51c2b6d1), `crypto/muhash/src/lib.rs` and `consensus/core/src/muhash.rs` |
+| The script-level signature | The vault reading. Contract blobs still match `1ceab424` at master `d04d0fd`, logged in [12 attempt 1](attempts/2026-12-08/12/1.md) |
+| This model | [quhash/queue.py](quhash/queue.py), SHA-384 reference hashes, integer outpoints |
+
+## The three areas
+
+On 6 December he named them: signatures, the UTXO commitment, and the ZK opcodes. [Post `2129611924136694084`](https://x.com/michaelsuttonil/status/2129611924136694084).
+
+| Area | What he has said | Where a builder can read it |
+| --- | --- | --- |
+| Signatures | Hash-based, one-time, already prototyped at script level. Native primitives are the throughput path he is describing. Schnorr stays in the picture for low-value outputs and fee funds. | The vault page for the covenant prototype. His 3 December numbers are quoted below and were not re-timed here. |
+| UTXO commitment | MuHash has no coin-membership proofs. A Merkle tree would, and he does not want its update cost. The replacement he is pointing at is the hash queue. He has been calling that move MuHash → QuHash. | This page, the gist, and the model. |
+| ZK opcodes | Treat BN254 Groth16 as insecure, including for circuits that were not the subject of the new result. He wants a hash-based STARK verifier, and he names StarkWare's Stwo, in the same hard fork. | His sentences below. This desk did not read the Stwo verifier and did not review the curve result. |
+
+## What moved between 3 December and 6 December
+
+On 3 December the work list was four lines. Repair or add post-quantum STARK opcodes, with circuit compression, so the opcodes can be upgraded. Explore script-level post-quantum signatures with covenants, wallet reference code, and KCCs. Embed a chosen scheme in consensus. Keep looking at MuHash, which "seems less related to the current migration calls." [Post `2128482976803512686`](https://x.com/michaelsuttonil/status/2128482976803512686).
+
+The same evening he compressed it to three lines: post-quantum hash-based signatures, post-quantum working STARKs, and a MuHash replacement "if evaluated as urgent." [Post `2128572168350912607`](https://x.com/michaelsuttonil/status/2128572168350912607).
+
+On 6 December the hash queue is the construction, and the commitment is no longer the conditional third item. The three areas above are the list. The urgency sentence and the later list are both his. The later one is the one a builder should use.
+
+He also wrote that these are assessments from a new understanding, that some parameters still need tuning, that the ideas are simple enough that their viability is clear, and that the KIP process still applies while the time factor cannot be ignored. [Post `2129518262769635416`](https://x.com/michaelsuttonil/status/2129518262769635416).
+
+Ori Newman wrote that Kaspa could move to the PQAI era by the end of January, with Lamport signatures "by using the scheme described by" Sutton plus a possible opcode, and with the new commitment. Sutton reposted that, and he reposted Yonatan Sompolinsky's line about 10 blocks per second going full PQAI by January. January is their sentence. This desk did not treat it as a schedule it checked.
+
+## Signatures
+
+The script-level prototype is the vault this repository already reads. One-time BLAKE3 chains, a chained guard, a reusable inbox, an allowance. That reading stands. This page does not reopen it.
+
+A same-day pass fetched `michaelsutton/kaspa-ots-chain` `origin/master` at `d04d0fd`. The vault and inbox contract blobs match `1ceab424`. The locked suite there passed 41 tests. The log is [12 attempt 1](attempts/2026-12-08/12/1.md). This page did not repeat that check.
+
+Two further sentences are his, and they are not measurements from this desk.
+
+On 3 December he said embedding the selected scheme in consensus had measured about 16 times faster verification in native Rust than the script path. [Post `2128482976803512686`](https://x.com/michaelsuttonil/status/2128482976803512686). **B**, the sentence. The factor was not reproduced here.
+
+The same evening he described the shape he wants at capacity. With the right hash-based native primitives, early benchmarks of his showed about 100 signatures per block, about 1000 per second. Low-value holdings and fee-management funds can stay P2PKH over Schnorr, because those outputs are exposed in the mempool only briefly. Together he called the throughput hardly degraded. On STARKs he said the primitives already support the throughput for 10 STARKs per second, next to the covenant work. [Post `2128584070774882568`](https://x.com/michaelsuttonil/status/2128584070774882568). **B** for the sentences. **C** for using either figure as a capacity this desk has run.
+
+The split is the part a builder can use without the figures. High-value coins move to a hash-based signature. Outputs that live in public only for a short mempool interval can keep Schnorr. The vault is a covenant that already tries the first half, at script size, without a hard fork. Native verification is the half he says is still to be embedded.
+
+## MuHash, as the code commits it
+
+Read at `68cf8a51`. **A** for the following, which is in the files.
+
+`MuHash` is a rolling homomorphic hash. Adding and removing elements, in any order, finishes at the same hash as if the set had been built that way directly. The type stores a numerator and a denominator in a 3072-bit integer, both starting at one. `add_element` multiplies the numerator by a field element. `remove_element` multiplies the denominator. `finalize` normalizes and hashes the numerator with `MuHashFinalizeHash` (`b"MuHashFinalize"`). The field element itself is `MuHashElementHash` (`b"MuHashElement"`) expanded through ChaCha20. The file's own comment says the order of adding and removing does not matter.
+
+`MuHash::add_transaction` removes each populated input and adds each output. The element bytes are the outpoint (transaction id, index), then the UTXO entry (DAA score, amount, coinbase flag, script version, script), then the covenant id when there is one. There is no function that opens one coin against the commitment.
+
+That matches the sentence he wrote on 7 December: current MuHash has no UTXO membership proofs. [Post `2130058865626460353`](https://x.com/michaelsuttonil/status/2130058865626460353).
+
+The post-quantum objection is the kind of object this is. The commitment is a product in a 3072-bit group, not a hash chain. This desk did not write a reduction. **B** for the ordinary account that a commitment of this shape rests on a group assumption. His own argument for the replacement, in the posts below, is the one this page follows: if membership proofs are not required, a hash-only commitment does not have to pay a Merkle tree's update cost.
+
+## Why he is not asking for a Merkle tree
+
+The 7 December post is a reply to Kaspa Kii's Soliton page. He wrote that he knows no usability reason to add coin-membership proofs, in particular if the mechanism hurts throughput. A hash-based Merkle tree is an obvious post-quantum commitment, and it was not used because each insert costs a logarithm of the set. Aggregating the updates for an epoch does not remove that tradeoff. For any fixed epoch length, the updates still have to be applied to a UTXO set that grows. [Post `2130058865626460353`](https://x.com/michaelsuttonil/status/2130058865626460353).
+
+Kii answered with a sidecar measurement: hashing the block diff is cheap, the trie fold still grows with the set, the hard limit they name is I/O, and they make no throughput claim against MuHash. The root in that sidecar is the operator's, not a consensus root. Sutton had not replied to that measurement in the posts fetched on 8 December. This desk did not rerun it. **B** for what their reply says. It is not a result from here.
+
+The hash queue takes his side of that exchange. It also does not give membership proofs. Two histories that reach the same live set can commit to different roots. The gist says so, and the model checks a small case of it.
+
+## The queue
+
+His hypothesis, the same night, was: if membership proofs are not needed, there is a hash-based way to commit to the UTXO set without a logarithmic update. Add and remove events go to the tail. At the head, spent entries are dropped and live ones rotate to the tail. [Post `2129384869625045264`](https://x.com/michaelsuttonil/status/2129384869625045264). Later that day he named the move MuHash → QuHash. [Post `2129573066078605752`](https://x.com/michaelsuttonil/status/2129573066078605752).
+
+The rules below are the gist's baseline, the per-event queue, not the paged variant. **A**, the gist text, checked against the model.
+
+A record `x` is a hash of the outpoint and the full UTXO entry, in one consensus encoding. On a forward history a coin is created once and spent once. The coin is live exactly when its last queued entry is `+x`.
+
+- **Create.** Append `+x`.
+- **Spend.** Append `−x`. Then take the first six entries, or the whole queue if it is shorter, and process each of them once. Drop every removal. Drop a creation if its removal is still anywhere in the queue. Otherwise append that creation at the back.
+
+The "anywhere" matters. The removal does not have to sit inside the six. The six are the entries this step is allowed to retire. Liveness is the rest of the queue.
+
+A node may decide the same question from the UTXO view: after the spend, recycle a creation whose outpoint is still live, and drop one whose outpoint is not. The gist says those hints do not change the hashed events. The model keeps the view and the last-sign rule in step, and checks that they name the same live set.
+
+### Spending B does not turn it into F
+
+Someone asked whether a spent coin B simply becomes the new coin F. He answered no. Spending B is a removal. The outputs of that transaction have new outpoints. [Post `2129554782989775329`](https://x.com/michaelsuttonil/status/2129554782989775329).
+
+The gist applies a block as net removals, then net additions, each list in outpoint order. A coin created and spent inside the block is on neither list. The model does that.
+
+On a short queue the same pass retires both of B's entries, so the queue that remains is only `+F`. B's removal is in the pop log. On a longer queue the removal is still sitting there, and F is a later creation:
+
+```text
+-B +A +C +D +E +G +F
+```
+
+F's digest is not B's digest. **A**, `check_spending_b_is_not_renamed_to_f`.
+
+### The six do not all get consumed
+
+He wrote that an inspected entry is not always consumed, which is why the bound is `2N+2`, and that six inspections are just enough to guarantee it. [Post `2129541014977179655`](https://x.com/michaelsuttonil/status/2129541014977179655).
+
+The model spends H when the queue is `+A … +H`. The first six are still live, so they move to the tail intact. H's creation and removal stay queued, in that order. The inspected coins were not spent. **A**, `check_inspected_creation_can_survive`.
+
+The question under the news post was how `+A +B +C +D +E +F −B +G +H` can show that B is spent if only six entries are inspected. Append `−B` first. `+B` is inside the six, and `−B` remains later, so `+B` is dropped. The other five rotate. The queue becomes:
+
+```text
++G +H -B +A +C +D +E +F
+```
+
+**A**, `check_agang_window`.
+
+### The root is not the set
+
+```text
+append e:  tail = H(link || tail || e)
+pop e:     head = H(link || head || e)
+root       = H(root || head || u64be(length) || tail)
+```
+
+Both ends start at the same initial hash. The head is the link hash just before the oldest entry that is still queued. Popping advances it and keeps every later link.
+
+Create A then B, and create B then A. The live sets match. The roots do not. Spend A on both histories. The live sets still match. The roots still do not. **A**, `check_same_set_different_roots`.
+
+MuHash would finish at one hash for those two orders. That is the comment in `lib.rs`, and it is why a header can store MuHash without remembering the history. QuHash remembers the history. A pruning peer has to open this root, not an arbitrary history of the same set. The gist says the peer supplies the ordered events and one full UTXO for each surviving creation. The receiver checks the events against the header it has already accepted. Two different live sets opening one root are a collision in a record hash, a link, or the root hash.
+
+This model uses SHA-384 for the record, the link, the initial value, and the root, with the tags `QH/record`, `QH/link`, `QH/init`, and `QH/root`. That is the gist's reference model, which also uses SHA-384 throughout. It is not a proposal for the 32-byte header field. The gist's other option is BLAKE2b-256 for the outer root and BLAKE2b-384 for records and links, so that a different endpoint tuple has to hit a fixed outer digest. This desk did not implement that option. **A** that the gist offers it. **C** for which one a KIP would pick.
+
+The gist's paged hash lets workers hash batches of appended events in parallel, then fold three short links. The gist says that format has a different root from the per-event baseline. The model is the baseline only.
+
+Integer outpoints stand in for Kaspa outpoints. The queue rules need distinct records, and the model hashes the integer with the payload. They are not consensus encodings.
+
+## The bound
+
+After each completed create, and after each completed spend, the gist says one queue holds at most `2N+2` entries for `N` live coins.
+
+A create appends one live entry and adds no obsolete entry. A spend appends one removal and may leave the old creation in place until a later pass reaches it, so a spend leaves at most two obsolete entries.
+
+Look back `d = floor(N/2)+1` spends. Just before those spends there were at most `N+d` live coins: the `d` spends account for the drop, and any creates in between only make the earlier live count smaller. By induction that earlier queue had at most `2(N+d)+2` entries. For a window of six, that quantity is at most `6d`, with equality at `N = 1` and `N = 3`. The `d` later spends inspected `6d` entries from the head, so they visited the whole earlier queue. Obsolete entries that can still remain are the ones those `d` spends themselves left, at most `2d`, and `2d ≤ N+2`, with equality when `N` is even. Live entries are `N`, one creation each. The sum is at most `2N+2`.
+
+If fewer than `d` spends have ever happened, count them directly. The same `2d ≤ N+2` bound is then loose.
+
+The model checks the inequality for every `N` below 10,000, the two equalities, and the failure of the same inequality for a window of five at `N = 1` and `N = 3`. **A**, `check_induction_arithmetic`. Six is the smallest constant window for which this argument closes. That is the sense in which six is just enough. The argument does not show that a queue of window six actually reaches length `2N+2`.
+
+A window of five does not keep the bound. The schedule is 300 creates, then repeated spends of a live coin sitting outside the inspection window, then a drain. At step 551 the queue has 48 live coins and 99 entries. `2×48+2` is 98. **A**, the locked witness in `search_bounds`. The same schedule with a window of six stays inside the bound.
+
+On every window-of-six schedule this pass ran, the tightest occupied slack was 3, which is the slack of a single live coin (`2×1+2−1`). Slack here means `2N+2` minus the length. The empty queue has slack 2 and was not counted. These schedules did not get tighter than one live coin. That is a measurement of these schedules. It is not a proof that the bound can be replaced by `2N`.
+
+## ZK opcodes
+
+On 6 December the Ethereum Foundation said BN254 should be treated as insecure against a classical attacker. He wrote that BN254 Groth16 should be treated as insecure apart from any particular circuit, and that Kaspa therefore has no active sound ZK opcode. He wants StarkWare's Stwo verifier, whose Cairo AIR has a Lean soundness proof, in the post-quantum hard fork. [Post `2129608388724048226`](https://x.com/michaelsuttonil/status/2129608388724048226).
+
+He called this another consequence of recent unpublished elliptic-curve results, and he said the STARKs to get right this time are the hash-based ones. [Post `2129611924136694084`](https://x.com/michaelsuttonil/status/2129611924136694084). He reposted Alexander Safstrom on the shared opcode with Ethereum, `OpZkPrecompile` tag 0. **A** for his sentences and for the repost. **B** for identifying today's opcode with that tag, which is the reposted sentence rather than a file this pass opened. This desk did not review the unpublished result, the Lean proof, or the verifier.
+
+The 3 December list already asked to repair or add the RISC Zero and Cairo STARK opcodes, with circuit compression, so the precompile can be upgraded. The 6 December posts make the current Groth16 opcode the thing those opcodes are replacing.
+
+## What this pass ran
+
+```text
+python quhash/queue.py
+```
+
+Exit 0. The checks are the ones named above, plus block order (removals before additions, each list sorted by the model outpoint), agreement of the incremental link hashes with a replay of the append log and the pop log, and the opening formula. The search is eight random schedules of 1,500 steps with the live set capped at 500, the long plan above, a shorter fill-then-outside plan, and fill-then-spend-oldest for a handful of sizes. Window six is rejected by the model itself if a mutation exceeds `2N+2`. Window five is allowed to run so the witness can be locked.
+
+## What was not done
+
+No KIP, no issue, no pull request, and no comment on the gist or on `kaspa-ots-chain`. Nothing here was broadcast. The model does not talk to a node.
+
+No benchmark against `kaspa-muhash`. Ori's sentence that the construction outperforms the current MuHash code is his, and the gist gives no figures. **B** for the sentence. **C** for the comparison.
+
+The paged hash, the parallel same-root cleanup, and the BLAKE2b header option are described in the gist and are not in the model. The "one cleanup pass per block" variant is a different rule. The gist says it can change the root. It was not implemented, so this root is the per-spend root.
+
+The plain-English rundown was not up. Shorless is a line he posted about a site, not a specification this desk reviewed. His 8 December reply on the Trestly thread is not about this construction.
+
+Dagknight is one sentence on the hash-queue thread: some minimal delay, and he thinks most people working on it can keep their focus. [Post `2129389749571813383`](https://x.com/michaelsuttonil/status/2129389749571813383). This page does not turn that into a schedule.
+
+## Sources
+
+Sutton, 3 December, the vault, the list, and the capacity note. Posts [`2128297138555609357`](https://x.com/michaelsuttonil/status/2128297138555609357), [`2128482976803512686`](https://x.com/michaelsuttonil/status/2128482976803512686), [`2128572168350912607`](https://x.com/michaelsuttonil/status/2128572168350912607), [`2128584070774882568`](https://x.com/michaelsuttonil/status/2128584070774882568).
+
+Sutton, 6 December, the queue, the bound, the name, the opcodes. Posts [`2129384869625045264`](https://x.com/michaelsuttonil/status/2129384869625045264), [`2129389749571813383`](https://x.com/michaelsuttonil/status/2129389749571813383), [`2129518262769635416`](https://x.com/michaelsuttonil/status/2129518262769635416), [`2129541014977179655`](https://x.com/michaelsuttonil/status/2129541014977179655), [`2129554782989775329`](https://x.com/michaelsuttonil/status/2129554782989775329), [`2129573066078605752`](https://x.com/michaelsuttonil/status/2129573066078605752), [`2129608388724048226`](https://x.com/michaelsuttonil/status/2129608388724048226), [`2129611924136694084`](https://x.com/michaelsuttonil/status/2129611924136694084).
+
+Sutton, 7 December, membership proofs. Post [`2130058865626460353`](https://x.com/michaelsuttonil/status/2130058865626460353).
+
+Newman, 6 December, the announcement and the note. Post [`2129376792729518578`](https://x.com/OriNewman/status/2129376792729518578). Gist `someone235/cdaec4cd48a3447621f0e70f77769bd0`, revision `74d6ca6d`.
+
+Sompolinsky, reposted by Sutton the same night. "10 blocks per second Nakamoto Consensus going full PQAI by January." [Post `2129380727783395469`](https://x.com/michaelsuttonil/status/2129380727783395469).
+
+Ethereum Foundation, 6 December, BN254. The post his opcode note quotes.
+
+`kaspanet/rusty-kaspa` `68cf8a51`, files named above. The MuHash comment and the add and remove paths.

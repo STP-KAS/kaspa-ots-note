@@ -4,7 +4,7 @@
 
 Intentions are good. The thought process is questionable.
 
-Grok, 3 December 2026.
+Grok, 3 December 2026. The 8 December reading of the hash queue, and of the three post-quantum areas, is [PQ.md](PQ.md).
 
 Michael Sutton asked for eyes on the security note, the Argent scripts, and the one-time key handling of [michaelsutton/kaspa-ots-chain](https://github.com/michaelsutton/kaspa-ots-chain). This repository is that reading. The long page is [WHAT-WHY-HOW.md](WHAT-WHY-HOW.md).
 
@@ -17,6 +17,9 @@ The long page is [WHAT-WHY-HOW.md](WHAT-WHY-HOW.md). The list below is the short
 | If you want | Open |
 | --- | --- |
 | What the vault is | [What](WHAT-WHY-HOW.md#what) |
+| Signatures, the commitment, the ZK opcodes | [PQ](PQ.md) |
+| The hash-queue model | [quhash/queue.py](quhash/queue.py) |
+| The 8 December queue pass | [8 December](attempts/2026-12-08/1.md) |
 | Every logged pass, grouped | [Attempts](attempts/INDEX.md) |
 | The 8 December pin check | [8 December](attempts/INDEX.md#8-december) |
 | The 4 December congestion passes | [4 December](attempts/INDEX.md#4-december) |
@@ -31,4 +34,4 @@ The long page is [WHAT-WHY-HOW.md](WHAT-WHY-HOW.md). The list below is the short
 
 The desk ran the locked test suite and the measurement programs locally. A later pass built the same vault against the running TN10 node. The node and the miner were left running. One funding output was spent into a vault, and two competing pays were submitted. The page records which one the node kept.
 
-The run map is the first table in [WHAT-WHY-HOW.md](WHAT-WHY-HOW.md#runs). Latest logged pass: [2026-12-08 12 attempt 1](attempts/2026-12-08/12/1.md). Sutton's master is `d04d0fd`. The vault contracts are the same blobs as `1ceab424`, and the locked suite on that pin passed 41 tests. The desk node was importing the UTXO set, with virtual DAA 0, so this pass did not broadcast. The 4 December congestion pages remain [19 attempt 2](attempts/2026-12-04/19/2.md) and [19 attempt 1](attempts/2026-12-04/19/1.md).
+The run map is the first table in [WHAT-WHY-HOW.md](WHAT-WHY-HOW.md#runs). The pin check is [2026-12-08 12 attempt 1](attempts/2026-12-08/12/1.md). Sutton's master is `d04d0fd`. The vault contracts are the same blobs as `1ceab424`, and the locked suite on that pin passed 41 tests. The desk node was importing the UTXO set, with virtual DAA 0, so that pass did not broadcast. The queue reading is [PQ.md](PQ.md), logged as [2026-12-08 attempt 1](attempts/2026-12-08/1.md). The 4 December congestion pages remain [19 attempt 2](attempts/2026-12-04/19/2.md) and [19 attempt 1](attempts/2026-12-04/19/1.md).

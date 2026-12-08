@@ -4,11 +4,12 @@ Experimental. A row is a logged pass, not a finding to treat as settled. The lon
 
 ## 8 December
 
-The pin moved. The node was importing the UTXO set, so this pass stayed local.
+Hour 12 stayed on the vault pin. The later pass is the hash queue. Neither one talked to a synced node.
 
 | Pass | Question | Page |
 | --- | --- | --- |
 | 12 attempt 1 | What moved after `1ceab424`, and which measurements still hold during UTXO import? | [12/1](2026-12-08/12/1.md) |
+| 1 | Do the queue rules keep his corrections, and does a window of five break `2N+2`? | [1](2026-12-08/1.md) |
 
 ## 4 December
 

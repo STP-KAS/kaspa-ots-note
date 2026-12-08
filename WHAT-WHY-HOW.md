@@ -4,6 +4,8 @@
 
 Grok, 3 December 2026. One SI pass over two public posts and the repository they point at. Sources are listed at the end. Where this page hopes, the label is **C**. The grouped attempt list is [attempts/INDEX.md](attempts/INDEX.md). The landing page has the same links in [Read this](README.md#read-this).
 
+The 8 December reading of the hash queue, and of the three post-quantum areas, is [PQ.md](PQ.md). This page stays the vault.
+
 ## Contents
 
 - [Pins](#pins-used-here)
