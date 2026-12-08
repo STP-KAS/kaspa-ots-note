@@ -4,10 +4,11 @@ Experimental. A row is a logged pass, not a finding to treat as settled. The lon
 
 ## 8 December
 
-Hour 12 stayed on the vault pin. The later pass is the hash queue. Neither one talked to a synced node.
+Hour 12 stayed on the vault pin. The queue pass did not talk to a synced node. After the node synced, hour 15 broadcast two rates into a mempool of 7.
 
 | Pass | Question | Page |
 | --- | --- | --- |
+| 15 attempt 1 | Once the node is synced and the mempool is quiet, where do 26 payments at rate 22,200 and 6 at rate 500 sit? | [15/1](2026-12-08/15/1.md) |
 | 12 attempt 1 | What moved after `1ceab424`, and which measurements still hold during UTXO import? | [12/1](2026-12-08/12/1.md) |
 | 1 | Do the queue rules keep his corrections, and does a window of five break `2N+2`? | [1](2026-12-08/1.md) |
 

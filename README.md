@@ -21,7 +21,7 @@ The long page is [WHAT-WHY-HOW.md](WHAT-WHY-HOW.md). The list below is the short
 | The hash-queue model | [quhash/queue.py](quhash/queue.py) |
 | The 8 December queue pass | [8 December](attempts/2026-12-08/1.md) |
 | Every logged pass, grouped | [Attempts](attempts/INDEX.md) |
-| The 8 December pin check | [8 December](attempts/INDEX.md#8-december) |
+| The 8 December pin check, then the quiet two-rate bodies | [8 December](attempts/INDEX.md#8-december) |
 | The 4 December congestion passes | [4 December](attempts/INDEX.md#4-december) |
 | Where the hour-18 payment sat | [19 attempt 2](attempts/2026-12-04/19/2.md) |
 | Twenty-six payments in one quiet body | [19 attempt 1](attempts/2026-12-04/19/1.md) |
@@ -34,4 +34,4 @@ The long page is [WHAT-WHY-HOW.md](WHAT-WHY-HOW.md). The list below is the short
 
 The desk ran the locked test suite and the measurement programs locally. A later pass built the same vault against the running TN10 node. The node and the miner were left running. One funding output was spent into a vault, and two competing pays were submitted. The page records which one the node kept.
 
-The run map is the first table in [WHAT-WHY-HOW.md](WHAT-WHY-HOW.md#runs). The pin check is [2026-12-08 12 attempt 1](attempts/2026-12-08/12/1.md). Sutton's master is `d04d0fd`. The vault contracts are the same blobs as `1ceab424`, and the locked suite on that pin passed 41 tests. The desk node was importing the UTXO set, with virtual DAA 0, so that pass did not broadcast. The queue reading is [PQ.md](PQ.md), logged as [2026-12-08 attempt 1](attempts/2026-12-08/1.md). The 4 December congestion pages remain [19 attempt 2](attempts/2026-12-04/19/2.md) and [19 attempt 1](attempts/2026-12-04/19/1.md).
+The run map is the first table in [WHAT-WHY-HOW.md](WHAT-WHY-HOW.md#runs). Latest logged pass: [2026-12-08 15 attempt 1](attempts/2026-12-08/15/1.md). The node was synced. The mempool held 7 transactions and every fee bucket was 100. Twenty-six payments at rate 22,201 and six at rate 500 were included. The 26 share two parallel bodies. The 6 sit in the next chain body. Sutton's master remains `d04d0fd` as logged at [12 attempt 1](attempts/2026-12-08/12/1.md). The vault contracts are the same blobs as `1ceab424`, and the locked suite on that pin passed 41 tests. The queue reading is [PQ.md](PQ.md), logged as [2026-12-08 attempt 1](attempts/2026-12-08/1.md). The 4 December congestion pages remain [19 attempt 2](attempts/2026-12-04/19/2.md) and [19 attempt 1](attempts/2026-12-04/19/1.md).
