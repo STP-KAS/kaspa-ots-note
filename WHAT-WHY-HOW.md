@@ -153,6 +153,7 @@ Each row is one logged pass. The same list grouped by day is [attempts/INDEX.md]
 | 09 00 attempt 3 | If the sponsor signs the leading unbound output, do both inputs accept? | [00/3](attempts/2026-12-09/00/3.md) |
 | 09 00 attempt 4 | After the receiver rotates its guard, does the sender's original credit witness still pass? | [00/4](attempts/2026-12-09/00/4.md) |
 | 09 00 attempt 5 | Does the continuation accept the receipt script under the same covenant binding? | [00/5](attempts/2026-12-09/00/5.md) |
+| 09 00 attempt 6 | When the signed credit is 1 sompi, does the sender script accept and the receiver script stop? | [00/6](attempts/2026-12-09/00/6.md) |
 
 ## What
 
@@ -576,6 +577,8 @@ Hour 00 attempt 3 replaced the sponsor signature on that leading output with a f
 Hour 00 attempt 4 rebuilt the checked-in credit after the receiver's own direct payment rotated the guard. Allowance is 50,000,000 sompi. There is no sponsor. The sender signature script compares equal. Input 0 stays 182,851 script units and input 1 stays 14,590. The credited script is the rotated continuation. The covenant id compares equal. Nothing was broadcast. The page is [00/4](attempts/2026-12-09/00/4.md).
 
 Hour 00 attempt 5 copied the receipt script onto the continuation and left the covenant binding. The unmodified vault input returns ok at 184,372 script units. After the copy it fails verification at 182,864. The witness was not replaced. The sponsor input was not executed. Nothing was broadcast. The page is [00/5](attempts/2026-12-09/00/5.md).
+
+Hour 00 attempt 6 signed a credit of 1 sompi against a receiver whose minimum is 100,000,000. The helper that refuses a short deposit was not used. The build fails at input 1: script ran, but verification failed. The sender script had already accepted. This pass did not print that sender's script units. The same shape at 100,000,000 sompi accepts. The sender is 189,999 script units and the receiver is 19,999. Nothing was broadcast. The page is [00/6](attempts/2026-12-09/00/6.md).
 
 On 4 December, hour 19 attempt 2 walked the parent of that hour-18 accepting block. The payment is in the selected parent `17c3c66821a507664bf5bb0b5fc8b3cbff3df0793b1c3250ea5f70cb048d3d17` at DAA 640694908, index 258 of 298, compute sum 492,764, of which this payment is 12,060. The leftover compute is 7,236, so a second copy does not fit in that body. The same id is also in a non-chain blue at DAA 640694907. At 19:42 local the mempool was 26,826 and rising, virtual DAA rose by 106 in 10.016 seconds, and six chain blocks sat on compute 498,568 or next to it. The priority feerate was 6,032.15. The vault rate of 22,201 is above that bucket. A local greedy packer, which is not the node's builder, keeps one such payment and then fills compute with a stand-in sensor transaction, and it stops an otherwise empty block at 26 because transient mass runs out. The packer is `sim/pack.mjs`. **A** for the bodies and the live sample. **B** for the packer. The table is `attempts/2026-12-04/19/2.md`.
 
