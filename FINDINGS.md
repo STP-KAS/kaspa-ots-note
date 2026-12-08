@@ -12,7 +12,7 @@ The compiled redeem script matches the authored `pay`. Further opcode pages woul
 
 What this desk did: ran the locked suite, matched the published measurement tables, and asked TN10 to take the payments. A local drill restored a spent guard. A local grind built a third transcript from released signatures. The hour-16 pages then checked the script. This hour checked one seed against two vaults.
 
-What this desk wants: a reader who can say who enforces one signature, where the allowance goes, what a deposit does, and what twenty-six means once a block is carrying other transactions. The ten sections are those answers, plus what a proposed handoff hash binds, what one native check is billed, and which existing signature-hash flag signs the drawn controller swap. The open list is at the end.
+What this desk wants: a reader who can say who enforces one signature, where the allowance goes, what a deposit does, and what twenty-six means once a block is carrying other transactions. The eleven sections are those answers, plus what a proposed handoff hash binds, what one native check is billed, which existing signature-hash flag signs the drawn controller swap, and which published require rejects that swap. The open list is at the end.
 
 ## What he asked
 
@@ -124,6 +124,18 @@ On a fixture with those indexes, and with output 0 bound to the account input so
 
 **How.** [18 attempt 9](attempts/2026-12-08/18/9.md). **A** for the printed bits and for the opcode bytes in `kaspa-txscript` 2.2.0. **A** for the diagram's words and the chat lines. **C** for which input would sign the example hash. [18 attempt 10](attempts/2026-12-08/18/10.md) ran the continuation rule and the value check. **A** for those script results. **C** for a controller check this account script does not contain. Both tests were removed. Nothing was broadcast.
 
+## 11. The published pay shape rejects the drawn move
+
+**What.** `contracts/chain_vault.ag` requires one input and two outputs. The drawn move is two inputs and one output. On that fixture the input-count require is a false stack entry, the output-count require is a false stack entry, and reading output 1's covenant id is an out-of-bounds error. The receive claim allows a second input only when its covenant id is zero, and it requires the output's covenant id to be zero. The drawn controller fails the first. The staying account output fails the second. An input with no covenant id passes the sponsor rule and fails a check for the controller's id.
+
+The account amount equals the staying output. The controller amount does not. An output shrunk to the controller's 1,000,000 sompi passes the controller check and fails the account check. A second output of value 0 and a different script byte, bound under the same account id, still passes the account value check. The authorized-output count is then 2, and so is the covenant-output count of that id. An unbound extra output of 1 sompi also passes the value check and the authorized-count check. This pass did not ask consensus whether those amounts balance.
+
+An id check accepts a different script under the same controller id. A script check accepts a different id under the same script bytes. When the controller entry already carries the account id, the controller can authorize the output, the output id is still the account id, and the account value check still passes. [18 attempt 10](attempts/2026-12-08/18/10.md) is the distinct-id case, where that controller has no authorized output.
+
+**Why.** The drawing is not the published pay, and it is not the published claim. The value line from the open-lineage example protects the account balance only when it reads the account input. By itself it does not stop a second output that carries the same id. The count line does. A controller that already holds the account id is a second coin of that id, not a different covenant.
+
+**How.** [19 attempt 1](attempts/2026-12-08/19/1.md). **A** for the script results and for the requires in the two contract files. **C** for a node accepting the unbound extra output. The test was removed. Nothing was broadcast.
+
 ## Beside the vault
 
 **Recovery is still a design note.** `origin/master` at `d04d0fd` has the same Vault and inbox contract blobs as `1ceab424`. `docs/wallet.md` still says that if a signed transaction becomes permanently unusable, this profile has no skip or recovery branch. The paragraph added there describes a separately derived preimage, one transition that keeps the full balance and advances to a precommitted guard, a fee paid by an external input, a restored wallet submitting that preimage again, and a previously signed payment that can still confirm first. No contract file contains that transition. [12 attempt 1](attempts/2026-12-08/12/1.md) and [16 attempt 10](attempts/2026-12-08/16/10.md). **A** for the words and for the absence. This desk did not implement it.
@@ -134,4 +146,4 @@ On a fixture with those indexes, and with output 0 bound to the account input so
 
 The file lock and the fail-closed reservation were run. Power was not cut, so a Windows crash in the middle of that write stays **B**. The minimum and maximum digit bags were priced on [16 attempt 12](attempts/2026-12-08/16/12.md) and were not executed. A one-copy ladder was not compiled, and this page states no capacity for one. The recovery preimage was not derived. No mainnet transaction was sent. No second issue was opened. Upstream has no comment, issue, or pull request from this desk.
 
-A later pass is worth logging when it changes one of the ten readings. The script match in section 7 is already logged. The handoff example was not compiled, and the native post-quantum opcodes were not executed. The drawn two-input move was hashed, and its continuation and value opcodes were run locally. It was not submitted. `OpSigHash` was not added. The prototype named in that thread was not among the files this desk has.
+A later pass is worth logging when it changes one of the eleven readings. The script match in section 7 is already logged. The handoff example was not compiled, and the native post-quantum opcodes were not executed. The drawn two-input move was hashed, and its continuation, value, and published-shape opcodes were run locally. It was not submitted. A controller that already holds the account id and also carries a different script was not run as one fixture. `OpSigHash` was not added. The prototype named in that thread was not among the files this desk has.
