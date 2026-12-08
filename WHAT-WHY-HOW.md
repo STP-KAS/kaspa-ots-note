@@ -143,6 +143,7 @@ Each row is one logged pass. The same list grouped by day is [attempts/INDEX.md]
 | 08 23 attempt 10 | Can this pay leave a second output under the same covenant id? | [23/10](attempts/2026-12-08/23/10.md) |
 | 08 23 attempt 11 | Did the one `OpBlake3` on the vault-input binding run? | [23/11](attempts/2026-12-08/23/11.md) |
 | 08 23 attempt 12 | What did the failing numeric equal compare? | [23/12](attempts/2026-12-08/23/12.md) |
+| 08 23 attempt 13 | Does the sponsor signature already on the transaction cover an unbound copy of the vault script? | [23/13](attempts/2026-12-08/23/13.md) |
 
 ## What
 
@@ -546,6 +547,8 @@ Hour 23 attempt 10 added a 1,000,000 sompi output taken from the sponsor change.
 Hour 23 attempt 11 kept a condition stack on that vault-input binding. The meter is again 16,816. One `OpBlake3` was visited and it did not run. The last opcode is `OpVerify` and it did run. The condition depth is 3. The mode-1 branch is where a receipt destination is hashed. The direct side requires a receipt count of 0. This pass did not read the picked item. Nothing was broadcast. The page is [23/11](attempts/2026-12-08/23/11.md).
 
 Hour 23 attempt 12 read that numeric equal. The two items are `01` and an empty item. A longer stack item was not written out. Direct mode requires a receipt count of 0, and a second bound output makes that count 1. Nothing was broadcast. The page is [23/12](attempts/2026-12-08/23/12.md).
+
+Hour 23 attempt 13 ran the sponsor input before and after that unbound copy. Before, it returns ok at 100,001 script units. After, it fails with a false stack entry at the end of the script. The vault input on the edited transaction still returns ok at 182,675. `Funding::unlock` uses `SIG_HASH_ALL`. The sponsor witness was not replaced. Nothing was broadcast. The page is [23/13](attempts/2026-12-08/23/13.md).
 
 On 4 December, hour 19 attempt 2 walked the parent of that hour-18 accepting block. The payment is in the selected parent `17c3c66821a507664bf5bb0b5fc8b3cbff3df0793b1c3250ea5f70cb048d3d17` at DAA 640694908, index 258 of 298, compute sum 492,764, of which this payment is 12,060. The leftover compute is 7,236, so a second copy does not fit in that body. The same id is also in a non-chain blue at DAA 640694907. At 19:42 local the mempool was 26,826 and rising, virtual DAA rose by 106 in 10.016 seconds, and six chain blocks sat on compute 498,568 or next to it. The priority feerate was 6,032.15. The vault rate of 22,201 is above that bucket. A local greedy packer, which is not the node's builder, keeps one such payment and then fills compute with a stand-in sensor transaction, and it stops an otherwise empty block at 26 because transient mass runs out. The packer is `sim/pack.mjs`. **A** for the bodies and the live sample. **B** for the packer. The table is `attempts/2026-12-04/19/2.md`.
 
