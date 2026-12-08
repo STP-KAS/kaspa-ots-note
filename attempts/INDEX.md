@@ -4,10 +4,11 @@ Experimental. A row is a logged pass, not a finding to treat as settled. The lon
 
 ## 9 December
 
-The findings map is [FINDINGS.md](../FINDINGS.md). Hour 00 attempt 1 put an unbound output in front of the continuation. The owner witness accepts at 182,679. Nothing was broadcast.
+The findings map is [FINDINGS.md](../FINDINGS.md). Hour 00 attempt 2 copied the continuation script onto the receipt output. The vault input fails at 184,371. Nothing was broadcast. Hour 00 attempt 1 put an unbound output in front of the continuation. The owner witness accepts at 182,679. Nothing was broadcast.
 
 | Pass | Question | Page |
 | --- | --- | --- |
+| 00 attempt 2 | Does the receipt output accept the continuation script under the same covenant binding? | [00/2](2026-12-09/00/2.md) |
 | 00 attempt 1 | Does the owner witness still pass when an unbound output sits in front of the continuation? | [00/1](2026-12-09/00/1.md) |
 
 ## 8 December
