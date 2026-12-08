@@ -4,10 +4,11 @@ Experimental. A row is a logged pass, not a finding to treat as settled. The lon
 
 ## 8 December
 
-Hour 12 stayed on the vault pin. The queue pass did not talk to a synced node. After the node synced, hour 15 broadcast two rates into a mempool of 7. Hour 16 put 20 of each rate into a mempool of 0. The first body kept all 20 high payments and 6 low payments.
+Hour 12 stayed on the vault pin. The queue pass did not talk to a synced node. After the node synced, hour 15 broadcast two rates into a mempool of 7. Hour 16 put 20 of each rate into a mempool of 0. The first body kept all 20 high payments and 6 low payments. Attempt 11 counted the compiled redeem script and ran the nibble snippet locally.
 
 | Pass | Question | Page |
 | --- | --- | --- |
+| 16 attempt 11 | Does the compiled nibble sum match a plain nibble sum, and how much of the redeem script is the unrolled endpoint? | [16/11](2026-12-08/16/11.md) |
 | 16 attempt 9 | When 20 payments at each rate share a quiet mempool, which 26 does the first body keep? | [16/9](2026-12-08/16/9.md) |
 | 16 attempt 10 | Did the recovery design become code? | [16/10](2026-12-08/16/10.md) |
 | 16 attempt 8 | Is the signature-script length constant across these two rates? | [16/8](2026-12-08/16/8.md) |
