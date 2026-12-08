@@ -4,10 +4,11 @@ Experimental. A row is a logged pass, not a finding to treat as settled. The lon
 
 ## 8 December
 
-Hour 12 stayed on the vault pin. The queue pass did not talk to a synced node. After the node synced, hour 15 broadcast two rates into a mempool of 7. Hour 16 put 20 of each rate into a mempool of 0. The first body kept all 20 high payments and 6 low payments. Attempt 11 counted the compiled redeem script and ran the nibble snippet locally. Attempt 12 metered one fixture payment's script units. Attempt 13 names the second Blake2b. Attempt 14 names the 33 bytes inside the 75-byte insert. Attempt 15 constructs that word. Attempt 16 checks it on a direct payment.
+Hour 12 stayed on the vault pin. The queue pass did not talk to a synced node. After the node synced, hour 15 broadcast two rates into a mempool of 7. Hour 16 put 20 of each rate into a mempool of 0. The first body kept all 20 high payments and 6 low payments. Attempt 11 counted the compiled redeem script and ran the nibble snippet locally. Attempt 12 metered one fixture payment's script units. Attempt 13 names the second Blake2b. Attempt 14 names the 33 bytes inside the 75-byte insert. Attempt 15 constructs that word. Attempt 16 checks it on a direct payment. Attempt 17 runs the receipt hash.
 
 | Pass | Question | Page |
 | --- | --- | --- |
+| 16 attempt 17 | When the payment creates a receipt, what does the other Blake2b hash? | [16/17](2026-12-08/16/17.md) |
 | 16 attempt 16 | Does a direct payment's continuation output commit to the same receipt-template word? | [16/16](2026-12-08/16/16.md) |
 | 16 attempt 15 | Once a vault is constructed, is the first state word the Receipt template hash? | [16/15](2026-12-08/16/15.md) |
 | 16 attempt 14 | What are the 33 bytes inside the 75-byte insert? | [16/14](2026-12-08/16/14.md) |
