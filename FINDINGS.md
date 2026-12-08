@@ -12,7 +12,7 @@ The compiled redeem script matches the authored `pay`. Further opcode pages woul
 
 What this desk did: ran the locked suite, matched the published measurement tables, and asked TN10 to take the payments. A local drill restored a spent guard. A local grind built a third transcript from released signatures. The hour-16 pages then checked the script. This hour checked one seed against two vaults.
 
-What this desk wants: a reader who can say who enforces one signature, where the allowance goes, and what twenty-six means once a block is carrying other transactions. The seven sections are those answers. The open list is at the end.
+What this desk wants: a reader who can say who enforces one signature, where the allowance goes, what a deposit does, and what twenty-six means once a block is carrying other transactions. The eight sections are those answers. The open list is at the end.
 
 ## What he asked
 
@@ -44,7 +44,13 @@ On 3 December 2026 Michael Sutton asked for eyes on the security note, the Argen
 
 ## 4. The allowance is surplus the assembler places
 
-**What.** The contract requires the vault input, minus the next vault output, minus the payment, to equal the allowance. The allowance is at least 0 and the payment is above 0. The honest builder in `receive-vault.rs` leaves those sompi in the fee. The same vault signature script also verifies when that surplus is paid to an ordinary output. Direct, Receipt, and Credit each do this. On the receipt, the redirected outputs are the continuation 18,960,000,000 sompi, the receipt of 1,000,000,000, an unbound 40,000,000, and the sponsor change of 1,950,000,000. On the credit, the second output is the receiver at 21,000,000,000 sompi and the unbound 40,000,000 is again present. The redirect fee is 50,000,000 sompi. The honest build's fee is 90,000,000. With the temporary line compiled in, a fee of 5,000,000 sompi and the same 40,000,000 sompi output fails the vault script on a receipt and on a credit. A fee of 50,000,000 sompi with that output still verifies, and its vault signature script matches the honest build. A fee equal to the allowance, 40,000,000 sompi, with a side output of the same amount, also verifies on both modes. The signature script again matches the honest build. Separately, the direct probe has a shape above the relay floor the program prints: an added input pays the fee, and the extra output still receives the signed allowance. A temporary line `require(fee >= allowance)` rejects the direct redirect. On that patched script the self-funded fixture moves from transient mass 38,120 to 39,964, and the empty-block quotient on that fixture moves from 26 to 25. The clone is `1ceab424` again.
+**What.** The contract requires the vault input, minus the next vault output, minus the payment, to equal the allowance. The allowance is at least 0 and the payment is above 0. The honest builder leaves those sompi in the fee. The same vault signature script also verifies when that surplus is an ordinary output. Direct, Receipt, and Credit each do this on the unmodified script.
+
+On the receipt, the redirected outputs are a continuation of 18,960,000,000 sompi, a receipt of 1,000,000,000 sompi, an unbound 40,000,000 sompi, and a sponsor change of 1,950,000,000 sompi. On the credit, the receiver output is 21,000,000,000 sompi and the unbound 40,000,000 sompi is present. The redirect fee is 50,000,000 sompi. The honest fee is 90,000,000 sompi.
+
+With `require(fee >= allowance)` compiled in, a 5,000,000 sompi fee and that 40,000,000 sompi output fails the vault script on a receipt and on a credit. A fee of 40,000,000 sompi, equal to the side output, verifies. A fee of 50,000,000 sompi verifies too. In both verifying cases the vault signature script matches the honest build. The line was removed. On the earlier direct patch, the same kind of line moved the self-funded fixture from transient mass 38,120 to 39,964, and the empty-block count on that fixture from 26 to 25.
+
+The direct probe also has a shape above the relay floor this program prints. An added input pays the fee, and the extra output still receives the signed allowance.
 
 **Why.** The short post says a third party can sponsor the payment or bump the fee. Both of those shapes exist. The owner has also authorized the surplus to leave the vault, and the assembler chooses the output that receives it. An allowance of 0, with the fee on a sponsor input, is the setting that matches the code a person can clone today.
 
@@ -76,6 +82,14 @@ With the mempool at 7, the first bodies kept 26 payments at rate 22,201. With th
 
 **How.** [16 attempts 13 through 38](attempts/INDEX.md#8-december). Where the engine was run, the opcode charger matched `used_script_units`. Attempts 33 through 38 read the redeem bytes and did not run the engine again. **A.**
 
+## 8. A deposit carries no owner signature
+
+**What.** Anyone may add KAS above the vault's minimum. The owner signs when paying out. On TN10, an inbox sweep of 100,000,001 sompi was included, and that transaction has no owner transcript. The same node rejected a one-sompi short credit, a second inbox input, a continuation of 59,000,000 sompi, and a continuation whose guard was the previous guard. A second sweep added a 20,000,000 sompi deposit plus an 80,000,000 sompi supplement. The kept sweep's masses were compute 9,481, transient 30,604, and storage 0.
+
+**Why.** The reusable address is the part of this prototype a person would use. Sections 1 through 3 are about the pay-out. A deposit does not burn a pay witness that is still current for that guard. That is why restoring the guard, or failing to broadcast, leaves the authorization in place.
+
+**How.** [21 attempt 2](attempts/2026-12-03/21/2.md). **A** for that sweep and those rejects. The later inbox builder at `d04d0fd` uses Argent's unbound-actor path. The published inbox address still matched, and the contract blob did not change. [12 attempt 1](attempts/2026-12-08/12/1.md). **A** for the blob and the address check.
+
 ## Beside the vault
 
 **Recovery is still a design note.** `origin/master` at `d04d0fd` has the same Vault and inbox contract blobs as `1ceab424`. `docs/wallet.md` still says that if a signed transaction becomes permanently unusable, this profile has no skip or recovery branch. The paragraph added there describes a separately derived preimage, one transition that keeps the full balance and advances to a precommitted guard, a fee paid by an external input, a restored wallet submitting that preimage again, and a previously signed payment that can still confirm first. No contract file contains that transition. [12 attempt 1](attempts/2026-12-08/12/1.md) and [16 attempt 10](attempts/2026-12-08/16/10.md). **A** for the words and for the absence. This desk did not implement it.
@@ -86,4 +100,4 @@ With the mempool at 7, the first bodies kept 26 payments at rate 22,201. With th
 
 The file lock and the fail-closed reservation were run. Power was not cut, so a Windows crash in the middle of that write stays **B**. The minimum and maximum digit bags were priced on [16 attempt 12](attempts/2026-12-08/16/12.md) and were not executed. A one-copy ladder was not compiled, and this page states no capacity for one. The recovery preimage was not derived. No mainnet transaction was sent. No second issue was opened. Upstream has no comment, issue, or pull request from this desk.
 
-A later pass is worth logging when it changes one of the seven readings. The script match in section 7 is already logged.
+A later pass is worth logging when it changes one of the eight readings. The script match in section 7 is already logged.
