@@ -150,6 +150,7 @@ Each row is one logged pass. The same list grouped by day is [attempts/INDEX.md]
 | 08 23 attempt 17 | On the third bound output, does the stop visit `OpBlake3`? | [23/17](attempts/2026-12-08/23/17.md) |
 | 09 00 attempt 1 | Does the owner witness still pass when an unbound output sits in front of the continuation? | [00/1](attempts/2026-12-09/00/1.md) |
 | 09 00 attempt 2 | Does the receipt output accept the continuation script under the same covenant binding? | [00/2](attempts/2026-12-09/00/2.md) |
+| 09 00 attempt 3 | If the sponsor signs the leading unbound output, do both inputs accept? | [00/3](attempts/2026-12-09/00/3.md) |
 
 ## What
 
@@ -567,6 +568,8 @@ Hour 23 attempt 17 counted `OpBlake3` on that two-copy run. The visit count is 0
 Hour 00 on 9 December moved 1,000,000 sompi from the sponsor change onto a new unbound output at index 0. The continuation, still bound to the vault input, is output 1. The payment is output 2. The vault signature script was not replaced. The vault input returns ok at 182,679 script units. The unmodified run is 182,675. The sponsor input was not executed. Nothing was broadcast. The page is [00/1](attempts/2026-12-09/00/1.md).
 
 Hour 00 attempt 2 copied the continuation script onto the receipt output and left the covenant binding. Both scripts are 35 bytes. The unmodified vault input returns ok at 184,372 script units. After the copy it fails verification at 184,371. The witness was not replaced. The sponsor input was not executed. Nothing was broadcast. The page is [00/2](attempts/2026-12-09/00/2.md).
+
+Hour 00 attempt 3 replaced the sponsor signature on that leading output with a fresh `SIG_HASH_ALL`. The signature was not printed. The stale sponsor witness fails at 100,000 script units. The fresh sponsor input returns ok at 100,001. The vault input returns ok at 182,679. The leading output has no covenant binding. This pass does not say the sponsor can move the vault. Nothing was broadcast. The page is [00/3](attempts/2026-12-09/00/3.md).
 
 On 4 December, hour 19 attempt 2 walked the parent of that hour-18 accepting block. The payment is in the selected parent `17c3c66821a507664bf5bb0b5fc8b3cbff3df0793b1c3250ea5f70cb048d3d17` at DAA 640694908, index 258 of 298, compute sum 492,764, of which this payment is 12,060. The leftover compute is 7,236, so a second copy does not fit in that body. The same id is also in a non-chain blue at DAA 640694907. At 19:42 local the mempool was 26,826 and rising, virtual DAA rose by 106 in 10.016 seconds, and six chain blocks sat on compute 498,568 or next to it. The priority feerate was 6,032.15. The vault rate of 22,201 is above that bucket. A local greedy packer, which is not the node's builder, keeps one such payment and then fills compute with a stand-in sensor transaction, and it stops an otherwise empty block at 26 because transient mass runs out. The packer is `sim/pack.mjs`. **A** for the bodies and the live sample. **B** for the packer. The table is `attempts/2026-12-04/19/2.md`.
 
