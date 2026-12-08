@@ -18,6 +18,7 @@ The long page is [WHAT-WHY-HOW.md](WHAT-WHY-HOW.md). The list below is the short
 | --- | --- |
 | What the vault is | [What](WHAT-WHY-HOW.md#what) |
 | Every logged pass, grouped | [Attempts](attempts/INDEX.md) |
+| The 8 December pin check | [8 December](attempts/INDEX.md#8-december) |
 | The 4 December congestion passes | [4 December](attempts/INDEX.md#4-december) |
 | Where the hour-18 payment sat | [19 attempt 2](attempts/2026-12-04/19/2.md) |
 | Twenty-six payments in one quiet body | [19 attempt 1](attempts/2026-12-04/19/1.md) |
@@ -30,4 +31,4 @@ The long page is [WHAT-WHY-HOW.md](WHAT-WHY-HOW.md). The list below is the short
 
 The desk ran the locked test suite and the measurement programs locally. A later pass built the same vault against the running TN10 node. The node and the miner were left running. One funding output was spent into a vault, and two competing pays were submitted. The page records which one the node kept.
 
-The run map is the first table in [WHAT-WHY-HOW.md](WHAT-WHY-HOW.md#runs). Latest logged pass: [2026-12-04 19 attempt 2](attempts/2026-12-04/19/2.md). The hour-18 payment sits in the previous chain block, whose leftover compute is 7,236, and tonight's chain blocks are full again while the priority feerate is about 6,032. The empty-block count of 26 is [attempt 1](attempts/2026-12-04/19/1.md).
+The run map is the first table in [WHAT-WHY-HOW.md](WHAT-WHY-HOW.md#runs). Latest logged pass: [2026-12-08 12 attempt 1](attempts/2026-12-08/12/1.md). Sutton's master is `d04d0fd`. The vault contracts are the same blobs as `1ceab424`, and the locked suite on that pin passed 41 tests. The desk node was importing the UTXO set, with virtual DAA 0, so this pass did not broadcast. The 4 December congestion pages remain [19 attempt 2](attempts/2026-12-04/19/2.md) and [19 attempt 1](attempts/2026-12-04/19/1.md).

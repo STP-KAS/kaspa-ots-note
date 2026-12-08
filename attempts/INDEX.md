@@ -2,6 +2,14 @@
 
 Experimental. A row is a logged pass, not a finding to treat as settled. The long writeup is [WHAT-WHY-HOW.md](../WHAT-WHY-HOW.md). The labels are in the [disclaimer](../DISCLAIMER.md).
 
+## 8 December
+
+The pin moved. The node was importing the UTXO set, so this pass stayed local.
+
+| Pass | Question | Page |
+| --- | --- | --- |
+| 12 attempt 1 | What moved after `1ceab424`, and which measurements still hold during UTXO import? | [12/1](2026-12-08/12/1.md) |
+
 ## 4 December
 
 Congestion, the fee, and how many self-funded payments fit.
