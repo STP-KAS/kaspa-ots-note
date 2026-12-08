@@ -54,6 +54,8 @@ The same evening he described the shape he wants at capacity. With the right has
 
 The split is the part a builder can use without the figures. High-value coins move to a hash-based signature. Outputs that live in public only for a short mempool interval can keep Schnorr. The vault is a covenant that already tries the first half, at script size, without a hard fork. Native verification is the half he says is still to be embedded.
 
+One public branch prices that native half and leaves it switched off. `RossKU/rusty-kaspa` `pq-checksig` at `10b0db87` adds four opcodes, `0xdb` through `0xde`, and sets `pq_signatures_activation` to `never()` on mainnet, testnet, simnet, and devnet. The execute path returns `InvalidOpcode` while the flag is off. The same commit prices a stateful SHRINCS check at 8 Schnorr equivalents. On the vault clone's `kaspa-consensus-core` 2.1.0 that is 800,000 script units, budget 80. The measured direct payment is 182,607 script units, budget 18. The smallest limited-signature price in that table, 5 equivalents, divides the 500,000-gram block compute limit into 100 when the check is the only compute. His "about 100 signatures per block" remains his sentence. This division is the branch's price, not a block this desk packed. A KOC signature is 2,080 bytes, and that length matches none of the branch's SHRINCS indicator lengths. The log is [18 attempt 8](attempts/2026-12-08/18/8.md). **A** for the meter arithmetic and the length check. **B** for the equivalents as the branch states them. **C** for a capacity. The queue model below is a different mechanism.
+
 ## MuHash, as the code commits it
 
 Read at `68cf8a51`. **A** for the following, which is in the files.
@@ -196,3 +198,5 @@ Sompolinsky, reposted by Sutton the same night. "10 blocks per second Nakamoto C
 Ethereum Foundation, 6 December, BN254. The post his opcode note quotes.
 
 `kaspanet/rusty-kaspa` `68cf8a51`, files named above. The MuHash comment and the add and remove paths.
+
+`RossKU/rusty-kaspa` branch `pq-checksig` at `10b0db87`. The opcode and price files named in the signature section. Read for the meter comparison in [18 attempt 8](attempts/2026-12-08/18/8.md). Not executed.

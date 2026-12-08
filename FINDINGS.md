@@ -12,7 +12,7 @@ The compiled redeem script matches the authored `pay`. Further opcode pages woul
 
 What this desk did: ran the locked suite, matched the published measurement tables, and asked TN10 to take the payments. A local drill restored a spent guard. A local grind built a third transcript from released signatures. The hour-16 pages then checked the script. This hour checked one seed against two vaults.
 
-What this desk wants: a reader who can say who enforces one signature, where the allowance goes, what a deposit does, and what twenty-six means once a block is carrying other transactions. The eight sections are those answers. The open list is at the end.
+What this desk wants: a reader who can say who enforces one signature, where the allowance goes, what a deposit does, and what twenty-six means once a block is carrying other transactions. The nine sections are those answers, plus what a proposed handoff hash binds and what one native check is billed. The open list is at the end.
 
 ## What he asked
 
@@ -72,7 +72,7 @@ With the mempool at 7, the first bodies kept 26 payments at rate 22,201. With th
 
 **Why.** The script prototype spends almost one full budget on one input, and the block spends its transient budget at twenty-six of those inputs. On 6 December he said a native embedding had measured about 16 times faster verification than the script path, and that the shape he was describing was about 100 signatures per block. **B** for those two sentences. This desk did not re-time them. **C** for using either figure as a capacity this desk has run.
 
-**How.** [16 attempt 12](attempts/2026-12-08/16/12.md), [16 attempt 21](attempts/2026-12-08/16/21.md), [16 attempt 22](attempts/2026-12-08/16/22.md), and [16 attempt 23](attempts/2026-12-08/16/23.md). The native sentences are in [PQ.md](PQ.md).
+**How.** [16 attempt 12](attempts/2026-12-08/16/12.md), [16 attempt 21](attempts/2026-12-08/16/21.md), [16 attempt 22](attempts/2026-12-08/16/22.md), and [16 attempt 23](attempts/2026-12-08/16/23.md). The native sentences are in [PQ.md](PQ.md). The branch prices on this same meter are [18 attempt 8](attempts/2026-12-08/18/8.md) and section 9.
 
 ## 7. The compiled script matches the authored pay
 
@@ -88,16 +88,36 @@ With the mempool at 7, the first bodies kept 26 payments at rate 22,201. With th
 
 **Why.** The reusable address is the part of this prototype a person would use. Sections 1 through 3 are about the pay-out. A deposit does not burn a pay witness that is still current for that guard. That is why restoring the guard, or failing to broadcast, leaves the authorization in place.
 
-**How.** [21 attempt 2](attempts/2026-12-03/21/2.md). **A** for that sweep and those rejects. The later inbox builder at `d04d0fd` uses Argent's unbound-actor path. The published inbox address still matched, and the contract blob did not change. [12 attempt 1](attempts/2026-12-08/12/1.md). **A** for the blob and the address check.
+**How.** [21 attempt 2](attempts/2026-12-03/21/2.md). **A** for that sweep and those rejects. The later inbox builder at `d04d0fd` uses Argent's unbound-actor path. The published inbox address still matched, and the contract blob did not change. [12 attempt 1](attempts/2026-12-08/12/1.md). **A** for the blob and the address check. The two requires that let a later script keep the same id are in section 9.
+
+## 9. A handoff hash binds the outpoint. A native check is a larger script bill
+
+**What.** A desk proposal for an open lineage, read on 8 December 2026, would let a vault entry hand its covenant id to a script chosen at spend time. The example hash is the tag `KOC1/upgrade`, a 32-byte salt, the outpoint transaction id, the index as 8 bytes, and the successor scriptPubKey. That hash is the digit string `recover_key` checks. The pay path's digit string is `blake3` of `KOC2/msg`, its salt, and the KOC2 intent.
+
+On a fixture seed of 32 bytes of `0x71`, the example hash reached a nibble sum of 480 at trial 22. The endpoint arithmetic returned the public key. The preimage is 118 bytes for a 34-byte script. Changing the transaction id, the index, the endianness of the index, a 4-byte index, or the script made that proof fail. Appending an 8-byte amount made it fail. Hashing the 118 bytes again produced the same digest. The zero word as predecessor did not match this guard. The guard check in the example is `KOC1/link` of the predecessor and the recovered key.
+
+`SigningKey::sign` and `SigningKey::sign_v2` of that same preimage each verified in their own domain. Neither proof recovered the key from the example hash. A KOC2 pay of the same seed verified with `verify_v2`. Its proof failed the example recovery, and the example proof failed `verify` and `verify_v2` on the pay transcript. The pay transcript does not contain this fixture's transaction id. `from_seed` produced all four uses of the seed. The proposal says the wallet reserves the old key across pay and upgrade. This library signed both shapes.
+
+`contracts/deposit_inbox.ag` at `1ceab424` requires input 1's covenant id to equal the stored vault id, and the authorized output's script to equal input 1's script. It does not compare a template hash. The published sweep in section 8 already carries no owner transcript. This pass did not build a successor script and did not re-run that sweep.
+
+The branch [`pq-checksig`](https://github.com/RossKU/rusty-kaspa/tree/pq-checksig) at `10b0db87` adds `OpCheckSigPq` at `0xdb`, `OpCheckSigPqVerify` at `0xdc`, `OpCheckMultiSigPq` at `0xdd`, and `OpCheckMultiSigPqVerify` at `0xde`. Each signs the same signature hash as `OpCheckSig`. `pq_signatures_activation` is `ForkActivation::never()` on mainnet, testnet, simnet, and devnet in that commit. The execute path returns `InvalidOpcode` while the flag is off. This desk did not replace kaspad and did not ask the node to run the opcodes.
+
+On this clone's `kaspa-consensus-core` 2.1.0, one gram is 100 script units and one Schnorr equivalent is 100,000 script units. Budget 18 allows 189,999. The branch prices a stateful SHRINCS check at 8 equivalents: 800,000 script units, budget 80. Stateless SHRINCS is 24, SLH-DSA-SHA2-128s is 34, SLH-DSA-SHA2-128-24 is 5, and SLH-DSA-SHAKE-192f is 421. The block compute limit in that crate is 500,000 grams. If the check is the only compute, those prices are 62, 20, 14, 100, and 1 per block. The measured ladder, 182,607 script units, is 1,826 grams and a remainder of 7, and it still fits budget 18. The published self-funded payment's compute mass is 12,060 for the whole transaction. Eight thousand grams sits above the vault input's script grams and below that whole-transaction figure.
+
+A KOC signature is 2,080 bytes. The branch's SHRINCS lengths are 5,777 for the stateless indicator and 548 through 4,619 for the others. None of the 256 indicator lengths is 2,080 or 2,081. A SHRINCS public key is 48 bytes. This public key is 32. The branch's stateful sum is 32 digits to 240. KOC sums 64 digits to 480. This pass did not run that verifier.
+
+**Why.** Section 1's pay transcript leaves the outpoint out, so a restored guard revives a witness. This example puts the outpoint and the successor script in, and leaves the amount to a script require. KOC1 signs the outpoint and both amounts. The example is a third transcript, and the published signer does not produce it. The inbox already follows the id and the script it is spending. A native opcode on that branch is a different verifier, gated off, and its consensus bill for one stateful check is larger than the script ladder's bill. Section 5's cap of twenty-six remains the transient mass of the script payment. The figures 62 and 100 are divisions of the branch's prices by the block compute limit. They are not a block this desk packed.
+
+**How.** [18 attempt 8](attempts/2026-12-08/18/8.md). The proposal was read locally and was not compiled. The branch files are `crypto/txscript/src/pq_signatures/tags.rs`, `crypto/txscript/src/pq_signatures/shrincs.rs`, `crypto/txscript/src/opcodes/mod.rs`, and `consensus/core/src/config/params.rs` at `10b0db87`. **A** for the fixture run and for the arithmetic on this crate's meter. **A** for the activation lines and the length anchors in those files. **B** for the prices as that branch states them. **C** for a packed capacity, and for a migrated inbox this desk has not executed.
 
 ## Beside the vault
 
 **Recovery is still a design note.** `origin/master` at `d04d0fd` has the same Vault and inbox contract blobs as `1ceab424`. `docs/wallet.md` still says that if a signed transaction becomes permanently unusable, this profile has no skip or recovery branch. The paragraph added there describes a separately derived preimage, one transition that keeps the full balance and advances to a precommitted guard, a fee paid by an external input, a restored wallet submitting that preimage again, and a previously signed payment that can still confirm first. No contract file contains that transition. [12 attempt 1](attempts/2026-12-08/12/1.md) and [16 attempt 10](attempts/2026-12-08/16/10.md). **A** for the words and for the absence. This desk did not implement it.
 
-**The hash queue is a different mechanism.** In the model, a window of six stays inside `2N+2`. A window of five breaks at step 551. The queue commits to a history of adds and removes. It does not check a one-time key. This vault does not commit the UTXO set. [PQ.md](PQ.md) and [8 December attempt 1](attempts/2026-12-08/1.md). **A** for the model runs. The two constructions stay separate.
+**The hash queue is a different mechanism.** In the model, a window of six stays inside `2N+2`. A window of five breaks at step 551. The queue commits to a history of adds and removes. It does not check a one-time key. This vault does not commit the UTXO set. [PQ.md](PQ.md) and [8 December attempt 1](attempts/2026-12-08/1.md). **A** for the model runs. The queue, the handoff hash, and the native opcode stay three readings.
 
 ## Still open
 
 The file lock and the fail-closed reservation were run. Power was not cut, so a Windows crash in the middle of that write stays **B**. The minimum and maximum digit bags were priced on [16 attempt 12](attempts/2026-12-08/16/12.md) and were not executed. A one-copy ladder was not compiled, and this page states no capacity for one. The recovery preimage was not derived. No mainnet transaction was sent. No second issue was opened. Upstream has no comment, issue, or pull request from this desk.
 
-A later pass is worth logging when it changes one of the eight readings. The script match in section 7 is already logged.
+A later pass is worth logging when it changes one of the nine readings. The script match in section 7 is already logged. The handoff example was not compiled, and the native opcodes were not executed.
