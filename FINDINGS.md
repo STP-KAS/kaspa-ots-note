@@ -12,7 +12,7 @@ The compiled redeem script matches the authored `pay`. Further opcode pages woul
 
 What this desk did: ran the locked suite, matched the published measurement tables, and asked TN10 to take the payments. A local drill restored a spent guard. A local grind built a third transcript from released signatures. The hour-16 pages then checked the script. This hour checked one seed against two vaults.
 
-What this desk wants: a reader who can say who enforces one signature, where the allowance goes, what a deposit does, and what twenty-six means once a block is carrying other transactions. The eleven sections are those answers, plus what a proposed handoff hash binds, what one native check is billed, which existing signature-hash flag signs the drawn controller swap, and which published require rejects that swap. The open list is at the end.
+What this desk wants: a reader who can say who enforces one signature, where the allowance goes, what a deposit does, and what twenty-six means once a block is carrying other transactions. The twelve sections are those answers, plus what a proposed handoff hash binds, what one native check is billed, which existing signature-hash flag signs the drawn controller swap, which published require rejects that swap, and which script a deposit copies. The open list is at the end.
 
 ## What he asked
 
@@ -88,7 +88,7 @@ With the mempool at 7, the first bodies kept 26 payments at rate 22,201. With th
 
 **Why.** The reusable address is the part of this prototype a person would use. Sections 1 through 3 are about the pay-out. A deposit does not burn a pay witness that is still current for that guard. That is why restoring the guard, or failing to broadcast, leaves the authorization in place.
 
-**How.** [21 attempt 2](attempts/2026-12-03/21/2.md). **A** for that sweep and those rejects. The later inbox builder at `d04d0fd` uses Argent's unbound-actor path. The published inbox address still matched, and the contract blob did not change. [12 attempt 1](attempts/2026-12-08/12/1.md). **A** for the blob and the address check. The two requires that let a later script keep the same id are in section 9.
+**How.** [21 attempt 2](attempts/2026-12-03/21/2.md). **A** for that sweep and those rejects. The later inbox builder at `d04d0fd` uses Argent's unbound-actor path. The published inbox address still matched, and the contract blob did not change. [12 attempt 1](attempts/2026-12-08/12/1.md). **A** for the blob and the address check. The two requires that let a later script keep the same id are in section 9. A zero-value coin of that id, carrying a different script, satisfies the sweep's copy. The original script does not. [19 attempt 2](attempts/2026-12-08/19/2.md).
 
 ## 9. A handoff hash binds the outpoint. A native check is a larger script bill
 
@@ -136,6 +136,16 @@ An id check accepts a different script under the same controller id. A script ch
 
 **How.** [19 attempt 1](attempts/2026-12-08/19/1.md). **A** for the script results and for the requires in the two contract files. **C** for a node accepting the unbound extra output. The test was removed. Nothing was broadcast.
 
+## 12. The inbox copies the coin it finds
+
+**What.** A second coin that already carries the account id, with a different script, can authorize an output of the full account balance and a third script. The account input's authorized count is then not 1. The account amount still equals the output. The authorizer's own amount does not. A constructed coin of value 0 under that id can move to another script at value 0, and the id stays.
+
+The inbox sweep requires the output script to equal the script of input 1, and the value increase to cover the deposit. On a fixture whose input 1 is that zero coin, script byte `0xb4`, those checks pass and the deposit sits on `0xb4`. The same output scripted as the original account byte fails the copy. One sompi less fails the increase. The sweep does not consult a template.
+
+**Why.** Section 8's deposit carries no owner transcript. Section 9's inbox follows the id and the script it is spending. A second coin of the id is enough to choose that script. Section 11's value line, read against the account, does not stop this authorizer. The published pay entry is still a one-input script, and this fixture is not that entry.
+
+**How.** [19 attempt 2](attempts/2026-12-08/19/2.md). **A** for the script results and for the inbox requires. **C** for a confirmed zero coin. The test was removed. Nothing was broadcast.
+
 ## Beside the vault
 
 **Recovery is still a design note.** `origin/master` at `d04d0fd` has the same Vault and inbox contract blobs as `1ceab424`. `docs/wallet.md` still says that if a signed transaction becomes permanently unusable, this profile has no skip or recovery branch. The paragraph added there describes a separately derived preimage, one transition that keeps the full balance and advances to a precommitted guard, a fee paid by an external input, a restored wallet submitting that preimage again, and a previously signed payment that can still confirm first. No contract file contains that transition. [12 attempt 1](attempts/2026-12-08/12/1.md) and [16 attempt 10](attempts/2026-12-08/16/10.md). **A** for the words and for the absence. This desk did not implement it.
@@ -146,4 +156,4 @@ An id check accepts a different script under the same controller id. A script ch
 
 The file lock and the fail-closed reservation were run. Power was not cut, so a Windows crash in the middle of that write stays **B**. The minimum and maximum digit bags were priced on [16 attempt 12](attempts/2026-12-08/16/12.md) and were not executed. A one-copy ladder was not compiled, and this page states no capacity for one. The recovery preimage was not derived. No mainnet transaction was sent. No second issue was opened. Upstream has no comment, issue, or pull request from this desk.
 
-A later pass is worth logging when it changes one of the eleven readings. The script match in section 7 is already logged. The handoff example was not compiled, and the native post-quantum opcodes were not executed. The drawn two-input move was hashed, and its continuation, value, and published-shape opcodes were run locally. It was not submitted. A controller that already holds the account id and also carries a different script was not run as one fixture. `OpSigHash` was not added. The prototype named in that thread was not among the files this desk has.
+A later pass is worth logging when it changes one of the twelve readings. The script match in section 7 is already logged. The handoff example was not compiled, and the native post-quantum opcodes were not executed. The drawn two-input move was hashed, and its continuation, value, and published-shape opcodes were run locally. It was not submitted. The inbox copy was run on a constructed zero coin, not on a coin a node had created. `OpSigHash` was not added. The prototype named in that thread was not among the files this desk has.
