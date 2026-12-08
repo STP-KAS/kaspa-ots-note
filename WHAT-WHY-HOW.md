@@ -142,6 +142,7 @@ Each row is one logged pass. The same list grouped by day is [attempts/INDEX.md]
 | 08 23 attempt 9 | What does the engine report when the checked-in scenario receives and then spends the new outpoint with the same owner proof? | [23/9](attempts/2026-12-08/23/9.md) |
 | 08 23 attempt 10 | Can this pay leave a second output under the same covenant id? | [23/10](attempts/2026-12-08/23/10.md) |
 | 08 23 attempt 11 | Did the one `OpBlake3` on the vault-input binding run? | [23/11](attempts/2026-12-08/23/11.md) |
+| 08 23 attempt 12 | What did the failing numeric equal compare? | [23/12](attempts/2026-12-08/23/12.md) |
 
 ## What
 
@@ -543,6 +544,8 @@ Hour 23 attempt 9 re-ran the checked-in `scenario`. It signs one direct payment,
 Hour 23 attempt 10 added a 1,000,000 sompi output taken from the sponsor change. Bound to the vault input with the current script and the current covenant id, the vault script fails at 16,816 script units. The tail is `Op6`, `OpPick`, `OpFalse`, `OpNumEqual`, `OpVerify`, after one visited `OpBlake3`. This pass did not name that line. Bound to the sponsor, context construction fails the genesis-id check on input 0 and the script does not run. With no covenant binding, the same script leaves the vault input at 182,675. Clearing the covenant id on the spent entry fails the genesis-id check on input 1. Clearing the output bindings as well stops at `OpAuthOutputIdx`: input 1 has 0 authorized outputs, at 16,344 script units and no `OpBlake3`. The sponsor input was not executed. Nothing was broadcast. The page is [23/10](attempts/2026-12-08/23/10.md).
 
 Hour 23 attempt 11 kept a condition stack on that vault-input binding. The meter is again 16,816. One `OpBlake3` was visited and it did not run. The last opcode is `OpVerify` and it did run. The condition depth is 3. The mode-1 branch is where a receipt destination is hashed. The direct side requires a receipt count of 0. This pass did not read the picked item. Nothing was broadcast. The page is [23/11](attempts/2026-12-08/23/11.md).
+
+Hour 23 attempt 12 read that numeric equal. The two items are `01` and an empty item. A longer stack item was not written out. Direct mode requires a receipt count of 0, and a second bound output makes that count 1. Nothing was broadcast. The page is [23/12](attempts/2026-12-08/23/12.md).
 
 On 4 December, hour 19 attempt 2 walked the parent of that hour-18 accepting block. The payment is in the selected parent `17c3c66821a507664bf5bb0b5fc8b3cbff3df0793b1c3250ea5f70cb048d3d17` at DAA 640694908, index 258 of 298, compute sum 492,764, of which this payment is 12,060. The leftover compute is 7,236, so a second copy does not fit in that body. The same id is also in a non-chain blue at DAA 640694907. At 19:42 local the mempool was 26,826 and rising, virtual DAA rose by 106 in 10.016 seconds, and six chain blocks sat on compute 498,568 or next to it. The priority feerate was 6,032.15. The vault rate of 22,201 is above that bucket. A local greedy packer, which is not the node's builder, keeps one such payment and then fills compute with a stand-in sensor transaction, and it stops an otherwise empty block at 26 because transient mass runs out. The packer is `sim/pack.mjs`. **A** for the bodies and the live sample. **B** for the packer. The table is `attempts/2026-12-04/19/2.md`.
 
