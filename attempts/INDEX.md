@@ -4,10 +4,20 @@ Experimental. A row is a logged pass, not a finding to treat as settled. The lon
 
 ## 8 December
 
-Hour 12 stayed on the vault pin. The queue pass did not talk to a synced node. After the node synced, hour 15 broadcast two rates into a mempool of 7.
+Hour 12 stayed on the vault pin. The queue pass did not talk to a synced node. After the node synced, hour 15 broadcast two rates into a mempool of 7. Hour 16 put 20 of each rate into a mempool of 0. The first body kept all 20 high payments and 6 low payments.
 
 | Pass | Question | Page |
 | --- | --- | --- |
+| 16 attempt 9 | When 20 payments at each rate share a quiet mempool, which 26 does the first body keep? | [16/9](2026-12-08/16/9.md) |
+| 16 attempt 10 | Did the recovery design become code? | [16/10](2026-12-08/16/10.md) |
+| 16 attempt 8 | Is the signature-script length constant across these two rates? | [16/8](2026-12-08/16/8.md) |
+| 16 attempt 7 | Does the same transcript sign twice, and does a different allowance get refused? | [16/7](2026-12-08/16/7.md) |
+| 16 attempt 6 | Does the queue model still treat a spend as a removal plus new outpoints? | [16/6](2026-12-08/16/6.md) |
+| 16 attempt 5 | Are the 32 hour-15 continuations still at the amounts that payment left? | [16/5](2026-12-08/16/5.md) |
+| 16 attempt 4 | Where does storage mass pass normalized mass, and where does it pass the block limit? | [16/4](2026-12-08/16/4.md) |
+| 16 attempt 3 | Once fewer than 26 high-rate payments are in the set, what does the local packer take? | [16/3](2026-12-08/16/3.md) |
+| 16 attempt 2 | Do the two hour-15 side blocks carry the same 27 ids in the same order? | [16/2](2026-12-08/16/2.md) |
+| 16 attempt 1 | Did Sutton's master move after `d04d0fd`, and was the node synced? | [16/1](2026-12-08/16/1.md) |
 | 15 attempt 1 | Once the node is synced and the mempool is quiet, where do 26 payments at rate 22,200 and 6 at rate 500 sit? | [15/1](2026-12-08/15/1.md) |
 | 12 attempt 1 | What moved after `1ceab424`, and which measurements still hold during UTXO import? | [12/1](2026-12-08/12/1.md) |
 | 1 | Do the queue rules keep his corrections, and does a window of five break `2N+2`? | [1](2026-12-08/1.md) |
