@@ -4,10 +4,11 @@ Experimental. A row is a logged pass, not a finding to treat as settled. The lon
 
 ## 9 December
 
-The findings map is [FINDINGS.md](../FINDINGS.md). Hour 00 attempt 4 rebuilt the same credit after the receiver rotated its guard. The sender witness still accepts. Nothing was broadcast. Hour 00 attempt 3 replaced the sponsor signature on the leading unbound output. Both inputs accept. Nothing was broadcast. Hour 00 attempt 2 copied the continuation script onto the receipt output. The vault input fails at 184,371. Nothing was broadcast. Hour 00 attempt 1 put an unbound output in front of the continuation. The owner witness accepts at 182,679. Nothing was broadcast.
+The findings map is [FINDINGS.md](../FINDINGS.md). Hour 00 attempt 5 copied the receipt script onto the continuation. The vault input fails at 182,864. Nothing was broadcast. Hour 00 attempt 4 rebuilt the same credit after the receiver rotated its guard. The sender witness still accepts. Nothing was broadcast. Hour 00 attempt 3 replaced the sponsor signature on the leading unbound output. Both inputs accept. Nothing was broadcast. Hour 00 attempt 2 copied the continuation script onto the receipt output. The vault input fails at 184,371. Nothing was broadcast. Hour 00 attempt 1 put an unbound output in front of the continuation. The owner witness accepts at 182,679. Nothing was broadcast.
 
 | Pass | Question | Page |
 | --- | --- | --- |
+| 00 attempt 5 | Does the continuation accept the receipt script under the same covenant binding? | [00/5](2026-12-09/00/5.md) |
 | 00 attempt 4 | After the receiver rotates its guard, does the sender's original credit witness still pass? | [00/4](2026-12-09/00/4.md) |
 | 00 attempt 3 | If the sponsor signs the leading unbound output, do both inputs accept? | [00/3](2026-12-09/00/3.md) |
 | 00 attempt 2 | Does the receipt output accept the continuation script under the same covenant binding? | [00/2](2026-12-09/00/2.md) |
