@@ -12,7 +12,7 @@ The compiled redeem script matches the authored `pay`. Further opcode pages woul
 
 What this desk did: ran the locked suite, matched the published measurement tables, and asked TN10 to take the payments. A local drill restored a spent guard. A local grind built a third transcript from released signatures. The hour-16 pages then checked the script. This hour checked one seed against two vaults.
 
-What this desk wants: a reader who can say who enforces one signature, where the allowance goes, what a deposit does, and what twenty-six means once a block is carrying other transactions. The thirteen sections are those answers, plus what a proposed handoff hash binds, what one native check is billed, which existing signature-hash flag signs the drawn controller swap, which published require rejects that swap, which script a deposit copies, and whether an output of value 0 can be created. The open list is at the end.
+What this desk wants: a reader who can say who enforces one signature, where the allowance goes, what a deposit does, and what twenty-six means once a block is carrying other transactions. The fourteen sections are those answers, plus what a proposed handoff hash binds, what one native check is billed, which existing signature-hash flag signs the drawn controller swap, which published require rejects that swap, which script a deposit copies, whether an output of value 0 can be created, and what storage mass a small sibling carries. The open list is at the end.
 
 ## What he asked
 
@@ -156,7 +156,15 @@ The inbox copy onto that 1,000,000 sompi coin passes when the output is 1,001,00
 
 **Why.** Section 12's copy was measured on a coin of value 0. The isolation rule closes that coin. The copy still holds on a coin the rule allows, and the increase then has to keep the coin's own sompi. Section 11's value line still ignores the extra output. The count line still sees it.
 
-**How.** [19 attempt 3](attempts/2026-12-08/19/3.md). **A** for the script results and for the inbox requires. **B** for the isolation function at `01b532e8`. The local node reported version 2.1.0, synced, virtual DAA 644183104, and was not given the transaction. **C** for consensus conservation of the sibling. The test was removed.
+**How.** [19 attempt 3](attempts/2026-12-08/19/3.md). **A** for the script results and for the inbox requires. **B** for the isolation function at `01b532e8`. The local node reported version 2.1.0, synced, virtual DAA 644183104, and was not given the transaction. **C** for consensus conservation of the sibling. The storage mass of the 1,000,000 sompi sibling is section 14. The test was removed.
+
+## 14. Storage mass rejects the small sibling
+
+**What.** On `TESTNET_PARAMS` in `kaspa-consensus-core` 2.1.0, the 1,000,000 sompi sibling from section 13 returns storage mass 3,999,404. The storage limit on that parameter set is 500,000. Each cell is a 34-byte script with a covenant id, plurality 2. The same shape first returns a mass of 500,000 at a sibling of 7,990,460 sompi. One sompi less returns 500,001. The inbox copy of that 1,000,000 sompi coin, output 1,001,000,000, returns storage mass 0.
+
+**Why.** Section 13's value line and the script sum both accept the small sibling. The mass rule prices a small covenant output by the square of its plurality over its amount. A second coin of the account id, funded at 1,000,000 sompi, does not fit the storage limit. The deposit copy onto a coin that already exists does not open that second output, and its storage mass on these amounts is 0.
+
+**How.** [19 attempt 4](attempts/2026-12-08/19/4.md). **A** for the calculator results. **B** for the limit, the parameter, and the relaxed-path cases. **C** for a node decision on this sibling. The test was removed. Nothing was broadcast.
 
 ## Beside the vault
 
@@ -168,4 +176,4 @@ The inbox copy onto that 1,000,000 sompi coin passes when the output is 1,001,00
 
 The file lock and the fail-closed reservation were run. Power was not cut, so a Windows crash in the middle of that write stays **B**. The minimum and maximum digit bags were priced on [16 attempt 12](attempts/2026-12-08/16/12.md) and were not executed. A one-copy ladder was not compiled, and this page states no capacity for one. The recovery preimage was not derived. No mainnet transaction was sent. No second issue was opened. Upstream has no comment, issue, or pull request from this desk.
 
-A later pass is worth logging when it changes one of the thirteen readings. The script match in section 7 is already logged. The handoff example was not compiled, and the native post-quantum opcodes were not executed. The drawn two-input move was hashed, and its continuation, value, and published-shape opcodes were run locally. It was not submitted. The inbox copy was run on a constructed zero coin and on a constructed coin of 1,000,000 sompi. Neither coin was created by a node. The isolation function was read and was not invoked by a submitted transaction. Consensus conservation of the positive sibling was not called. `OpSigHash` was not added. The prototype named in that thread was not among the files this desk has.
+A later pass is worth logging when it changes one of the fourteen readings. The script match in section 7 is already logged. The handoff example was not compiled, and the native post-quantum opcodes were not executed. The drawn two-input move was hashed, and its continuation, value, and published-shape opcodes were run locally. It was not submitted. The inbox copy was run on a constructed zero coin and on a constructed coin of 1,000,000 sompi. Neither coin was created by a node. The isolation function was read and was not invoked by a submitted transaction. The storage mass of the 1,000,000 sompi sibling was calculated, and the node was not given that transaction. Consensus conservation of the positive sibling was not called. `OpSigHash` was not added. The prototype named in that thread was not among the files this desk has.
