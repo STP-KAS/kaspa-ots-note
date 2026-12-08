@@ -155,6 +155,7 @@ Each row is one logged pass. The same list grouped by day is [attempts/INDEX.md]
 | 09 00 attempt 5 | Does the continuation accept the receipt script under the same covenant binding? | [00/5](attempts/2026-12-09/00/5.md) |
 | 09 00 attempt 6 | When the signed credit is 1 sompi, does the sender script accept and the receiver script stop? | [00/6](attempts/2026-12-09/00/6.md) |
 | 09 00 attempt 7 | Does a receiver whose own minimum is 1 sompi accept a signed credit of 1 sompi? | [00/7](attempts/2026-12-09/00/7.md) |
+| 09 00 attempt 8 | If the direct payee carries a genesis covenant id authorized by the vault input, does a sponsor who signs that binding make the vault accept? | [00/8](attempts/2026-12-09/00/8.md) |
 
 ## What
 
@@ -582,6 +583,8 @@ Hour 00 attempt 5 copied the receipt script onto the continuation and left the c
 Hour 00 attempt 6 signed a credit of 1 sompi against a receiver whose minimum is 100,000,000. The helper that refuses a short deposit was not used. The build fails at input 1: script ran, but verification failed. The sender script had already accepted. This pass did not print that sender's script units. The same shape at 100,000,000 sompi accepts. The sender is 189,999 script units and the receiver is 19,999. Nothing was broadcast. The page is [00/6](attempts/2026-12-09/00/6.md).
 
 Hour 00 attempt 7 signed a credit of 1 sompi to a separate receiver created with a minimum of 1. Allowance is 0. There is no sponsor. Both inputs accept. The sender is 189,999 script units and the receiver is 19,999, the same pair as the accept on attempt 6. The signed minimum in the sender's transcript is 100,000,000. Nothing was broadcast. The page is [00/7](attempts/2026-12-09/00/7.md).
+
+Hour 00 attempt 8 set a genesis covenant id on the direct payee and left the payee script in place. The binding is authorized by the vault input. The new id is not the sender's covenant id. Before the binding the sponsor is 100,001 script units and the vault is 182,675. The stale sponsor signature fails at 100,000. A fresh sponsor signature accepts at 100,001. The vault input fails verification at 16,881. The vault witness was not replaced. Nothing was broadcast. The page is [00/8](attempts/2026-12-09/00/8.md).
 
 On 4 December, hour 19 attempt 2 walked the parent of that hour-18 accepting block. The payment is in the selected parent `17c3c66821a507664bf5bb0b5fc8b3cbff3df0793b1c3250ea5f70cb048d3d17` at DAA 640694908, index 258 of 298, compute sum 492,764, of which this payment is 12,060. The leftover compute is 7,236, so a second copy does not fit in that body. The same id is also in a non-chain blue at DAA 640694907. At 19:42 local the mempool was 26,826 and rising, virtual DAA rose by 106 in 10.016 seconds, and six chain blocks sat on compute 498,568 or next to it. The priority feerate was 6,032.15. The vault rate of 22,201 is above that bucket. A local greedy packer, which is not the node's builder, keeps one such payment and then fills compute with a stand-in sensor transaction, and it stops an otherwise empty block at 26 because transient mass runs out. The packer is `sim/pack.mjs`. **A** for the bodies and the live sample. **B** for the packer. The table is `attempts/2026-12-04/19/2.md`.
 
