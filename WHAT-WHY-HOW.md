@@ -124,6 +124,7 @@ Each row is one logged pass. The same list grouped by day is [attempts/INDEX.md]
 | 08 19 attempt 7 | Are the two siblings' compute and transient masses under the block limits, so storage is the first reject? | [19/7](attempts/2026-12-08/19/7.md) |
 | 08 19 attempt 8 | Does the compiled inbox reject a shape on which the four lowered requires still pass? | [19/8](attempts/2026-12-08/19/8.md) |
 | 08 20 attempt 2 | Which require returns false when the compiled inbox stores a zero vault id? | [20/2](attempts/2026-12-08/20/2.md) |
+| 08 20 attempt 7 | Which require returns false when the credited output's script differs by one byte from input 1's script? | [20/7](attempts/2026-12-08/20/7.md) |
 
 ## What
 
@@ -481,6 +482,8 @@ Hour 20 attempt 4 added one test in `tests/deposit_inbox.rs` at `1ceab424`, ran 
 Hour 20 attempt 5 added one test in `tests/deposit_inbox.rs` at `1ceab424`, ran it with an opcode log, and removed it. Input 1's covenant id matched the stored vault id and that input authorized one output. The output script was not input 1's script. Lines 7 through 13 passed. The script compare failed at 610 script units. The increase require was not reached. Nothing was broadcast. The page is [20/5](attempts/2026-12-08/20/5.md).
 
 Hour 20 attempt 6 added one test in `tests/deposit_inbox.rs` at `1ceab424`, ran it with an opcode log, and removed it. The one authorized output was index 1. `OpAuthOutputIdx` left 1. The script compare failed at 612 script units. The increase require was not reached. Nothing was broadcast. The page is [20/6](attempts/2026-12-08/20/6.md).
+
+Hour 20 attempt 7 added one test in `tests/deposit_inbox.rs` at `1ceab424`, ran it with an opcode log, and removed it. The credited output's script differed by one byte from input 1's script. Both sides were 37 bytes. Lines 7 through 13 passed. The script compare failed at 611 script units. The increase require was not reached. Nothing was broadcast. The page is [20/7](attempts/2026-12-08/20/7.md).
 
 On 4 December, hour 19 attempt 2 walked the parent of that hour-18 accepting block. The payment is in the selected parent `17c3c66821a507664bf5bb0b5fc8b3cbff3df0793b1c3250ea5f70cb048d3d17` at DAA 640694908, index 258 of 298, compute sum 492,764, of which this payment is 12,060. The leftover compute is 7,236, so a second copy does not fit in that body. The same id is also in a non-chain blue at DAA 640694907. At 19:42 local the mempool was 26,826 and rising, virtual DAA rose by 106 in 10.016 seconds, and six chain blocks sat on compute 498,568 or next to it. The priority feerate was 6,032.15. The vault rate of 22,201 is above that bucket. A local greedy packer, which is not the node's builder, keeps one such payment and then fills compute with a stand-in sensor transaction, and it stops an otherwise empty block at 26 because transient mass runs out. The packer is `sim/pack.mjs`. **A** for the bodies and the live sample. **B** for the packer. The table is `attempts/2026-12-04/19/2.md`.
 
