@@ -162,6 +162,7 @@ Each row is one logged pass. The same list grouped by day is [attempts/INDEX.md]
 | 09 00 attempt 12 | When the sender's continuation carries a new genesis id, does the receiver script still accept? | [00/12](attempts/2026-12-09/00/12.md) |
 | 09 00 attempt 13 | Does the receipt arm accept when its second output carries a new genesis id? | [00/13](attempts/2026-12-09/00/13.md) |
 | 09 00 attempt 14 | What used count sits under the allowance on the 1 sompi receiver? | [00/14](attempts/2026-12-09/00/14.md) |
+| 09 00 attempt 15 | If an unbound output sits between the continuation and the signed payee, does the vault still pay that payee? | [00/15](attempts/2026-12-09/00/15.md) |
 
 ## What
 
@@ -603,6 +604,8 @@ Hour 00 attempt 12 put a new genesis id on the sender's continuation instead. Th
 Hour 00 attempt 13 put a new genesis id on the receipt output and left the script in place. The unmodified vault input returns ok at 184,372 script units. After the replacement it fails verification at 16,920. The vault witness was not replaced. The sponsor input was not executed. Nothing was broadcast. The page is [00/13](attempts/2026-12-09/00/13.md).
 
 Hour 00 attempt 14 read `used_script_units` on the 1 sompi receiver from attempt 7. The sender used 182,912. The receiver used 14,587. The commit allowance remains 189,999 and 19,999. Nothing was broadcast. The page is [00/14](attempts/2026-12-09/00/14.md).
+
+Hour 00 attempt 15 put a different script between the continuation and the signed payee. The vault input fails at 16,955 script units. The signed payee is still one output later. With that payee left in the neighbor slot, the vault input stays at 182,675. The later output does not receive the vault payment. Nothing was broadcast. The page is [00/15](attempts/2026-12-09/00/15.md).
 
 On 4 December, hour 19 attempt 2 walked the parent of that hour-18 accepting block. The payment is in the selected parent `17c3c66821a507664bf5bb0b5fc8b3cbff3df0793b1c3250ea5f70cb048d3d17` at DAA 640694908, index 258 of 298, compute sum 492,764, of which this payment is 12,060. The leftover compute is 7,236, so a second copy does not fit in that body. The same id is also in a non-chain blue at DAA 640694907. At 19:42 local the mempool was 26,826 and rising, virtual DAA rose by 106 in 10.016 seconds, and six chain blocks sat on compute 498,568 or next to it. The priority feerate was 6,032.15. The vault rate of 22,201 is above that bucket. A local greedy packer, which is not the node's builder, keeps one such payment and then fills compute with a stand-in sensor transaction, and it stops an otherwise empty block at 26 because transient mass runs out. The packer is `sim/pack.mjs`. **A** for the bodies and the live sample. **B** for the packer. The table is `attempts/2026-12-04/19/2.md`.
 
