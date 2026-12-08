@@ -4,10 +4,11 @@ Experimental. A row is a logged pass, not a finding to treat as settled. The lon
 
 ## 8 December
 
-Hour 12 stayed on the vault pin. The queue pass did not talk to a synced node. After the node synced, hour 15 broadcast two rates into a mempool of 7. Hour 16 put 20 of each rate into a mempool of 0. The first body kept all 20 high payments and 6 low payments. Attempt 11 counted the compiled redeem script and ran the nibble snippet locally. Attempt 12 metered one fixture payment's script units. Attempt 13 names the second Blake2b. Attempt 14 names the 33 bytes inside the 75-byte insert. Attempt 15 constructs that word. Attempt 16 checks it on a direct payment. Attempt 17 runs the receipt hash. Attempt 18 claims that receipt. Attempt 19 splits the 878 units on that claim. Attempt 20 prices the two receipt branches inside the payment. Attempt 21 prices the 24-byte if. Attempt 22 prices the 84-byte if. Attempt 23 prices its credit side.
+Hour 12 stayed on the vault pin. The queue pass did not talk to a synced node. After the node synced, hour 15 broadcast two rates into a mempool of 7. Hour 16 put 20 of each rate into a mempool of 0. The first body kept all 20 high payments and 6 low payments. Attempt 11 counted the compiled redeem script and ran the nibble snippet locally. Attempt 12 metered one fixture payment's script units. Attempt 13 names the second Blake2b. Attempt 14 names the 33 bytes inside the 75-byte insert. Attempt 15 constructs that word. Attempt 16 checks it on a direct payment. Attempt 17 runs the receipt hash. Attempt 18 claims that receipt. Attempt 19 splits the 878 units on that claim. Attempt 20 prices the two receipt branches inside the payment. Attempt 21 prices the 24-byte if. Attempt 22 prices the 84-byte if. Attempt 23 prices its credit side. Attempt 24 compares the three Blake3 inputs.
 
 | Pass | Question | Page |
 | --- | --- | --- |
+| 16 attempt 24 | Are the 36-byte, 73-byte, and 118-byte Blake3 inputs the buffers their lengths suggested? | [16/24](2026-12-08/16/24.md) |
 | 16 attempt 23 | What does the credit side of the 84-byte if cost? | [16/23](2026-12-08/16/23.md) |
 | 16 attempt 22 | What does the 84-byte if cost? | [16/22](2026-12-08/16/22.md) |
 | 16 attempt 21 | What does the 24-byte if cost? | [16/21](2026-12-08/16/21.md) |
