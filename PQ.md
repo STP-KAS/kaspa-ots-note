@@ -138,6 +138,8 @@ One public branch prices that native half and leaves it switched off. `RossKU/ru
 
 [11 attempt 16](attempts/2026-12-09/11/16.md) read the 135-byte Receipt script as that 1-byte prefix, a 33-byte state span, and that 101-byte suffix. The witness carries the prefix and the suffix. A Blake2b of 135 bytes is 270 from the opcode and 32 from the digest push. The sum is the 302 already logged. The 1,697 was not split. The factor of about 16 stays his sentence.
 
+[11 attempt 17](attempts/2026-12-09/11/17.md) timed that length on 135 zero bytes. The meter was 302. Both middles were 500 ns. The bytes are not the Receipt script. 302 beside 1,697 is not a slope. The 1,697 was not split. 500 ns is not his factor of about 16. The factor of about 16 stays his sentence.
+
 ## MuHash, as the code commits it
 
 Read at `68cf8a51`. **A** for the following, which is in the files.
