@@ -132,6 +132,8 @@ One public branch prices that native half and leaves it switched off. `RossKU/ru
 
 [11 attempt 13](attempts/2026-12-09/11/13.md) interleaved the accepts and the link-fails. The receipt middle gaps ran from 21,800 ns to 23,100 ns. The direct middle gaps ran from 15,100 ns to 16,800 ns. Every receipt gap stayed above every direct gap. The closest pair was 5,000 ns. The 1,697 was not split. The factor of about 16 stays his sentence.
 
+[11 attempt 14](attempts/2026-12-09/11/14.md) compared the two signature scripts. Both have 10 opcodes. Eight raw lengths match, including the 33-byte push before the 2,051-byte push and the last push of 7,076. Index 6 is 1 byte on direct and 2 on receipt. Index 7 is 1 byte on direct and 103 on receipt. The receipt script is 103 bytes longer. 103 beside 1,697 is not a slope. The 1,697 was not split. The factor of about 16 stays his sentence.
+
 ## MuHash, as the code commits it
 
 Read at `68cf8a51`. **A** for the following, which is in the files.
