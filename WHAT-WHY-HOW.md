@@ -189,6 +189,7 @@ Each row is one logged pass. The same list grouped by day is [attempts/INDEX.md]
 | 09 10 attempt 2 | How long does the script engine take to run 480 `OpBlake3` calls, and what does that script use? | [10/2](attempts/2026-12-09/10/2.md) |
 | 09 10 attempt 3 | What does one `OpBlake3` execute cost, and what does a chain of 15 cost? | [10/3](attempts/2026-12-09/10/3.md) |
 | 09 10 attempt 4 | What does one chain of 480 `OpBlake3` calls cost when each hash is the next input? | [10/4](attempts/2026-12-09/10/4.md) |
+| 09 10 attempt 5 | What does it cost to join 64 chunks of 32 bytes with `OpCat`? | [10/5](attempts/2026-12-09/10/5.md) |
 
 ## What
 
@@ -684,6 +685,8 @@ Hour 10 attempt 2 ran those 480 hashes as `OpBlake3` in one script, dropping eac
 Hour 10 attempt 3 timed one `OpBlake3` and a chain of 15 that feeds each hash to the next call. The middles were 400 ns and 2,200 ns. The chain used 960 script units. Fifteen separate executes are not what the chain printed. Nothing was broadcast. The page is [10/3](attempts/2026-12-09/10/3.md).
 
 Hour 10 attempt 4 chained 480 `OpBlake3` calls in one script. The middle was 61.2 µs. The meter was 30,720 script units, the same count as the dropped-hash script whose middle was 121 µs. Nothing was broadcast. The page is [10/4](attempts/2026-12-09/10/4.md).
+
+Hour 10 attempt 5 joined 64 chunks of 32 zero bytes with 63 `OpCat` calls. The middle was 9.0 µs. The meter was 66,528 script units. Nothing was broadcast. The page is [10/5](attempts/2026-12-09/10/5.md).
 
 On 4 December, hour 19 attempt 2 walked the parent of that hour-18 accepting block. The payment is in the selected parent `17c3c66821a507664bf5bb0b5fc8b3cbff3df0793b1c3250ea5f70cb048d3d17` at DAA 640694908, index 258 of 298, compute sum 492,764, of which this payment is 12,060. The leftover compute is 7,236, so a second copy does not fit in that body. The same id is also in a non-chain blue at DAA 640694907. At 19:42 local the mempool was 26,826 and rising, virtual DAA rose by 106 in 10.016 seconds, and six chain blocks sat on compute 498,568 or next to it. The priority feerate was 6,032.15. The vault rate of 22,201 is above that bucket. A local greedy packer, which is not the node's builder, keeps one such payment and then fills compute with a stand-in sensor transaction, and it stops an otherwise empty block at 26 because transient mass runs out. The packer is `sim/pack.mjs`. **A** for the bodies and the live sample. **B** for the packer. The table is `attempts/2026-12-04/19/2.md`.
 
