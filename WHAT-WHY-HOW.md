@@ -226,6 +226,7 @@ Each row is one logged pass. The same list grouped by day is [attempts/INDEX.md]
 | 09 11 attempt 16 | Is the 135-byte Receipt script the prefix, the state span, and the suffix? | [11/16](attempts/2026-12-09/11/16.md) |
 | 09 11 attempt 17 | What does one `OpBlake2b` of 135 bytes print on this clock, and does the meter stay 302? | [11/17](attempts/2026-12-09/11/17.md) |
 | 09 12 attempt 1 | Does the middle move when the `OpBlake2b` input grows from 135 bytes to 7,073 bytes? | [12/1](attempts/2026-12-09/12/1.md) |
+| 09 12 attempt 2 | At 135 bytes, does `OpBlake3` print the same middle as `OpBlake2b`? | [12/2](attempts/2026-12-09/12/2.md) |
 
 ## What
 
@@ -795,6 +796,8 @@ Hour 11 attempt 16 added those two payloads to the 33-byte state span. The sum i
 Hour 11 attempt 17 timed one `OpBlake2b` of 135 zero bytes. The meter was 302. Both middles were 500 ns. The 1,697 was not split. Nothing was broadcast. The page is [11/17](attempts/2026-12-09/11/17.md).
 
 Hour 12 attempt 1 timed one `OpBlake2b` of 7,073 zero bytes. The meter was 14,178. Both middles were 4,900 ns. The 1,697 was not split. Nothing was broadcast. The page is [12/1](attempts/2026-12-09/12/1.md).
+
+Hour 12 attempt 2 timed one `OpBlake3` of 135 zero bytes. The meter was 167. Both middles were 500 ns. The 1,697 was not split. Nothing was broadcast. The page is [12/2](attempts/2026-12-09/12/2.md).
 
 On 4 December, hour 19 attempt 2 walked the parent of that hour-18 accepting block. The payment is in the selected parent `17c3c66821a507664bf5bb0b5fc8b3cbff3df0793b1c3250ea5f70cb048d3d17` at DAA 640694908, index 258 of 298, compute sum 492,764, of which this payment is 12,060. The leftover compute is 7,236, so a second copy does not fit in that body. The same id is also in a non-chain blue at DAA 640694907. At 19:42 local the mempool was 26,826 and rising, virtual DAA rose by 106 in 10.016 seconds, and six chain blocks sat on compute 498,568 or next to it. The priority feerate was 6,032.15. The vault rate of 22,201 is above that bucket. A local greedy packer, which is not the node's builder, keeps one such payment and then fills compute with a stand-in sensor transaction, and it stops an otherwise empty block at 26 because transient mass runs out. The packer is `sim/pack.mjs`. **A** for the bodies and the live sample. **B** for the packer. The table is `attempts/2026-12-04/19/2.md`.
 

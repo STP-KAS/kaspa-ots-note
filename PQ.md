@@ -142,6 +142,8 @@ One public branch prices that native half and leaves it switched off. `RossKU/ru
 
 [12 attempt 1](attempts/2026-12-09/12/1.md) timed 7,073 zero bytes on the same opcode. The meter was 14,178. Both middles were 4,900 ns. The middle moved. 7,073 beside 135, and 4,900 ns beside 500 ns, are not a slope. The bytes are not the redeem script. The 1,697 was not split. 4,900 ns is not his factor of about 16. The factor of about 16 stays his sentence.
 
+[12 attempt 2](attempts/2026-12-09/12/2.md) timed `OpBlake3` on 135 zero bytes. The meter was 167. Both middles were 500 ns, the same middle as `OpBlake2b` at that length. The meter separates the opcodes. The middle does not. The 1,697 was not split. 500 ns is not his factor of about 16. The factor of about 16 stays his sentence.
+
 ## MuHash, as the code commits it
 
 Read at `68cf8a51`. **A** for the following, which is in the files.
