@@ -197,6 +197,7 @@ Each row is one logged pass. The same list grouped by day is [attempts/INDEX.md]
 | 09 10 attempt 10 | What does the direct vault script spend when the signature is refused? | [10/10](attempts/2026-12-09/10/10.md) |
 | 09 10 attempt 11 | Do the receipt-mode refusals carry the same extra units as the accepting receipt? | [10/11](attempts/2026-12-09/10/11.md) |
 | 09 10 attempt 12 | What does one release cost when `public_key` and `sign_v2` share a timer? | [10/12](attempts/2026-12-09/10/12.md) |
+| 09 10 attempt 13 | Does `verify` cost the same as `verify_v2`? | [10/13](attempts/2026-12-09/10/13.md) |
 
 ## What
 
@@ -708,6 +709,8 @@ Hour 10 attempt 10 ran the direct vault script on those same kinds of refusal. A
 Hour 10 attempt 11 ran the receipt-mode vault on the same four scripts. The used counts were 16,869, 23,655, 154,335, and 184,372. The three refusals are 183, 184, and 191 above the direct counts. The accepting pair is 1,697 apart. This pass does not split that 1,697. Nothing was broadcast. The page is [10/11](attempts/2026-12-09/10/11.md).
 
 Hour 10 attempt 12 timed `public_key` and `sign_v2` as one call. The middle was 86.7 µs and the mean was 94.2 µs. Nothing was broadcast. The page is [10/12](attempts/2026-12-09/10/12.md).
+
+Hour 10 attempt 13 timed `verify` and `verify_v2` in both orders. Three middles were 24.4 µs. The second loop of the first run printed 26.9 µs, and the swapped run did not repeat it. Nothing was broadcast. The page is [10/13](attempts/2026-12-09/10/13.md).
 
 On 4 December, hour 19 attempt 2 walked the parent of that hour-18 accepting block. The payment is in the selected parent `17c3c66821a507664bf5bb0b5fc8b3cbff3df0793b1c3250ea5f70cb048d3d17` at DAA 640694908, index 258 of 298, compute sum 492,764, of which this payment is 12,060. The leftover compute is 7,236, so a second copy does not fit in that body. The same id is also in a non-chain blue at DAA 640694907. At 19:42 local the mempool was 26,826 and rising, virtual DAA rose by 106 in 10.016 seconds, and six chain blocks sat on compute 498,568 or next to it. The priority feerate was 6,032.15. The vault rate of 22,201 is above that bucket. A local greedy packer, which is not the node's builder, keeps one such payment and then fills compute with a stand-in sensor transaction, and it stops an otherwise empty block at 26 because transient mass runs out. The packer is `sim/pack.mjs`. **A** for the bodies and the live sample. **B** for the packer. The table is `attempts/2026-12-04/19/2.md`.
 
