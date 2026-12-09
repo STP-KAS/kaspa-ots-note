@@ -146,6 +146,8 @@ One public branch prices that native half and leaves it switched off. `RossKU/ru
 
 [12 attempt 3](attempts/2026-12-09/12/3.md) timed `OpBlake3` on 7,073 zero bytes. The meter was 7,105. The middles were 3,200 ns and 3,100 ns. Both sit under the 4,900 ns `OpBlake2b` middle at that length. The gaps are 1,700 ns and 1,800 ns. The unit gap is 7,073, one extra unit per input byte. 1,700 ns beside 7,073 is not a slope. 1,700 ns beside 1,697 is not a slope. The 1,697 was not split. 3,200 ns is not his factor of about 16. The factor of about 16 stays his sentence.
 
+[12 attempt 4](attempts/2026-12-09/12/4.md) timed `OpBlake2b` on 2,048 zero bytes. The meter was 4,128. Both middles were 1,700 ns. That sits between the 500 ns at 135 bytes and the 4,900 ns at 7,073 bytes. The three middles are three stand-ins. 1,700 ns beside 1,697 script units is not a slope. The 1,697 was not split. 1,700 ns is not his factor of about 16. The factor of about 16 stays his sentence.
+
 ## MuHash, as the code commits it
 
 Read at `68cf8a51`. **A** for the following, which is in the files.
