@@ -203,6 +203,7 @@ Each row is one logged pass. The same list grouped by day is [attempts/INDEX.md]
 | 09 10 attempt 16 | Inside these 26 direct payments, does the middle follow the script units? | [10/16](attempts/2026-12-09/10/16.md) |
 | 09 10 attempt 17 | What does a loop of 26 native releases print, and what does a loop of 100 print? | [10/17](attempts/2026-12-09/10/17.md) |
 | 09 10 attempt 18 | Which release call keeps the minimum under the middle? | [10/18](attempts/2026-12-09/10/18.md) |
+| 09 10 attempt 19 | Do 26 receipt-mode vault executes cost more on the clock than 26 direct executes? | [10/19](attempts/2026-12-09/10/19.md) |
 
 ## What
 
@@ -726,6 +727,8 @@ Hour 10 attempt 16 timed those 26 inputs separately. Twenty-three middles were 4
 Hour 10 attempt 17 timed loops of 26 and 100 native releases, `public_key` then `sign_v2`. The 26-loop middles were 2,384.2 µs and 2,366.1 µs. The 100-loop middles were 9,242.1 µs and 9,207.7 µs. The loops are not a block. Nothing was broadcast. The page is [10/17](attempts/2026-12-09/10/17.md).
 
 Hour 10 attempt 18 timed `public_key` and `sign_v2` in separate loops. The wide floor is on `sign_v2`, about 174 µs under the middle on 26 calls. Nothing was broadcast. The page is [10/18](attempts/2026-12-09/10/18.md).
+
+Hour 10 attempt 19 added 26 receipt-mode executes beside 26 direct executes. The receipt middles were 12,155.0 µs, 12,168.1 µs, and 12,228.0 µs. The direct middles were 12,063.2 µs, 12,005.4 µs, and 12,068.4 µs. The 1,697 was not split. Nothing was broadcast. The page is [10/19](attempts/2026-12-09/10/19.md).
 
 On 4 December, hour 19 attempt 2 walked the parent of that hour-18 accepting block. The payment is in the selected parent `17c3c66821a507664bf5bb0b5fc8b3cbff3df0793b1c3250ea5f70cb048d3d17` at DAA 640694908, index 258 of 298, compute sum 492,764, of which this payment is 12,060. The leftover compute is 7,236, so a second copy does not fit in that body. The same id is also in a non-chain blue at DAA 640694907. At 19:42 local the mempool was 26,826 and rising, virtual DAA rose by 106 in 10.016 seconds, and six chain blocks sat on compute 498,568 or next to it. The priority feerate was 6,032.15. The vault rate of 22,201 is above that bucket. A local greedy packer, which is not the node's builder, keeps one such payment and then fills compute with a stand-in sensor transaction, and it stops an otherwise empty block at 26 because transient mass runs out. The packer is `sim/pack.mjs`. **A** for the bodies and the live sample. **B** for the packer. The table is `attempts/2026-12-04/19/2.md`.
 
