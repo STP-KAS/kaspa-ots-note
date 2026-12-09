@@ -166,6 +166,7 @@ Each row is one logged pass. The same list grouped by day is [attempts/INDEX.md]
 | 09 00 attempt 16 | If the sender continuation and the receiver continuation trade places, do both scripts still accept? | [00/16](attempts/2026-12-09/00/16.md) |
 | 09 00 attempt 17 | Does one direct witness pay either of two genesis outputs that share a covenant id? | [00/17](attempts/2026-12-09/00/17.md) |
 | 09 00 attempt 18 | Can the ordinary output in a vault genesis group authorize a new output under the same covenant id? | [00/18](attempts/2026-12-09/00/18.md) |
+| 09 01 attempt 1 | Can the same credit witness pay the ordinary coin that shares the receiver covenant id? | [01/1](attempts/2026-12-09/01/1.md) |
 
 ## What
 
@@ -615,6 +616,8 @@ Hour 00 attempt 16 swapped the sender continuation with the receiver continuatio
 Hour 00 attempt 17 launched two vault outputs in one genesis group. They share a covenant id, a script, and a value. The outpoints differ. One direct intent pays each coin at 182,331 script units, and the signature scripts compare equal. `verify_vault_genesis` rejects the pair. Nothing was broadcast. The page is [00/17](attempts/2026-12-09/00/17.md).
 
 Hour 00 attempt 18 put an ordinary output in that kind of group. The covenant ids compare equal. The scripts do not. The ordinary input authorizes a new output under that id and returns ok at 100,001 script units. The vault coin's direct pay returns ok at 182,555. The vault outpoint was not spent by the ordinary input. Launch storage mass is 375. Nothing was broadcast. The page is [00/18](attempts/2026-12-09/00/18.md).
+
+Hour 01 attempt 1 put the ordinary coin from that kind of group into the credit receiver's seat. The same owner witness accepts. With the vault coin as the neighbor, the sender uses 182,732 script units and the receiver uses 14,590. With the ordinary coin as the neighbor, the sender uses 182,730 and the ordinary input uses 100,001. The sender balance goes from 20,000,000,000 sompi to 19,000,000,000. The ordinary output rises by 1,000,000,000. The vault coin was not an input of that spend. `verify_vault_genesis` rejects the pair. Nothing was broadcast. The page is [01/1](attempts/2026-12-09/01/1.md).
 
 On 4 December, hour 19 attempt 2 walked the parent of that hour-18 accepting block. The payment is in the selected parent `17c3c66821a507664bf5bb0b5fc8b3cbff3df0793b1c3250ea5f70cb048d3d17` at DAA 640694908, index 258 of 298, compute sum 492,764, of which this payment is 12,060. The leftover compute is 7,236, so a second copy does not fit in that body. The same id is also in a non-chain blue at DAA 640694907. At 19:42 local the mempool was 26,826 and rising, virtual DAA rose by 106 in 10.016 seconds, and six chain blocks sat on compute 498,568 or next to it. The priority feerate was 6,032.15. The vault rate of 22,201 is above that bucket. A local greedy packer, which is not the node's builder, keeps one such payment and then fills compute with a stand-in sensor transaction, and it stops an otherwise empty block at 26 because transient mass runs out. The packer is `sim/pack.mjs`. **A** for the bodies and the live sample. **B** for the packer. The table is `attempts/2026-12-04/19/2.md`.
 
