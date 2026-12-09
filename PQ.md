@@ -136,6 +136,8 @@ One public branch prices that native half and leaves it switched off. `RossKU/ru
 
 [11 attempt 15](attempts/2026-12-09/11/15.md) named index 6 as the Receipt template prefix and index 7 as the suffix. Empty data is one byte. The prefix payload is one byte and encodes as two. The suffix payload is 101 bytes and encodes as 103. The direct walk uses the empty encoding in both slots. The receipt script is 103 bytes longer. 103 beside 1,697 is not a slope. The 1,697 was not split. The factor of about 16 stays his sentence.
 
+[11 attempt 16](attempts/2026-12-09/11/16.md) read the 135-byte Receipt script as that 1-byte prefix, a 33-byte state span, and that 101-byte suffix. The witness carries the prefix and the suffix. A Blake2b of 135 bytes is 270 from the opcode and 32 from the digest push. The sum is the 302 already logged. The 1,697 was not split. The factor of about 16 stays his sentence.
+
 ## MuHash, as the code commits it
 
 Read at `68cf8a51`. **A** for the following, which is in the files.

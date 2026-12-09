@@ -223,6 +223,7 @@ Each row is one logged pass. The same list grouped by day is [attempts/INDEX.md]
 | 09 11 attempt 13 | When accepts and link-fails alternate across the two modes, do the receipt middle gaps stay above the direct middle gaps? | [11/13](attempts/2026-12-09/11/13.md) |
 | 09 11 attempt 14 | Do the direct and receipt signature scripts share one opcode-size list? | [11/14](attempts/2026-12-09/11/14.md) |
 | 09 11 attempt 15 | Are index 6 and index 7 the Receipt template prefix and suffix? | [11/15](attempts/2026-12-09/11/15.md) |
+| 09 11 attempt 16 | Is the 135-byte Receipt script the prefix, the state span, and the suffix? | [11/16](attempts/2026-12-09/11/16.md) |
 
 ## What
 
@@ -786,6 +787,8 @@ Hour 11 attempt 13 interleaved accepts and link-fails. Every receipt middle gap 
 Hour 11 attempt 14 compared the two signature scripts. Both have 10 opcodes. The receipt script is 103 bytes longer. Index 6 differs by 1 byte and index 7 by 102. The 1,697 was not split. Nothing was broadcast. The page is [11/14](attempts/2026-12-09/11/14.md).
 
 Hour 11 attempt 15 named those two slots. Index 6 is the Receipt template prefix and index 7 is the suffix. The direct walk pushes an empty byte in each slot. The receipt walk pushes a 1-byte prefix as 2 raw bytes and a 101-byte suffix as 103 raw bytes. The 1,697 was not split. Nothing was broadcast. The page is [11/15](attempts/2026-12-09/11/15.md).
+
+Hour 11 attempt 16 added those two payloads to the 33-byte state span. The sum is 135, the Receipt script length on [16 attempt 17](attempts/2026-12-08/16/17.md). The witness carries the prefix and the suffix. The 1,697 was not split. Nothing was broadcast. The page is [11/16](attempts/2026-12-09/11/16.md).
 
 On 4 December, hour 19 attempt 2 walked the parent of that hour-18 accepting block. The payment is in the selected parent `17c3c66821a507664bf5bb0b5fc8b3cbff3df0793b1c3250ea5f70cb048d3d17` at DAA 640694908, index 258 of 298, compute sum 492,764, of which this payment is 12,060. The leftover compute is 7,236, so a second copy does not fit in that body. The same id is also in a non-chain blue at DAA 640694907. At 19:42 local the mempool was 26,826 and rising, virtual DAA rose by 106 in 10.016 seconds, and six chain blocks sat on compute 498,568 or next to it. The priority feerate was 6,032.15. The vault rate of 22,201 is above that bucket. A local greedy packer, which is not the node's builder, keeps one such payment and then fills compute with a stand-in sensor transaction, and it stops an otherwise empty block at 26 because transient mass runs out. The packer is `sim/pack.mjs`. **A** for the bodies and the live sample. **B** for the packer. The table is `attempts/2026-12-04/19/2.md`.
 
