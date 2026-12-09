@@ -200,6 +200,7 @@ Each row is one logged pass. The same list grouped by day is [attempts/INDEX.md]
 | 09 10 attempt 13 | Does `verify` cost the same as `verify_v2`? | [10/13](attempts/2026-12-09/10/13.md) |
 | 09 10 attempt 14 | What does a loop of 26 `verify_v2` calls print, and what does a loop of 100 print? | [10/14](attempts/2026-12-09/10/14.md) |
 | 09 10 attempt 15 | What do 26 direct vault executes add up to on the clock? | [10/15](attempts/2026-12-09/10/15.md) |
+| 09 10 attempt 16 | Inside these 26 direct payments, does the middle follow the script units? | [10/16](attempts/2026-12-09/10/16.md) |
 
 ## What
 
@@ -717,6 +718,8 @@ Hour 10 attempt 13 timed `verify` and `verify_v2` in both orders. Three middles 
 Hour 10 attempt 14 timed loops of 26 and 100 `verify_v2` calls. The middles were 637.5 µs and 2,455 µs. The loops are not a block. Nothing was broadcast. The page is [10/14](attempts/2026-12-09/10/14.md).
 
 Hour 10 attempt 15 added the execute clocks of 26 direct vault inputs. The middle was 11,881.2 µs. Those inputs used 182,294 through 182,817 script units. Nothing was broadcast. The page is [10/15](attempts/2026-12-09/10/15.md).
+
+Hour 10 attempt 16 timed those 26 inputs separately. Twenty-three middles were 446.0 to 448.4 µs. A second run of the unit low and the unit high printed 444.4 and 443.9 µs. Nothing was broadcast. The page is [10/16](attempts/2026-12-09/10/16.md).
 
 On 4 December, hour 19 attempt 2 walked the parent of that hour-18 accepting block. The payment is in the selected parent `17c3c66821a507664bf5bb0b5fc8b3cbff3df0793b1c3250ea5f70cb048d3d17` at DAA 640694908, index 258 of 298, compute sum 492,764, of which this payment is 12,060. The leftover compute is 7,236, so a second copy does not fit in that body. The same id is also in a non-chain blue at DAA 640694907. At 19:42 local the mempool was 26,826 and rising, virtual DAA rose by 106 in 10.016 seconds, and six chain blocks sat on compute 498,568 or next to it. The priority feerate was 6,032.15. The vault rate of 22,201 is above that bucket. A local greedy packer, which is not the node's builder, keeps one such payment and then fills compute with a stand-in sensor transaction, and it stops an otherwise empty block at 26 because transient mass runs out. The packer is `sim/pack.mjs`. **A** for the bodies and the live sample. **B** for the packer. The table is `attempts/2026-12-04/19/2.md`.
 
