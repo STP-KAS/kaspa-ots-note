@@ -169,6 +169,8 @@ The 3 December list already asked to repair or add the RISC Zero and Cairo STARK
 
 [09 attempt 5](attempts/2026-12-09/09/5.md) ran the same file's batch group: 50 copies of that accepting succinct script. One thread printed 563.12 ms. Sixteen threads printed 60.547 ms. The bench discards the boolean from `execute`. The price of one check stays 250 equivalents.
 
+[09 attempt 7](attempts/2026-12-09/09/7.md) timed the three Groth16 library steps on a one-constraint-per-input circuit, at 1, 5, 16, 64, and 128 public inputs. Key preparation stayed near 650 µs. The pairing check stayed near 730 µs. `prepare_inputs` rose from 0.2 µs at 2 `gamma_abc` elements to 175.4 µs at 129. The file still charges 250,000 script units an element and says that charge was set so the total stays within about 10 ms. Adding the three means stays under 2 ms at these counts. The opcode was not called.
+
 ## What this pass ran
 
 ```text
@@ -205,4 +207,4 @@ Ethereum Foundation, 6 December, BN254. The post his opcode note quotes.
 
 `kaspanet/rusty-kaspa` `68cf8a51`, files named above. The MuHash comment and the add and remove paths.
 
-`RossKU/rusty-kaspa` branch `pq-checksig` at `10b0db87`. The opcode and price files named in the signature section. Read for the meter comparison in [18 attempt 8](attempts/2026-12-08/18/8.md). Executed in [08 attempt 1](attempts/2026-12-09/08/1.md). The activation lines stay `never()`. The ZK opcode on the same commit was executed in [09 attempt 2](attempts/2026-12-09/09/2.md). The signature bench on the same commit was run in [09 attempt 3](attempts/2026-12-09/09/3.md). The ZK verification group on the same commit was run in [09 attempt 4](attempts/2026-12-09/09/4.md). The succinct batch on the same commit was run in [09 attempt 5](attempts/2026-12-09/09/5.md). The six SHRINCS depths were timed in [09 attempt 6](attempts/2026-12-09/09/6.md).
+`RossKU/rusty-kaspa` branch `pq-checksig` at `10b0db87`. The opcode and price files named in the signature section. Read for the meter comparison in [18 attempt 8](attempts/2026-12-08/18/8.md). Executed in [08 attempt 1](attempts/2026-12-09/08/1.md). The activation lines stay `never()`. The ZK opcode on the same commit was executed in [09 attempt 2](attempts/2026-12-09/09/2.md). The signature bench on the same commit was run in [09 attempt 3](attempts/2026-12-09/09/3.md). The ZK verification group on the same commit was run in [09 attempt 4](attempts/2026-12-09/09/4.md). The succinct batch on the same commit was run in [09 attempt 5](attempts/2026-12-09/09/5.md). The six SHRINCS depths were timed in [09 attempt 6](attempts/2026-12-09/09/6.md). The Groth16 input-count timing is [09 attempt 7](attempts/2026-12-09/09/7.md).
