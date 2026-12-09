@@ -210,6 +210,7 @@ Each row is one logged pass. The same list grouped by day is [attempts/INDEX.md]
 | 09 10 attempt 23 | Does a stand-in of `public_key` print the same middle as the function? | [10/23](attempts/2026-12-09/10/23.md) |
 | 09 11 attempt 1 | Does a stand-in of `verify_v2` print the same middle as the function? | [11/1](attempts/2026-12-09/11/1.md) |
 | 09 11 attempt 2 | What does the part of `verify_v2` outside the 480 chain hashes cost on its own? | [11/2](attempts/2026-12-09/11/2.md) |
+| 09 11 attempt 3 | Does a second key's valid signature fail the vault input at one script-unit count? | [11/3](attempts/2026-12-09/11/3.md) |
 
 ## What
 
@@ -747,6 +748,8 @@ Hour 10 attempt 23 matched a stand-in of `public_key` to the function. The middl
 Hour 11 attempt 1 matched a stand-in of `verify_v2` to the function. Both middles were 24,300 ns. Nothing was broadcast. The page is [11/1](attempts/2026-12-09/11/1.md).
 
 Hour 11 attempt 2 timed the part of `verify_v2` outside the 480 chain hashes. The middle was 1,800 ns on four runs. The 1,600 ns subtraction and that middle do not sit together. Nothing was broadcast. The page is [11/2](attempts/2026-12-09/11/2.md).
+
+Hour 11 attempt 3 put three other keys on the checked-in pay. Each signature verified natively and the vault input failed. The direct counts were 154,101, 154,187, and 154,213. The 1,697 was not split. Nothing was broadcast. The page is [11/3](attempts/2026-12-09/11/3.md).
 
 On 4 December, hour 19 attempt 2 walked the parent of that hour-18 accepting block. The payment is in the selected parent `17c3c66821a507664bf5bb0b5fc8b3cbff3df0793b1c3250ea5f70cb048d3d17` at DAA 640694908, index 258 of 298, compute sum 492,764, of which this payment is 12,060. The leftover compute is 7,236, so a second copy does not fit in that body. The same id is also in a non-chain blue at DAA 640694907. At 19:42 local the mempool was 26,826 and rising, virtual DAA rose by 106 in 10.016 seconds, and six chain blocks sat on compute 498,568 or next to it. The priority feerate was 6,032.15. The vault rate of 22,201 is above that bucket. A local greedy packer, which is not the node's builder, keeps one such payment and then fills compute with a stand-in sensor transaction, and it stops an otherwise empty block at 26 because transient mass runs out. The packer is `sim/pack.mjs`. **A** for the bodies and the live sample. **B** for the packer. The table is `attempts/2026-12-04/19/2.md`.
 
