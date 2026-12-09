@@ -128,6 +128,8 @@ One public branch prices that native half and leaves it switched off. `RossKU/ru
 
 [11 attempt 11](attempts/2026-12-09/11/11.md) clocked the receipt walk first. The receipt gaps ran from 19,600 ns to 21,400 ns. The direct gaps ran from 16,300 ns to 18,100 ns. Every receipt gap stayed above every direct gap. The closest same-run pair was 1,700 ns. On run 2 the mean gaps went the other way. The 1,697 was not split. 1,700 ns beside 1,697 script units is not a slope. The factor of about 16 stays his sentence.
 
+[11 attempt 12](attempts/2026-12-09/11/12.md) alternated the two accepts. Run 2's pair gaps were 2,900 ns, 4,200 ns, 4,800 ns, and 3,200 ns, receipt above direct. Run 1's pair gaps were 4,400 ns, −100 ns, −3,400 ns, and 3,700 ns. The sign does not repeat. The 1,697 was not split. The factor of about 16 stays his sentence.
+
 ## MuHash, as the code commits it
 
 Read at `68cf8a51`. **A** for the following, which is in the files.
