@@ -124,6 +124,8 @@ One public branch prices that native half and leaves it switched off. `RossKU/ru
 
 [11 attempt 9](attempts/2026-12-09/11/9.md) timed the receipt accept, tag 1, and the accept again in one run. The four gaps ran from 20,900 ns to 26,200 ns. Every one of them is above every direct gap on attempt 8. The two pages are separate runs. The second accept was 4,400 ns under the first on both runs. The 1,697 was not split. A gap of about 16 µs is not his factor of about 16. The factor of about 16 stays his sentence.
 
+[11 attempt 10](attempts/2026-12-09/11/10.md) timed both walks in one process. The direct gaps ran from 16,300 ns to 17,500 ns. The receipt gaps ran from 20,300 ns to 22,700 ns. Every receipt gap stayed above every direct gap. The closest same-run pair was 2,800 ns. The 4,400 ns drop did not repeat. The 1,697 was not split. The factor of about 16 stays his sentence.
+
 ## MuHash, as the code commits it
 
 Read at `68cf8a51`. **A** for the following, which is in the files.
