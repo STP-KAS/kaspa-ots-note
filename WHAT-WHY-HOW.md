@@ -171,6 +171,7 @@ Each row is one logged pass. The same list grouped by day is [attempts/INDEX.md]
 | 09 01 attempt 3 | Can the ordinary key install the vault script under the same covenant id, and does one direct witness pay both that coin and the genesis vault? | [01/3](attempts/2026-12-09/01/3.md) |
 | 09 01 attempt 4 | Once a one-byte `OpTrue` output carries the receiver covenant id, can the credit witness pay it with an empty signature script? | [01/4](attempts/2026-12-09/01/4.md) |
 | 09 01 attempt 5 | Can a one-output `OpTrue` covenant of its own take a credit, with an empty signature script on that input? | [01/5](attempts/2026-12-09/01/5.md) |
+| 09 01 attempt 6 | Can an empty signature on a one-output `OpTrue` covenant install the vault script under that same id, and does a credit signed to that id pay the new coin? | [01/6](attempts/2026-12-09/01/6.md) |
 
 ## What
 
@@ -630,6 +631,8 @@ Hour 01 attempt 3 let the ordinary key install the vault script under that coven
 Hour 01 attempt 4 installed a one-byte `OpTrue` output under that covenant id and paid the credit to it. The sponsor uses 100,001 script units, the sender uses 182,735, and the open input uses 0. The open signature script is empty. The open output rises by 1,000,000,000 sompi. The genesis vault was not an input. Nothing was broadcast. The page is [01/4](attempts/2026-12-09/01/4.md).
 
 Hour 01 attempt 5 paid a credit to a one-output `OpTrue` covenant of its own. The sponsor uses 100,001 script units, the sender uses 182,788, and the open input uses 0. The open signature script is empty. The open output rises by 1,000,000,000 sompi. Nothing was broadcast. The page is [01/5](attempts/2026-12-09/01/5.md).
+
+Hour 01 attempt 6 spent a one-output `OpTrue` covenant with an empty signature script and installed the vault script under that id. The sponsor uses 100,001 script units and the open input uses 0. The script compares equal to a vault genesis with that guard and the same minimum. A credit signed to the id then pays the new coin. The sponsor uses 100,001, the sender uses 182,773, and the receiver uses 14,590. The original `OpTrue` outpoint was not an input of the credit. Nothing was broadcast. The page is [01/6](attempts/2026-12-09/01/6.md).
 
 On 4 December, hour 19 attempt 2 walked the parent of that hour-18 accepting block. The payment is in the selected parent `17c3c66821a507664bf5bb0b5fc8b3cbff3df0793b1c3250ea5f70cb048d3d17` at DAA 640694908, index 258 of 298, compute sum 492,764, of which this payment is 12,060. The leftover compute is 7,236, so a second copy does not fit in that body. The same id is also in a non-chain blue at DAA 640694907. At 19:42 local the mempool was 26,826 and rising, virtual DAA rose by 106 in 10.016 seconds, and six chain blocks sat on compute 498,568 or next to it. The priority feerate was 6,032.15. The vault rate of 22,201 is above that bucket. A local greedy packer, which is not the node's builder, keeps one such payment and then fills compute with a stand-in sensor transaction, and it stops an otherwise empty block at 26 because transient mass runs out. The packer is `sim/pack.mjs`. **A** for the bodies and the live sample. **B** for the packer. The table is `attempts/2026-12-04/19/2.md`.
 
