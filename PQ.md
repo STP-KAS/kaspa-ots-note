@@ -163,6 +163,8 @@ He called this another consequence of recent unpublished elliptic-curve results,
 
 The 3 December list already asked to repair or add the RISC Zero and Cairo STARK opcodes, with circuit compression, so the precompile can be upgraded. The 6 December posts make the current Groth16 opcode the thing those opcodes are replacing.
 
+[09 attempt 2](attempts/2026-12-09/09/2.md) executed `OpZkPrecompile` (`0xa6`) on `pq-checksig` at `10b0db87`. The handler does not read `pq_signatures_enabled`. Groth16, tag `0x20`, costs 14,000,000 script units. The fixture key has 6 `gamma_abc` elements, priced at 250,000 each in that file. The accepted script used 15,500,001. A deserializing bad proof used 15,500,000 and returned `Groth16 verification failed`. The succinct tag `0x21` is deprecated in the file for RISC Zero GHSA-g6qg-9j8p-7j87. It costs 25,000,000. The accepted script used 25,000,001. A broken control id used 25,000,000. Unknown tag `0x22` used 0 and returned `Unknown tag: 34`. The branch tests that require capacities 3 and 2 passed. A search of this commit found no `Stwo`. Accepting the fixture does not make BN254 Groth16 sound. Nothing was broadcast.
+
 ## What this pass ran
 
 ```text
@@ -199,4 +201,4 @@ Ethereum Foundation, 6 December, BN254. The post his opcode note quotes.
 
 `kaspanet/rusty-kaspa` `68cf8a51`, files named above. The MuHash comment and the add and remove paths.
 
-`RossKU/rusty-kaspa` branch `pq-checksig` at `10b0db87`. The opcode and price files named in the signature section. Read for the meter comparison in [18 attempt 8](attempts/2026-12-08/18/8.md). Executed in [08 attempt 1](attempts/2026-12-09/08/1.md). The activation lines stay `never()`.
+`RossKU/rusty-kaspa` branch `pq-checksig` at `10b0db87`. The opcode and price files named in the signature section. Read for the meter comparison in [18 attempt 8](attempts/2026-12-08/18/8.md). Executed in [08 attempt 1](attempts/2026-12-09/08/1.md). The activation lines stay `never()`. The ZK opcode on the same commit was executed in [09 attempt 2](attempts/2026-12-09/09/2.md).
