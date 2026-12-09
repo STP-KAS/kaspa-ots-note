@@ -167,6 +167,8 @@ The 3 December list already asked to repair or add the RISC Zero and Cairo STARK
 
 [09 attempt 4](attempts/2026-12-09/09/4.md) ran the `zk_precompile_verification` group of `benches/zk_precompiles.rs` on the same machine, bench profile, rustc 1.97.1. `execute_zk_script` on the accepting succinct fixture printed 10.785 ms. The Groth16 fixture printed 2.2672 ms. The file's own ECDSA baseline printed 31.334 µs. `ZkTag::cost` still prices those tags at 250 and 140 equivalents, and the comment does not name the microseconds. The script units from the attempt above stay the bill. The succinct tag stays deprecated.
 
+[09 attempt 5](attempts/2026-12-09/09/5.md) ran the same file's batch group: 50 copies of that accepting succinct script. One thread printed 563.12 ms. Sixteen threads printed 60.547 ms. The bench discards the boolean from `execute`. The price of one check stays 250 equivalents.
+
 ## What this pass ran
 
 ```text
@@ -203,4 +205,4 @@ Ethereum Foundation, 6 December, BN254. The post his opcode note quotes.
 
 `kaspanet/rusty-kaspa` `68cf8a51`, files named above. The MuHash comment and the add and remove paths.
 
-`RossKU/rusty-kaspa` branch `pq-checksig` at `10b0db87`. The opcode and price files named in the signature section. Read for the meter comparison in [18 attempt 8](attempts/2026-12-08/18/8.md). Executed in [08 attempt 1](attempts/2026-12-09/08/1.md). The activation lines stay `never()`. The ZK opcode on the same commit was executed in [09 attempt 2](attempts/2026-12-09/09/2.md). The signature bench on the same commit was run in [09 attempt 3](attempts/2026-12-09/09/3.md). The ZK verification group on the same commit was run in [09 attempt 4](attempts/2026-12-09/09/4.md).
+`RossKU/rusty-kaspa` branch `pq-checksig` at `10b0db87`. The opcode and price files named in the signature section. Read for the meter comparison in [18 attempt 8](attempts/2026-12-08/18/8.md). Executed in [08 attempt 1](attempts/2026-12-09/08/1.md). The activation lines stay `never()`. The ZK opcode on the same commit was executed in [09 attempt 2](attempts/2026-12-09/09/2.md). The signature bench on the same commit was run in [09 attempt 3](attempts/2026-12-09/09/3.md). The ZK verification group on the same commit was run in [09 attempt 4](attempts/2026-12-09/09/4.md). The succinct batch on the same commit was run in [09 attempt 5](attempts/2026-12-09/09/5.md).

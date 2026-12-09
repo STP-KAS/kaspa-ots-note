@@ -180,6 +180,7 @@ Each row is one logged pass. The same list grouped by day is [attempts/INDEX.md]
 | 09 09 attempt 2 | What does `OpZkPrecompile` use on `pq-checksig`, and which tags does the handler verify? | [09/2](attempts/2026-12-09/09/2.md) |
 | 09 09 attempt 3 | What does one release run of the signature bench print on this machine? | [09/3](attempts/2026-12-09/09/3.md) |
 | 09 09 attempt 4 | What does a release run of the ZK verification group print on this machine? | [09/4](attempts/2026-12-09/09/4.md) |
+| 09 09 attempt 5 | What does the succinct batch group print for 50 copies at 1, 2, 4, 8, and 16 threads? | [09/5](attempts/2026-12-09/09/5.md) |
 
 ## What
 
@@ -657,6 +658,8 @@ Hour 09 attempt 2 executed `OpZkPrecompile` at `0xa6` on `pq-checksig` `10b0db87
 Hour 09 attempt 3 ran `benches/pq_signatures.rs` as written, bench profile, rustc 1.97.1, on this i7-13700K. The printed Schnorr estimate is 39.231 µs. SHRINCS depth 255, the 4,619-byte vector, is 31.913 µs. The stateless vector is 100.38 µs. Depth 1 is 15.751 µs. Tags `0x01` through `0x0c` are signed fixtures that verify. Tags `0x10` through `0x15` are random bytes of the right length, and `slh_verify` is false before the timer. The price comment's aarch64 means stay the ones that set 8 and 24. These clocks do not replace them, and they are not the factor of about 16. Nothing was broadcast. The page is [09/3](attempts/2026-12-09/09/3.md).
 
 Hour 09 attempt 4 ran the `zk_precompile_verification` group on the same machine and the same bench profile. `execute_zk_script` on the accepting succinct fixture printed 10.785 ms. The Groth16 fixture printed 2.2672 ms. `verify_ecdsa` printed 31.334 µs. The prices stay 250 and 140 equivalents. The succinct tag remains deprecated for GHSA-g6qg-9j8p-7j87. Nothing was broadcast. The page is [09/4](attempts/2026-12-09/09/4.md).
+
+Hour 09 attempt 5 ran the `r0_batch_parallelism` group. Fifty copies of the accepting succinct script printed 563.12 ms at one thread and 60.547 ms at sixteen. The bench discards the boolean from `execute`. The tag stays deprecated. Nothing was broadcast. The page is [09/5](attempts/2026-12-09/09/5.md).
 
 On 4 December, hour 19 attempt 2 walked the parent of that hour-18 accepting block. The payment is in the selected parent `17c3c66821a507664bf5bb0b5fc8b3cbff3df0793b1c3250ea5f70cb048d3d17` at DAA 640694908, index 258 of 298, compute sum 492,764, of which this payment is 12,060. The leftover compute is 7,236, so a second copy does not fit in that body. The same id is also in a non-chain blue at DAA 640694907. At 19:42 local the mempool was 26,826 and rising, virtual DAA rose by 106 in 10.016 seconds, and six chain blocks sat on compute 498,568 or next to it. The priority feerate was 6,032.15. The vault rate of 22,201 is above that bucket. A local greedy packer, which is not the node's builder, keeps one such payment and then fills compute with a stand-in sensor transaction, and it stops an otherwise empty block at 26 because transient mass runs out. The packer is `sim/pack.mjs`. **A** for the bodies and the live sample. **B** for the packer. The table is `attempts/2026-12-04/19/2.md`.
 
