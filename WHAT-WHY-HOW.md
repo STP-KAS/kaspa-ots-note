@@ -186,6 +186,7 @@ Each row is one logged pass. The same list grouped by day is [attempts/INDEX.md]
 | 09 09 attempt 8 | On one release run of the checked-in pay test, how long did each accepted script check take? | [09/8](attempts/2026-12-09/09/8.md) |
 | 09 09 attempt 9 | Across 1,000 fresh executions of each accepted check, what range does the release engine print? | [09/9](attempts/2026-12-09/09/9.md) |
 | 09 10 attempt 1 | How long does a batch of 480 library BLAKE3 calls take on this machine, next to the vault execute? | [10/1](attempts/2026-12-09/10/1.md) |
+| 09 10 attempt 2 | How long does the script engine take to run 480 `OpBlake3` calls, and what does that script use? | [10/2](attempts/2026-12-09/10/2.md) |
 
 ## What
 
@@ -675,6 +676,8 @@ Hour 09 attempt 8 timed `vm.execute` on one release run of the checked-in pay te
 Hour 09 attempt 9 repeated each of those accepts 1,000 times on a fresh engine. The direct vault middle was 449 µs and the receipt-mode vault middle was 452 µs. Both minimums were 439 µs. The funding middle stayed 37 µs. The receipt claim's middle was 7 µs. The unit counts did not move. Nothing was broadcast. The page is [09/9](attempts/2026-12-09/09/9.md).
 
 Hour 10 attempt 1 timed the `blake3` crate, not `OpBlake3`. A batch of 480 hashes of 32 bytes printed a middle of 18 µs. One hash of 2,055 bytes printed 800 ns. The direct vault middle on the page above is 449 µs. Nothing was broadcast. The page is [10/1](attempts/2026-12-09/10/1.md).
+
+Hour 10 attempt 2 ran those 480 hashes as `OpBlake3` in one script, dropping each hash. The middle was 121 µs. The meter was 30,720 script units, 64 a step. Nothing was broadcast. The page is [10/2](attempts/2026-12-09/10/2.md).
 
 On 4 December, hour 19 attempt 2 walked the parent of that hour-18 accepting block. The payment is in the selected parent `17c3c66821a507664bf5bb0b5fc8b3cbff3df0793b1c3250ea5f70cb048d3d17` at DAA 640694908, index 258 of 298, compute sum 492,764, of which this payment is 12,060. The leftover compute is 7,236, so a second copy does not fit in that body. The same id is also in a non-chain blue at DAA 640694907. At 19:42 local the mempool was 26,826 and rising, virtual DAA rose by 106 in 10.016 seconds, and six chain blocks sat on compute 498,568 or next to it. The priority feerate was 6,032.15. The vault rate of 22,201 is above that bucket. A local greedy packer, which is not the node's builder, keeps one such payment and then fills compute with a stand-in sensor transaction, and it stops an otherwise empty block at 26 because transient mass runs out. The packer is `sim/pack.mjs`. **A** for the bodies and the live sample. **B** for the packer. The table is `attempts/2026-12-04/19/2.md`.
 
