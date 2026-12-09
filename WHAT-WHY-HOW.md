@@ -174,6 +174,7 @@ Each row is one logged pass. The same list grouped by day is [attempts/INDEX.md]
 | 09 01 attempt 6 | Can an empty signature on a one-output `OpTrue` covenant install the vault script under that same id, and does a credit signed to that id pay the new coin? | [01/6](attempts/2026-12-09/01/6.md) |
 | 09 01 attempt 7 | Can that vault script be installed under the same `OpTrue` covenant when the transaction has no signature? | [01/7](attempts/2026-12-09/01/7.md) |
 | 09 01 attempt 8 | On that signature-free install, what does `verify_vault_genesis` return? | [01/8](attempts/2026-12-09/01/8.md) |
+| 09 01 attempt 9 | If a direct pay also carries a one-byte output bound to the vault input under a fresh genesis id, do both inputs still accept? | [01/9](attempts/2026-12-09/01/9.md) |
 
 ## What
 
@@ -639,6 +640,8 @@ Hour 01 attempt 6 spent a one-output `OpTrue` covenant with an empty signature s
 Hour 01 attempt 7 installed that vault script with one input and an empty signature script. The install uses 0 script units. The output keeps the covenant id, and its script compares equal to a vault genesis with that guard and the same minimum. The value is 50,000,000 sompi below the input. Nothing was broadcast. The page is [01/7](attempts/2026-12-09/01/7.md).
 
 Hour 01 attempt 8 ran `verify_vault_genesis` on that install. The checker returns `covenant ID does not commit to this singleton genesis`. The install still uses 0 script units. Nothing was broadcast. The page is [01/8](attempts/2026-12-09/01/8.md).
+
+Hour 01 attempt 9 added a fourth output bound to the vault input under a fresh genesis id. The value is taken from the sponsor change. Both inputs return ok at 100,001 and 182,608 script units, the same counts as the unmodified pay on that fixture. The continuation script and value stay. The new id is not the sender id. Nothing was broadcast. The page is [01/9](attempts/2026-12-09/01/9.md).
 
 On 4 December, hour 19 attempt 2 walked the parent of that hour-18 accepting block. The payment is in the selected parent `17c3c66821a507664bf5bb0b5fc8b3cbff3df0793b1c3250ea5f70cb048d3d17` at DAA 640694908, index 258 of 298, compute sum 492,764, of which this payment is 12,060. The leftover compute is 7,236, so a second copy does not fit in that body. The same id is also in a non-chain blue at DAA 640694907. At 19:42 local the mempool was 26,826 and rising, virtual DAA rose by 106 in 10.016 seconds, and six chain blocks sat on compute 498,568 or next to it. The priority feerate was 6,032.15. The vault rate of 22,201 is above that bucket. A local greedy packer, which is not the node's builder, keeps one such payment and then fills compute with a stand-in sensor transaction, and it stops an otherwise empty block at 26 because transient mass runs out. The packer is `sim/pack.mjs`. **A** for the bodies and the live sample. **B** for the packer. The table is `attempts/2026-12-04/19/2.md`.
 
