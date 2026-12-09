@@ -193,6 +193,7 @@ Each row is one logged pass. The same list grouped by day is [attempts/INDEX.md]
 | 09 10 attempt 6 | What does one script cost when it runs 480 chain hashes and then joins the 64 outputs? | [10/6](attempts/2026-12-09/10/6.md) |
 | 09 10 attempt 7 | How long does native `verify_v2` take on one accepted signature? | [10/7](attempts/2026-12-09/10/7.md) |
 | 09 10 attempt 8 | How long do `public_key` and `sign_v2` take beside `verify_v2`? | [10/8](attempts/2026-12-09/10/8.md) |
+| 09 10 attempt 9 | Where does `verify_v2` spend its time when the signature is refused? | [10/9](attempts/2026-12-09/10/9.md) |
 
 ## What
 
@@ -696,6 +697,8 @@ Hour 10 attempt 6 put 480 hashes into 64 chains and joined the outputs in one sc
 Hour 10 attempt 7 timed `verify_v2` on one accepted signature. The middle was 24.4 µs. The function checks the proof length, the KOC2 challenge, and the digit sum, then chains 480 steps and compares the public key. It does not run the covenant. Nothing was broadcast. The page is [10/7](attempts/2026-12-09/10/7.md).
 
 Hour 10 attempt 8 timed `public_key` and `sign_v2`. The public-key middle was 51.0 µs. The sign middle was 35.2 µs and the sign mean was 40.015 µs. The two calls were separate loops. Nothing was broadcast. The page is [10/8](attempts/2026-12-09/10/8.md).
+
+Hour 10 attempt 9 timed three refusals of `verify_v2`. An empty proof printed a middle of 0 ns. A salt whose digit sum is not 480 printed 100 ns. Another public key printed 24.3 µs, beside the accepting middle of 24.4 µs. Nothing was broadcast. The page is [10/9](attempts/2026-12-09/10/9.md).
 
 On 4 December, hour 19 attempt 2 walked the parent of that hour-18 accepting block. The payment is in the selected parent `17c3c66821a507664bf5bb0b5fc8b3cbff3df0793b1c3250ea5f70cb048d3d17` at DAA 640694908, index 258 of 298, compute sum 492,764, of which this payment is 12,060. The leftover compute is 7,236, so a second copy does not fit in that body. The same id is also in a non-chain blue at DAA 640694907. At 19:42 local the mempool was 26,826 and rising, virtual DAA rose by 106 in 10.016 seconds, and six chain blocks sat on compute 498,568 or next to it. The priority feerate was 6,032.15. The vault rate of 22,201 is above that bucket. A local greedy packer, which is not the node's builder, keeps one such payment and then fills compute with a stand-in sensor transaction, and it stops an otherwise empty block at 26 because transient mass runs out. The packer is `sim/pack.mjs`. **A** for the bodies and the live sample. **B** for the packer. The table is `attempts/2026-12-04/19/2.md`.
 
