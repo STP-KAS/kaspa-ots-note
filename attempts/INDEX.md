@@ -19,6 +19,7 @@ The findings map is [FINDINGS.md](../FINDINGS.md). Hour 17 attempt 8 compiled `T
 
 | Pass | Question | Page |
 | --- | --- | --- |
+| 17 attempt 9 | Do eight parallel 40 tKAS converts and eight parallel POW+BPS fills stay peg true? | [17/9](2026-12-15/17/9.md) |
 | 17 attempt 8 | On the same Sutton pin, do the remaining Argent examples compile (minter, toy_chess, route_state_bodies, route_state_body_choice)? | [17/8](2026-12-15/17/8.md) |
 | 17 attempt 7 | On the same Sutton pin, do open_icc and spawns.ag compile, and do 80 tKAS converts fill DAG and TOC from peg-backed poc and kusdt? | [17/7](2026-12-15/17/7.md) |
 | 17 attempt 6 | On the same Sutton pin, do stones and token_asset.ag compile, and do 50 tKAS converts fill Paper Hall, including a public till Paper buy? | [17/6](2026-12-15/17/6.md) |
