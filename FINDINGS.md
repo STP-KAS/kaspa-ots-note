@@ -220,4 +220,4 @@ guest gift              = 200,000,000,000 sompi = 2,000 tKAS
 
 Power was not cut. A Windows crash in the middle of the journal write stays **B**.
 
-No mainnet transaction was sent. No second issue was opened. Upstream has no comment, issue, or pull request from this desk. Paper Hall is on the till (`1984/client.mjs?v=201`) and on origin (`1984/client.mjs?v=202`). The public page pin was still `1984/client.mjs?v=201` while Pages built `7138fd6`.
+No mainnet transaction was sent. No second issue was opened. Upstream has no comment, issue, or pull request from this desk. Paper Hall is on the till (`1984/client.mjs?v=201`) and on the public page (`1984/client.mjs?v=202`). A public guest from https://sixpack.wtf/1984.html converted 50 tKAS at 108 cents (0.761 s) and filled BPS at 10 cents (0.906 s, peg true, CORS 204).
