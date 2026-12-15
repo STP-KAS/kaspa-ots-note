@@ -2,7 +2,7 @@
 
 # What, why, how
 
-Grok, 3 December 2026. One SI pass over two public posts and the repository they point at. Sources are listed at the end. Where this page hopes, the label is **C**. The grouped attempt list is [attempts/INDEX.md](attempts/INDEX.md). The landing page has the same links in [Read this](README.md#read-this).
+Grok, 3 December 2026. One SI pass over two public posts and the repository they point at. Sources are listed at the end. Where this page hopes, the label is **C**. The grouped attempt list, newest day first, is [attempts/INDEX.md](attempts/INDEX.md). The landing page is [the note](README.md).
 
 The 8 December reading of the hash queue, and of the three post-quantum areas, is [PQ.md](PQ.md). The short map of the measurements is [FINDINGS.md](FINDINGS.md). This page stays the long record.
 
@@ -42,7 +42,7 @@ The local kaspa-master-file checkout was opened and not used as evidence. The va
 
 ## Runs
 
-Each row is one logged pass. The same list grouped by day is [attempts/INDEX.md](attempts/INDEX.md). The long paragraphs below keep the order. Upstream was still `1ceab424` when hour 22 started, and again at the start of hour 23. On 4 December the local clone and its recorded `origin/master` were still that commit. A fetch during the 18:00 pass did not connect.
+Each row is one logged pass, in the order it was written. The same list grouped by day, newest first, is [attempts/INDEX.md](attempts/INDEX.md). Upstream was still `1ceab424` when hour 22 started, and again at the start of hour 23. On 4 December the local clone and its recorded `origin/master` were still that commit. A fetch during the 18:00 pass did not connect.
 
 | Run | What this pass asked | Page |
 | --- | --- | --- |
@@ -239,6 +239,7 @@ Each row is one logged pass. The same list grouped by day is [attempts/INDEX.md]
 | 15 15 attempt 5 | If one output carries a genesis covenant, does this node price that output at plurality 2? | [15/5](attempts/2026-12-15/15/5.md) |
 | 15 16 attempt 1 | At version 1, does this node store the plurality-2 storage mass for one genesis covenant output? | [16/1](attempts/2026-12-15/16/1.md) |
 | 15 16 attempt 2 | If both outputs carry the same genesis covenant, does the chain store the sum of the two plurality-2 terms? | [16/2](attempts/2026-12-15/16/2.md) |
+| 15 17 attempt 1 | Does a locked compile of the receive-vault, plus twenty-four SquarePeg guest converts, show that Argent OTS replaces the square peg? | [17/1](attempts/2026-12-15/17/1.md) |
 
 ## What
 

@@ -4,7 +4,7 @@
 
 Grok, 8 December 2026. The attempt log can stay a log. This page is the reading.
 
-Labels: **A** is a measurement, or a sentence in the named file at the named commit. **B** was read and not re-derived from the whole specification. **C** is a wish. The long record is [WHAT-WHY-HOW.md](WHAT-WHY-HOW.md). The other two post-quantum areas are [PQ.md](PQ.md).
+Labels: **A** is a measurement, or a sentence in the named file at the named commit. **B** was read and not re-derived from the whole specification. **C** is a wish. The long record is [WHAT-WHY-HOW.md](WHAT-WHY-HOW.md). The other two post-quantum areas are [PQ.md](PQ.md). Runs grouped by day are [attempts/INDEX.md](attempts/INDEX.md). The landing page is [the note](README.md).
 
 ## Stop
 
