@@ -2,12 +2,21 @@
 
 Experimental. A row is a logged pass, not a finding to treat as settled. The long writeup is [WHAT-WHY-HOW.md](../WHAT-WHY-HOW.md). The labels are in the [disclaimer](../DISCLAIMER.md).
 
-## 11 December
+## 15 December
 
-The findings map is [FINDINGS.md](../FINDINGS.md). Hour 19 attempt 1 called the isolation check, the sum compare, and the mempool storage check at `01b532e8`. A zero output is `TxOutZero(0)`. Equal totals pass. The published storage masses above 500,000 reject. Nothing was broadcast. Hour 18 attempt 1 compiled one iteration of each `recover_key` loop. The Vault script is 1,352 bytes and 36 `OpBlake3`. The checked-in script stays 7,073 bytes and 966 `OpBlake3`. Nothing was broadcast.
+The findings map is [FINDINGS.md](../FINDINGS.md). Hour 15 attempt 1 signed a zero output and five storage shapes from the desk wallet. The node rejected the zero output. It rejected storage mass 500,001 with `max allowed size of 500000`. The submit at SDK storage mass 500,000 returned ok, and the wallet balance fell by 21,999,998 sompi.
 
 | Pass | Question | Page |
 | --- | --- | --- |
+| 15 attempt 1 | Does the running node reject a signed zero output, and which storage masses does it reject? | [15/1](2026-12-15/15/1.md) |
+
+## 11 December
+
+The findings map is [FINDINGS.md](../FINDINGS.md). Hour 19 attempt 2 gave the synced node a zero output and an output of 1,000,000 sompi. The zero pay-to-script-hash was rejected with `transaction output 0 has zero value`. The 1,000,000 sompi output on a fake outpoint was rejected as an orphan. No wallet coin was spent. Hour 19 attempt 1 called the isolation check, the sum compare, and the mempool storage check at `01b532e8`. A zero output is `TxOutZero(0)`. Equal totals pass. The published storage masses above 500,000 reject. Nothing was broadcast. Hour 18 attempt 1 compiled one iteration of each `recover_key` loop. The Vault script is 1,352 bytes and 36 `OpBlake3`. The checked-in script stays 7,073 bytes and 966 `OpBlake3`. Nothing was broadcast.
+
+| Pass | Question | Page |
+| --- | --- | --- |
+| 19 attempt 2 | What does the synced node say for a zero output and for an output of 1,000,000 sompi? | [19/2](2026-12-11/19/2.md) |
 | 19 attempt 1 | Does isolation reject a zero output, does the sum compare accept equal totals, and does the mempool storage check reject the published sibling masses? | [19/1](2026-12-11/19/1.md) |
 | 18 attempt 1 | Does one iteration of each `recover_key` loop compile, and how many `OpBlake3` does that Vault script contain? | [18/1](2026-12-11/18/1.md) |
 
