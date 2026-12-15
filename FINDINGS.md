@@ -12,7 +12,7 @@ The compiled redeem script matches the authored `pay`. Further opcode pages woul
 
 What this desk did: ran the locked suite, matched the published measurement tables, and asked TN10 to take the payments. A local drill restored a spent guard. A local grind built a third transcript from released signatures. The hour-16 pages then checked the script. This hour checked one seed against two vaults.
 
-What this desk wants: a reader who can say who enforces one signature, where the allowance goes, what a deposit does, and what twenty-six means once a block is carrying other transactions. The fifteen sections are those answers, plus what a proposed handoff hash binds, what one native check is billed, which existing signature-hash flag signs the drawn controller swap, which published require rejects that swap, which script a deposit copies, whether an output of value 0 can be created, what storage mass a small sibling carries, and whether the receive vault replaces the 1984 SquarePeg. The open list is at the end.
+What this desk wants: a reader who can say who enforces one signature, where the allowance goes, what a deposit does, and what twenty-six means once a block is carrying other transactions. The sixteen sections are those answers, plus what a proposed handoff hash binds, what one native check is billed, which existing signature-hash flag signs the drawn controller swap, which published require rejects that swap, which script a deposit copies, whether an output of value 0 can be created, what storage mass a small sibling carries, whether the receive vault replaces the 1984 SquarePeg, and whether a separate Argent Paper Hall compiles and fills on that same pin. The open list is at the end.
 
 ## What he asked
 
@@ -208,8 +208,16 @@ guest gift              = 200,000,000,000 sompi = 2,000 tKAS
 
 **How.** [17 attempt 1](attempts/2026-12-15/17/1.md). **A** for the compile, the inbox arithmetic, and the 24 ledger rows. **C** for any product claim. This desk did not weld the vault into the 1984 KCC-20 tags. [17 attempt 2](attempts/2026-12-15/17/2.md) opened one public guest on https://sixpack.wtf/1984.html (`client.mjs?v=200`) and converted 1 tKAS onto `poc` and 1 tKAS onto `kusdt`. Both HTTP 200, peg true, cents 2. CORS OPTIONS 204 for origin https://sixpack.wtf. **A** for that click path. [17 attempt 3](attempts/2026-12-15/17/3.md) ran a second local wave of 24 converts in 10.653 s, 24 / 24, and repeated the public click (poc 1.617 s, kusdt 2.113 s, both peg true, cents 2). **A** for that second wave.
 
+## 16. Paper Hall is a separate Argent building
+
+**What.** The same Sutton pin compiled `PaperHall` (`Floor` + `Paper`) from `1984/covenant/paper/paper.ag`. Artifact id `3a62f6bf7dd03f8038d5de0f7e10a2eb3198481bc570ceb899b819f492b43ab3`. Floor.sil 3,104 bytes, Paper.sil 2,395 bytes, Floor bytecode length 655. The quote cap is `next * 4 <= now * 5` and the reverse. From 25 cents, 31 accepts and 32 refuses. Four guests filled 20 practice papers in 3.503 s (20 / 20, each 0.134–0.202 s), sold HASH 4 / 4, and filled 2 guest tKAS BPS buys in 1.240 s. Two later guests converted 20 tKAS onto poc and kusdt (4 / 4, peg true, 43 cents) and filled HASH and POW from those tags (4 / 4, peg true, 25 and 15 cents). Supply after that pass: HASH 2, DAG 4, BPS 10, TOC 4, POW 6. The papers are HASH, DAG, BPS, TOC, POW. Testnet classroom paper. Not a security.
+
+**Why.** The user asked for a new 1984 building that tokenizes paper and pays with tKAS, book (poc), and KUSDT, Argent-based, with escrow and an oracle. The receive-vault is a one-time pay machine. SquarePeg is the 1984 rail peg. Paper Hall is a third machine: Floor quotes, open emits an escrow Paper, fill turns that escrow into a live share. Those three stay separate.
+
+**How.** [17 attempt 4](attempts/2026-12-15/17/4.md). **A** for the compile, the 20 practice fills, the 2 tKAS fills, the 4 converts, and the 4 peg paper fills. **C** for any market, securities, or product claim. This desk did not weld the OTS vault into the 1984 KCC-20 tags and did not relaunch POCencept or KUSDT.
+
 ## Still open
 
 Power was not cut. A Windows crash in the middle of the journal write stays **B**.
 
-No mainnet transaction was sent. No second issue was opened. Upstream has no comment, issue, or pull request from this desk.
+No mainnet transaction was sent. No second issue was opened. Upstream has no comment, issue, or pull request from this desk. Paper Hall is local on the till (`1984/client.mjs?v=201`). The public page pin stayed `1984/client.mjs?v=200`.
