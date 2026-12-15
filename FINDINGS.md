@@ -12,7 +12,7 @@ The compiled redeem script matches the authored `pay`. Further opcode pages woul
 
 What this desk did: ran the locked suite, matched the published measurement tables, and asked TN10 to take the payments. A local drill restored a spent guard. A local grind built a third transcript from released signatures. The hour-16 pages then checked the script. This hour checked one seed against two vaults.
 
-What this desk wants: a reader who can say who enforces one signature, where the allowance goes, what a deposit does, and what twenty-six means once a block is carrying other transactions. The fourteen sections are those answers, plus what a proposed handoff hash binds, what one native check is billed, which existing signature-hash flag signs the drawn controller swap, which published require rejects that swap, which script a deposit copies, whether an output of value 0 can be created, and what storage mass a small sibling carries. The open list is at the end.
+What this desk wants: a reader who can say who enforces one signature, where the allowance goes, what a deposit does, and what twenty-six means once a block is carrying other transactions. The fifteen sections are those answers, plus what a proposed handoff hash binds, what one native check is billed, which existing signature-hash flag signs the drawn controller swap, which published require rejects that swap, which script a deposit copies, whether an output of value 0 can be created, what storage mass a small sibling carries, and whether the receive vault replaces the 1984 SquarePeg. The open list is at the end.
 
 ## What he asked
 
@@ -184,8 +184,32 @@ On 15 December the running node printed `max allowed size of 500000` on four sig
 
 **The hash queue is a different mechanism.** In the model, a window of six stays inside `2N+2`. A window of five breaks at step 551. The queue commits to a history of adds and removes. It does not check a one-time key. This vault does not commit the UTXO set. [PQ.md](PQ.md) and [8 December attempt 1](attempts/2026-12-08/1.md). **A** for the model runs. The queue, the handoff hash, and the native opcode stay three readings. The six flags in section 10 are the messages `OpCheckSig` already hashes. `recover_key` does not consume them.
 
+## 15. The receive vault is not the 1984 peg
+
+**What.** A locked compile of `kaspa-ots-chain` at `d04d0fd`, Argent `a7675a32`, re-ran the receive-vault and the inbox demo. Twenty-four SquarePeg guest converts of 1 tKAS onto `poc` and `kusdt` were accepted on the local 1984 till in 11.231 s. The vault did not become that peg.
+
+```
+redeem script           = 7,073 bytes
+transient mass          = 38,120
+compute mass            = 12,060
+script units            ≈ 182,700 of 189,999
+26 × 38,120             = 991,120 < 1,000,000
+27 × 38,120             = 1,029,240 > 1,000,000
+inbox                   : 200 − 10 + 5 = 195
+sponsor                 = 50,000,000 sompi
+recipient signed        = 0
+converts                = 4 × 6 = 24 = 12 poc + 12 kusdt
+1 tKAS                  → 2 cents
+24 / 24                 HTTP 200, peg true, ledger kind peg, cents 2
+guest gift              = 200,000,000,000 sompi = 2,000 tKAS
+```
+
+**Why.** Sutton asked for eyes on the vault. The 1984 till already credits rails through SquarePeg. Replacing that peg with an OTS inbox would mix a one-time guard, a sponsor, and a deposit address into a keypad that sells book and KUSDT. Those are different machines. The empty-block 26 is a transient-mass identity, not a till rate.
+
+**How.** [17 attempt 1](attempts/2026-12-15/17/1.md). **A** for the compile, the inbox arithmetic, and the 24 ledger rows. **C** for any product claim. This desk did not weld the vault into the 1984 KCC-20 tags. The public pre-funded click was still waiting on a live till host at that write.
+
 ## Still open
 
 Power was not cut. A Windows crash in the middle of the journal write stays **B**.
 
-No mainnet transaction was sent. No second issue was opened. Upstream has no comment, issue, or pull request from this desk.
+No mainnet transaction was sent. No second issue was opened. Upstream has no comment, issue, or pull request from this desk. The public 1984 pre-funded click still needs a live till host.
