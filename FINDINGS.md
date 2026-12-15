@@ -206,7 +206,7 @@ guest gift              = 200,000,000,000 sompi = 2,000 tKAS
 
 **Why.** Sutton asked for eyes on the vault. The 1984 till already credits rails through SquarePeg. Replacing that peg with an OTS inbox would mix a one-time guard, a sponsor, and a deposit address into a keypad that sells book and KUSDT. Those are different machines. The empty-block 26 is a transient-mass identity, not a till rate.
 
-**How.** [17 attempt 1](attempts/2026-12-15/17/1.md). **A** for the compile, the inbox arithmetic, and the 24 ledger rows. **C** for any product claim. This desk did not weld the vault into the 1984 KCC-20 tags. [17 attempt 2](attempts/2026-12-15/17/2.md) opened one public guest on https://sixpack.wtf/1984.html (`client.mjs?v=200`) and converted 1 tKAS onto `poc` and 1 tKAS onto `kusdt`. Both HTTP 200, peg true, cents 2. CORS OPTIONS 204 for origin https://sixpack.wtf. **A** for that click path.
+**How.** [17 attempt 1](attempts/2026-12-15/17/1.md). **A** for the compile, the inbox arithmetic, and the 24 ledger rows. **C** for any product claim. This desk did not weld the vault into the 1984 KCC-20 tags. [17 attempt 2](attempts/2026-12-15/17/2.md) opened one public guest on https://sixpack.wtf/1984.html (`client.mjs?v=200`) and converted 1 tKAS onto `poc` and 1 tKAS onto `kusdt`. Both HTTP 200, peg true, cents 2. CORS OPTIONS 204 for origin https://sixpack.wtf. **A** for that click path. [17 attempt 3](attempts/2026-12-15/17/3.md) ran a second local wave of 24 converts in 10.653 s, 24 / 24, and repeated the public click (poc 1.617 s, kusdt 2.113 s, both peg true, cents 2). **A** for that second wave.
 
 ## Still open
 
