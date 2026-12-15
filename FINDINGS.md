@@ -220,4 +220,4 @@ guest gift              = 200,000,000,000 sompi = 2,000 tKAS
 
 Power was not cut. A Windows crash in the middle of the journal write stays **B**.
 
-No mainnet transaction was sent. No second issue was opened. Upstream has no comment, issue, or pull request from this desk. Paper Hall is on the till and on the public page. Origin pin `1984/client.mjs?v=205`; Pages still showed `v=204` at the 17/11 write. A public Origin guest converted 50 tKAS at 108 cents (1.347 s) and filled BPS at 10 cents (1.043 s, peg true, CORS 204). Live `Floor.quote` and `Paper.transfer` are on the till and on that Origin path.
+No mainnet transaction was sent. No second issue was opened. Upstream has no comment, issue, or pull request from this desk. Paper Hall is on the till and on the public page (`1984/client.mjs?v=205`). A public Pages guest converted 50 tKAS at 108 cents (1.053 s) and filled BPS at 10 cents (0.936 s, peg true, CORS 204). Live `Floor.quote` and `Paper.transfer` are on the till and on that Origin path.
