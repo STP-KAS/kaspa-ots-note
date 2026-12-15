@@ -4,10 +4,11 @@ Experimental. A row is a logged pass, not a finding to treat as settled. The lon
 
 ## 15 December
 
-The findings map is [FINDINGS.md](../FINDINGS.md). Hour 15 attempt 2 found the accepted payment in chain block `5eb7f935c417ec4c265456e52454a333b65069263ab164afc0b22bddd1b16b46` at DAA 650,090,589. The block stores storage mass 500,000. Hour 15 attempt 1 signed a zero output and five storage shapes from the desk wallet. The node rejected the zero output. It rejected storage mass 500,001 with `max allowed size of 500000`. The submit at SDK storage mass 500,000 returned ok, and the wallet balance fell by 21,999,998 sompi.
+The findings map is [FINDINGS.md](../FINDINGS.md). Hour 15 attempt 3 committed storage mass 1. The chain block stores 10,000. Hour 15 attempt 2 found the accepted payment in chain block `5eb7f935c417ec4c265456e52454a333b65069263ab164afc0b22bddd1b16b46` at DAA 650,090,589. The block stores storage mass 500,000. Hour 15 attempt 1 signed a zero output and five storage shapes from the desk wallet. The node rejected the zero output. It rejected storage mass 500,001 with `max allowed size of 500000`. The submit at SDK storage mass 500,000 returned ok, and the wallet balance fell by 21,999,998 sompi.
 
 | Pass | Question | Page |
 | --- | --- | --- |
+| 15 attempt 3 | If the client commits storage mass 1, does the chain store that 1 or the calculated mass? | [15/3](2026-12-15/15/3.md) |
 | 15 attempt 2 | Did the accepted payment land in a chain block, and which storage mass did that block store? | [15/2](2026-12-15/15/2.md) |
 | 15 attempt 1 | Does the running node reject a signed zero output, and which storage masses does it reject? | [15/1](2026-12-15/15/1.md) |
 
