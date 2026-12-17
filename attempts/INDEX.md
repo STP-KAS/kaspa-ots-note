@@ -6,7 +6,7 @@ The landing page is [the note](../README.md). Newest day first. Each table below
 
 | Day | Opens |
 | --- | --- |
-| [17 December](#17-december) | Locked suite at `140884c`, then Shorless YOU PAY / YOU RECEIVE, then shop/open tickets, then the queued scale-test prompt |
+| [17 December](#17-december) | Locked suite, Shorless paint, shop/open tickets, queued flood, then the final node-upgrade program |
 | [15 December](#15-december) | Storage mass on the running node, then the receive vault beside the 1984 peg |
 | [11 December](#11-december) | One ladder iteration, then isolation at `01b532e8` |
 | [9 December](#9-december) | Covenant shapes, SHRINCS, and the clocks |
@@ -16,10 +16,11 @@ The landing page is [the note](../README.md). Newest day first. Each table below
 
 ## 17 December
 
-The findings map is [FINDINGS.md](../FINDINGS.md). Hour 17 attempt 4 queued the scale-test prompt for Grok Build (combined mint+swap+flood). Remco holds the agenda. The 30-minute Grok loop was stopped. Windows hold tasks are Disabled. Not run. Hour 17 attempt 3 linked shop spend, Paper Hall open, and pool put/take to Shorless tickets and shares. Water YOU RECEIVE water at cafe; TESLA open YOU RECEIVE 1 TESLA escrow; put YOU RECEIVE 8851 pool shares. Local 4 / 4 and 8 / 8 twice, Origin CORS 204. Pin `client.mjs?v=223`. sixpack `efbcd5a`. Hour 17 attempt 2 linked every 1984 convert/mint/pool swap to Shorless YOU PAY / YOU RECEIVE. Convert invoices 20 tKAS → 0.44 K Dollar; the thin AMM would give 0.06. Local 4 / 4 and 8 / 8 twice, Origin CORS 204. Pin `client.mjs?v=221`. sixpack `29e56a0`. Hour 17 attempt 1 ran `cargo test --locked --offline` at `michaelsutton/kaspa-ots-chain` `140884c` (43 / 43). Parent `fe557af` adds `require(previous != guard)` to KOC1. Demos still show KOC2 redeem 7,073 bytes, 26 empty-block self-funded payments, and inbox `200 − 10 + 5 = 195`. No issue, comment, or pull request was opened upstream.
+The findings map is [FINDINGS.md](../FINDINGS.md). Hour 17 attempt 5 is the final program: security-gap hunting for the next node update. Quiet v2.3.0 leftover still admits 26 KOC2 pays. Attempts B–H open. Hour 17 attempt 4 queued the classroom mint+swap+flood slice (now attempt F on 17/5). Hour 17 attempt 3 linked shop spend, Paper Hall open, and pool put/take to Shorless tickets and shares. Water YOU RECEIVE water at cafe; TESLA open YOU RECEIVE 1 TESLA escrow; put YOU RECEIVE 8851 pool shares. Local 4 / 4 and 8 / 8 twice, Origin CORS 204. Pin `client.mjs?v=223`. sixpack `efbcd5a`. Hour 17 attempt 2 linked every 1984 convert/mint/pool swap to Shorless YOU PAY / YOU RECEIVE. Convert invoices 20 tKAS → 0.44 K Dollar; the thin AMM would give 0.06. Local 4 / 4 and 8 / 8 twice, Origin CORS 204. Pin `client.mjs?v=221`. sixpack `29e56a0`. Hour 17 attempt 1 ran `cargo test --locked --offline` at `michaelsutton/kaspa-ots-chain` `140884c` (43 / 43). Parent `fe557af` adds `require(previous != guard)` to KOC1. Demos still show KOC2 redeem 7,073 bytes, 26 empty-block self-funded payments, and inbox `200 − 10 + 5 = 195`. No issue, comment, or pull request was opened upstream.
 
 | Pass | Question | Page |
 | --- | --- | --- |
+| 17 attempt 5 | Final program: what would this desk test for the next node update? Quiet v2.3.0 leftover still admits 26. Attempts B–H open. | [17/5](2026-12-17/17/5.md) |
 | 17 attempt 4 | Queued: this is the prompt for Grok Build. Findings 1–19 settled. Test mint+swap+flood at scale. Remco holds the agenda. | [17/4](2026-12-17/17/4.md) |
 | 17 attempt 3 | After convert paints the invoice, do Paper Hall open, shop spend, and pool put/take carry Shorless YOU PAY / YOU RECEIVE of the thing that actually settles? | [17/3](2026-12-17/17/3.md) |
 | 17 attempt 2 | After the KOC review, does every 1984 swap paint Shorless YOU PAY / YOU RECEIVE, and does convert still lock the invoice when the AMM book is thinner than the oracle? | [17/2](2026-12-17/17/2.md) |
