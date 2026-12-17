@@ -1,0 +1,31 @@
+Kaspa OTS Chain review — 17 December 2026
+STP-KAS / kaspa-ots-note finding 17
+Experimental. Not advice. tKAS has no value. Research prototype. Do not use with real funds.
+
+WHAT
+- Reviewed michaelsutton/kaspa-ots-chain at 140884c (README now invites public review of cryptography.md, Argent covenants, and generated Silverscript).
+- Parent fe557af: KOC1 chain_vault.ag now require(previous != guard). That closes terminal-key reinstall of its own guard (upstream issue #4).
+- cargo test --locked --offline: 43 passed, 0 failed, including terminal_key_cannot_reinstall_its_own_guard.
+- Demos: KOC1 redeem 6,593 B, both payment and rollover verify. KOC2 Vault 7,073 B, self-funded transient mass 38,120, 26 per empty block, estimated 9,530 B. Inbox 200-10+5=195, recipient signed 0.
+- VM still rejects off-sum digests, malformed proofs, modified payments, nonterminal wrong guard, two deposits / one credit, racing second transcript.
+- Still outside the published one-signature reduction: restored guard (finding 1), second released signature (finding 2), allowance as ordinary output (finding 4).
+- 1984 till HTTP 200. OTS vault is not that serverless router (finding 15). Combined hold STOP still present until 17 Dec 18:00 local.
+
+WHY
+- The author asked for independent eyes on the reduction, the covenants, and the compiled scripts. This is that pass on the new pin.
+- The new KOC1 line is a real contract fix. It does not make the wallet file the covenant, and it does not retract a signature already released.
+
+HOW
+- git fetch; checkout 140884c
+- cargo test --locked --offline
+- cargo run --locked --offline
+- cargo run --locked --offline --bin receive-vault
+- cargo run --locked --offline --bin receive-vault -- --inbox-demo
+- compared chain_vault.ag and receive_vault.ag at d04d0fd vs HEAD
+- log: attempts/2026-12-17/17/1.md and FINDINGS.md #17
+
+NOT DONE
+- No GitHub issue on michaelsutton/kaspa-ots-chain (user: come back first).
+- No mainnet funds.
+- No Grokbot review yet (user: after this report).
+- Did not weld OTS into 1984.

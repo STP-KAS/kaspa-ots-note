@@ -6,12 +6,21 @@ The landing page is [the note](../README.md). Newest day first. Each table below
 
 | Day | Opens |
 | --- | --- |
+| [17 December](#17-december) | Locked suite at `140884c`, KOC1 guard-reinstall reject |
 | [15 December](#15-december) | Storage mass on the running node, then the receive vault beside the 1984 peg |
 | [11 December](#11-december) | One ladder iteration, then isolation at `01b532e8` |
 | [9 December](#9-december) | Covenant shapes, SHRINCS, and the clocks |
 | [8 December](#8-december) | The queue, the mempool, and the script |
 | [4 December](#4-december) | Congestion, and 26 payments in one quiet body |
 | [3 December](#3-december) | The one-time key, then one live vault |
+
+## 17 December
+
+The findings map is [FINDINGS.md](../FINDINGS.md). Hour 17 attempt 1 ran `cargo test --locked --offline` at `michaelsutton/kaspa-ots-chain` `140884c` (43 / 43). Parent `fe557af` adds `require(previous != guard)` to KOC1. Demos still show KOC2 redeem 7,073 bytes, 26 empty-block self-funded payments, and inbox `200 − 10 + 5 = 195`. No issue, comment, or pull request was opened upstream.
+
+| Pass | Question | Page |
+| --- | --- | --- |
+| 17 attempt 1 | At the pin that invites public review, does the locked suite still pass, and does KOC1 now refuse a terminal key reinstalling its own guard? | [17/1](2026-12-17/17/1.md) |
 
 ## 15 December
 
