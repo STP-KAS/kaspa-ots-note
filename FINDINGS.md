@@ -328,6 +328,18 @@ The box was not plugged. A stratum bridge was not started. The mining address wa
 
 **How.** [17 December 17 attempt 11](attempts/2026-12-17/17/11.md). **A** for the live net hash, the KS0 Pro spec, loopback-only listen, no stratum listener, IceRiver cannot write the 13-byte vote, and the box not pointed. **B** for reading that DAA would stay hard after unplug. **C** for backing Kaspa Dollar, for a 90% vote window, for a named kaspad APPCRASH root cause, and for a published-witness grind. No issue was opened on the upstream repository.
 
+## 27. Independent Grok Bot review of `140884c`: WOTS+C and KOC1 fix hold; three KOC2/fee-bound edge cases noted
+
+- **What:** Independent Linux audit of `michaelsutton/kaspa-ots-chain` `140884c` (`contracts/ots.ag`, `chain_vault.ag`, `receive_vault.ag`, `deposit_inbox.ag`), `quhash/queue.py`, `sim/pack.mjs`, and `probe/fee-bound.ag`. Upstream HEAD remains `140884c`; `quhash/queue.py` passed all checks and `sim/pack.mjs` confirmed the 26 empty-block cap. `cargo test --locked` requires `rustc 1.94.0` (box has `1.85.1`). WOTS+C nibble-sum/endpoint arithmetic and KOC1 `fe557af` (`previous != guard`) hold. Three independent edge cases: (1) `Receipt.claim()` enforces `tx.outputs[0].value == self.value` with no fee deduction, making a 1-input claim unrelayable without a P2PK sponsor; (2) unsigned `receive()` outpoint-griefing can invalidate a mempool KOC2 `pay()` while capturing its revealed `(salt, proof, intent)` for replay/allowance-redirection; (3) `probe/fee-bound.ag` checks transaction-wide `in_total - out_total >= allowance`, which enforces `max(A1, A2)` rather than `A1 + A2` when two vaults are batched.
+- **Labels:** **A** for source readings, `quhash/queue.py`, `sim/pack.mjs`, and `rustc 1.94.0` MSRV. **B** for the multi-vault `max(A1, A2)` and outpoint-griefing+replay readings. **C** for live KOC2 covenant execution on v2.3.0.
+- **Pass:** [20 December, 07 attempt 1](attempts/2026-12-20/07/1.md). Companion: `tn-master` Finding 208.
+
+## 28. Live public TN10 v2.1.0 KOC2-scale (`~9.5 KB`) tests: conflict window widens past `100 ms`, exact fee floor `1,912,800`, and 26-tx burst packs `13 + 12 + 1`
+
+- **What:** Live tests on two public TN10 wRPC nodes (both `rusty-kaspa` v2.1.0) using `~9.5 KB` KOC2-size payload analogs. Exact relay fee floor on `9,300 B` payload (`~9,530 B` tx): `1,912,799` rejected vs `1,912,800` accepted for normalized transient mass `19,128` (`~2×` bytes; `kaspa-wasm` v2.1.0 overestimated `20,290`). Size sweep (`1 KB` to `50 KB`): submit latency rose `201 → 246 ms`, confirmation stayed `~1.0–1.2 s` (`0 ms` cross-node delta). In 18 two-node competing spend races at `~9.5 KB`: equal-fee `0 ms` split 2–4; delayed `50 ms` at `2×` fee had **0/6** RPC rejections and won **6/6**; delayed `100 ms` at `5×` fee still had **0/6** RPC rejections and won **6/6** (widening the conflict window past `100 ms` vs `< 50 ms` for small P2PK spends). A 26-tx `~9.5 KB` burst submitted in `1,023 ms` confirmed 26/26 across 3 DAA scores (`13 + 12 + 1`, span 11).
+- **Labels:** **A** for all live v2.1.0 measurements, race outcomes, fee cutoff, and 26-tx packing. **B** for reading the `> 100 ms` window as higher P2P gossip latency for `~9.5 KB` transactions amplifying unsigned `receive()` front-running risk. **C** for v2.3.0 relay behavior or full KOC2 script execution.
+- **Pass:** [20 December, 07 attempt 1](attempts/2026-12-20/07/1.md). Companion: `tn-master` Finding 209.
+
 ## Still open
 
 Power was not cut. A Windows crash in the middle of the journal write stays **B**.
