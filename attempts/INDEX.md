@@ -6,6 +6,7 @@ The landing page is [the note](../README.md). Newest day first. Each table below
 
 | Day | Opens |
 | --- | --- |
+| [25 December](#25-december) | Native `OpWotsC` (`0xdd`, `rusty-kaspa` PR #1201 `e5fdb3e5`): 12/12 audit, latency/mass/139k-unit pricing, 40-seed reuse & live VM forgery, covenant vault composition |
 | [17 December](#17-december) | Locked suite, Shorless paint, shop/open tickets, queued flood, the final node-upgrade program, live non-load C / D / E / H, live load F / B / G, MODE=auto 30 minutes, copy-script isolation and a live KOC2 pay, gather-0 fee cap and the miner-vote analog, then IceRiver KS0 Pro stays off TN10 |
 | [15 December](#15-december) | Storage mass on the running node, then the receive vault beside the 1984 peg |
 | [11 December](#11-december) | One ladder iteration, then isolation at `01b532e8` |
@@ -13,6 +14,17 @@ The landing page is [the note](../README.md). Newest day first. Each table below
 | [8 December](#8-december) | The queue, the mempool, and the script |
 | [4 December](#4-december) | Congestion, and 26 payments in one quiet body |
 | [3 December](#3-december) | The one-time key, then one live vault |
+
+## 25 December
+
+Native `OpWotsC` (`0xdd`) on `kaspanet/rusty-kaspa` branch `pq` (PR #1201, commit `e5fdb3e5`, merged 24 Dec 2026). Four logged release-mode passes in `/workspace/ots-study/wots-c-study` against the real `kaspa-txscript` VM and `MassCalculator` (`TESTNET14_PARAMS`), cross-checked read-only against `STP-KAS/kaspa-master-file` and `STP-KAS/tn-master`. Findings 29–32 in [FINDINGS.md](../FINDINGS.md).
+
+| Pass | Question | Page |
+| --- | --- | --- |
+| 00 attempt 1 | Does `OpWotsC` (`0xdd`) enforce its tag, stack order, lengths, digit sum (806, chain 51 ∈ `{0, 16}`), 139,000-unit charge, PQ activation gating, `OpSigHash` composition, and statelessness? | [00/1](2026-12-25/00/1.md) |
+| 00 attempt 2 | What are the measured latencies, mass breakdowns, 139,000-unit pricing trade-off, and full-block capacities of `OpWotsC` vs script-level KOC2, Schnorr, and SLH-DSA? | [00/2](2026-12-25/00/2.md) |
+| 00 attempt 3 | How fast does `OpWotsC` (`w = 32, l = 52`) degrade under key reuse vs KOC2 (`w = 16, l = 64`) across 40 seeds, and does a live forged witness pass the real `OpWotsC` VM? | [00/3](2026-12-25/00/3.md) |
+| 00 attempt 4 | How does a 54-byte `OpWotsC` + `OpSigHash` covenant vault compose, where does storage mass still bind, and where does PR #1201 sit between TN10 and TN14 (`pq`)? | [00/4](2026-12-25/00/4.md) |
 
 ## 17 December
 

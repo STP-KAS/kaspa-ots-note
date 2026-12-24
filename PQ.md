@@ -16,7 +16,18 @@ He wrote on 6 December that he would post a plain-English rundown of the three a
 | The queue rules | [Ori Newman's gist](https://gist.github.com/someone235/cdaec4cd48a3447621f0e70f77769bd0), revision `74d6ca6d24212c0c643fa19bba76a70c597f8487` |
 | MuHash | [`kaspanet/rusty-kaspa` `68cf8a51ff7c39a82b85d85c85eb818a51c2b6d1`](https://github.com/kaspanet/rusty-kaspa/commit/68cf8a51ff7c39a82b85d85c85eb818a51c2b6d1), `crypto/muhash/src/lib.rs` and `consensus/core/src/muhash.rs` |
 | The script-level signature | The vault reading. Contract blobs still match `1ceab424` at master `d04d0fd`, logged in [12 attempt 1](attempts/2026-12-08/12/1.md) |
+| Native PQ opcodes (`pq` branch) | [`kaspanet/rusty-kaspa` `db20613`](https://github.com/kaspanet/rusty-kaspa/commit/db20613) (PR #1199: `OpSphincs` `0xdb`, `OpSigHash` `0xdc`) and [`e5fdb3e5`](https://github.com/kaspanet/rusty-kaspa/commit/e5fdb3e5a7ae90f9714c782063118f5945769014) (PR #1201: `OpWotsC` `0xdd`, 139,000 script units, `w = 32`); `pq_activation` active only on `TESTNET14_PARAMS` (`bf27e4f2`) |
 | This model | [quhash/queue.py](quhash/queue.py), SHA-384 reference hashes, integer outpoints |
+
+
+## Native PQ opcodes on the `pq` branch (24–25 December 2026)
+
+On 17 and 24 December 2026, two native signature-opcode PRs merged into `kaspanet/rusty-kaspa`'s `pq` branch (not on `master`, not active on mainnet or TN10 — `pq_activation` is `ForkActivation::always()` only on `TESTNET14_PARAMS`):
+
+- **PR #1199 (`db20613`):** `OpSphincs` (`0xdb`, SLH-DSA, 200,000 script units) and `OpSigHash` (`0xdc`).
+- **PR #1201 (`e5fdb3e5`):** `OpWotsC` (`0xdd`, WOTS+C `w = 32`, `l = 52`, 1,728-byte signature, `TARGET_SUM = 806`, chain 51 ∈ `{0, 16}`, 139,000 script units, parameter-set `tag = 0`).
+
+Measured on this Linux sandbox ([25 December, 00 attempts 1–4](attempts/2026-12-25/00/1.md), Findings 29–32, **A**): VM `OpWotsC` verifies in **71.10 µs** (~2.0× Schnorr `OpCheckSigFromStack` at `35.04 µs`, 29.5× faster than `OpSphincs` Shake128f at `2,099.18 µs`), shrinks a covenant vault redeem script from 7,073 B to **54 B**, and lifts non-dust block throughput from **26** to **116–123 txs/block** (~4.5×). Because `OpWotsC` is stateless and `w = 32` still collapses rapidly on key reuse (median 63.11 bits on 2-sig reuse; live 9-witness forgery verified by the real `OpWotsC` VM in 6.30 ms), one-time state discipline and KIP-0009 storage mass on small outputs remain unchanged. This directly implements the "native primitives" throughput path for the Signatures area above, while `OpZkPrecompile` is deprecated on `master`/`v2.3.0` (#1196) and MuHash -> QuHash and DAGKnight (KIP-2) remain proposed.
 
 ## The three areas
 

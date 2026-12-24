@@ -40,6 +40,8 @@ The pid in that row is the 3 December node. The 4 December passes used pid 19228
 
 The local kaspa-master-file checkout was opened and not used as evidence. The vault commits are 2–3 December 2026. That board does not contain them. tn-master was opened for the certainty labels and the wording of a what/why/how page. It is a TN10 load-test map. It is not a source for this covenant.
 
+| `rusty-kaspa` `pq` PR #1201 | [`e5fdb3e5`](https://github.com/kaspanet/rusty-kaspa/commit/e5fdb3e5a7ae90f9714c782063118f5945769014) (`OpWotsC` `0xdd`, merged 24 Dec 2026; `pq_activation` from `bf27e4f2`, `OpSphincs`/`OpSigHash` from PR #1199 `db20613`) |
+
 ## Runs
 
 Each row is one logged pass, in the order it was written. The same list grouped by day, newest first, is [attempts/INDEX.md](attempts/INDEX.md). Upstream was still `1ceab424` when hour 22 started, and again at the start of hour 23. On 4 December the local clone and its recorded `origin/master` were still that commit. A fetch during the 18:00 pass did not connect.
@@ -240,6 +242,11 @@ Each row is one logged pass, in the order it was written. The same list grouped 
 | 15 16 attempt 1 | At version 1, does this node store the plurality-2 storage mass for one genesis covenant output? | [16/1](attempts/2026-12-15/16/1.md) |
 | 15 16 attempt 2 | If both outputs carry the same genesis covenant, does the chain store the sum of the two plurality-2 terms? | [16/2](attempts/2026-12-15/16/2.md) |
 | 15 17 attempt 1 | Does a locked compile of the receive-vault, plus twenty-four SquarePeg guest converts, show that Argent OTS replaces the square peg? | [17/1](attempts/2026-12-15/17/1.md) |
+
+| 25 00 attempt 1 | Does `OpWotsC` (`0xdd`) enforce its tag, stack order, lengths, digit sum (806, chain 51 ∈ `{0, 16}`), 139,000-unit charge, PQ activation gating, `OpSigHash` composition, and statelessness? | [00/1](attempts/2026-12-25/00/1.md) |
+| 25 00 attempt 2 | What are the measured latencies, mass breakdowns, 139,000-unit pricing trade-off, and full-block capacities of `OpWotsC` vs script-level KOC2, Schnorr, and SLH-DSA? | [00/2](attempts/2026-12-25/00/2.md) |
+| 25 00 attempt 3 | How fast does `OpWotsC` (`w = 32, l = 52`) degrade under key reuse vs KOC2 (`w = 16, l = 64`) across 40 seeds, and does a live forged witness pass the real `OpWotsC` VM? | [00/3](attempts/2026-12-25/00/3.md) |
+| 25 00 attempt 4 | How does a 54-byte `OpWotsC` + `OpSigHash` covenant vault compose, where does storage mass still bind, and where does PR #1201 sit between TN10 and TN14 (`pq`)? | [00/4](attempts/2026-12-25/00/4.md) |
 
 ## What
 
@@ -837,6 +844,16 @@ Hour 16 attempt 1 submitted the same shape at version 1. A compute budget of 10,
 Hour 16 attempt 2 bound the payment and the change under one genesis covenant. Chain block `b48ccb06ca7697b379c7eadebb329d5ef5ee2e692c679bb6bbb0d980f6a4d537` at DAA 650,108,800 stores storage mass 100,168 and compute mass 2,106. Both outputs carry a covenant. The page is [16/2](attempts/2026-12-15/16/2.md).
 
 On 4 December, hour 19 attempt 2 walked the parent of that hour-18 accepting block. The payment is in the selected parent `17c3c66821a507664bf5bb0b5fc8b3cbff3df0793b1c3250ea5f70cb048d3d17` at DAA 640694908, index 258 of 298, compute sum 492,764, of which this payment is 12,060. The leftover compute is 7,236, so a second copy does not fit in that body. The same id is also in a non-chain blue at DAA 640694907. At 19:42 local the mempool was 26,826 and rising, virtual DAA rose by 106 in 10.016 seconds, and six chain blocks sat on compute 498,568 or next to it. The priority feerate was 6,032.15. The vault rate of 22,201 is above that bucket. A local greedy packer, which is not the node's builder, keeps one such payment and then fills compute with a stand-in sensor transaction, and it stops an otherwise empty block at 26 because transient mass runs out. The packer is `sim/pack.mjs`. **A** for the bodies and the live sample. **B** for the packer. The table is `attempts/2026-12-04/19/2.md`.
+
+## Native `OpWotsC` (`rusty-kaspa` PR #1201)
+
+On 24 December 2026, [`kaspanet/rusty-kaspa` PR #1201](https://github.com/kaspanet/rusty-kaspa/pull/1201) (commit `e5fdb3e5`, Ori Newman & Michael Sutton) merged `OpWotsC` (`0xdd`) into the `pq` branch alongside `OpSphincs` (`0xdb`) and `OpSigHash` (`0xdc`) from PR #1199 (`db20613`). Four release-mode passes ([25 December, 00 attempts 1–4](attempts/2026-12-25/00/1.md), Findings 29–32) tested the merged engine directly on this Linux sandbox:
+
+- **Format and cost (**A**):** `OpWotsC` consumes `<signature> <message_hash> <public_key> <tag>` (`tag = 0` selects `w = 32`, `l = 52` chains, `TARGET_SUM = 806`, 1,728-byte signature, 1,614 build-time BLAKE3 derived keys). Because 256 digest bits divide into 51 full 5-bit digits plus 1 remaining bit, chain 51 takes strictly `{0, 16}` (verified over 100,000 samples: `0: 49,921`, `16: 50,079`, mean sum `798.380`, `p(806) = 0.00615`). Merged script-unit cost is **139,000** (updated from the 112,000 figure in the PR description). All tag, stack-underflow, and length checks fail before charging the 139,000 units.
+- **Why `w = 32` and `139,000` units (**A**):** Going from `w = 16` (`2,112 B`, `44.14 µs`) to `w = 32` (`1,728 B`, `70.53 µs`) saves 384 signature bytes for +26 µs; going further to `w = 64` (`119.49 µs`) or `w = 256` (`356.03 µs`) costs steeply in CPU for smaller byte savings. At `139,000` units, honest `1-in/2-out` P2SH payments (at 50 KAS outputs) saturate **both** compute mass (`497,043 / 500,000`, 99.4%) and transient mass (`994,332 / 1,000,000`, 99.4%) at **123 txs/block** (`9.08 ms` single-threaded), while capping a worst-case single-input fixed-hash attack at **352 checks** (`499,366` compute, `24.93 ms`; 353 checks exceed 500,000) instead of 436 checks under the earlier 112,000 price.
+- **Vault compression vs unchanged limits (**A**):** A native `OpWotsC` + `OpSigHash` covenant vault redeem script is **54 bytes** (131× smaller than KOC2's 7,073 bytes; bare P2SH is 37 bytes), lifting non-dust empty-block capacity from **26** to **116–123 txs/block** (~4.5×). Two constraints from the original study do **not** go away:
+  1. **One-time discipline:** `OpWotsC` is stateless, and across 40 seeds `w = 32, l = 52` actually degrades ~8.5 bits *faster* than KOC2 `w = 16, l = 64` on two-signature reuse (median `63.11` vs `71.68` bits). A live 9-witness forgery from seed `0x5a` (`17.63` bits, zero secret-key access) ground in 26,799 tries (`6.30 ms`) and passed the real `OpWotsC` VM (`Ok(())`).
+  2. **KIP-0009 storage mass & activation:** Covenant outputs still carry `utxo_plurality = 2`, so a 1,000,000 sompi (0.01 KAS) vault continuation still exceeds the 500,000 block storage mass limit (`3,970,399`, 0 txs/block), and 1 KAS outputs bind on storage mass (16–41 txs/block). `pq_activation` is `always` only on `TESTNET14_PARAMS` and `never` on TN10 (`v2.1.0`/`v2.3.0`) and mainnet.
 
 ## What was not done
 
