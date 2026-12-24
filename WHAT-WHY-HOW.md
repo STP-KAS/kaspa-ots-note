@@ -247,6 +247,10 @@ Each row is one logged pass, in the order it was written. The same list grouped 
 | 25 00 attempt 2 | What are the measured latencies, mass breakdowns, 139,000-unit pricing trade-off, and full-block capacities of `OpWotsC` vs script-level KOC2, Schnorr, and SLH-DSA? | [00/2](attempts/2026-12-25/00/2.md) |
 | 25 00 attempt 3 | How fast does `OpWotsC` (`w = 32, l = 52`) degrade under key reuse vs KOC2 (`w = 16, l = 64`) across 40 seeds, and does a live forged witness pass the real `OpWotsC` VM? | [00/3](attempts/2026-12-25/00/3.md) |
 | 25 00 attempt 4 | How does a 54-byte `OpWotsC` + `OpSigHash` covenant vault compose, where does storage mass still bind, and where does PR #1201 sit between TN10 and TN14 (`pq`)? | [00/4](attempts/2026-12-25/00/4.md) |
+| 25 00 attempt 5 | Across 10,000 signing trials and 500 seeds over `w ∈ {16, 32, 64, 256}`, what is the full WOTS+C Pareto frontier, 10-BPS DAG conflict-race bit drop, and `k = 6..10` live forgery cliff? | [00/5](attempts/2026-12-25/00/5.md) |
+| 25 00 attempt 6 | Across a full 20-hop `OpWotsC` covenant vault lifecycle, how do mass and bytes evolve, where does KIP-0009 storage mass kill hop 20, and how do 4 intermediate-hop attacks behave? | [00/6](attempts/2026-12-25/00/6.md) |
+| 25 00 attempt 7 | In a 100-block (10 s @ 10 BPS) mixed-traffic & fee-market simulator, what TPS, bandwidth, mempool backlog, and 1-thread vs 8-core validation times emerge? | [00/7](attempts/2026-12-25/00/7.md) |
+| 25 00 attempt 8 | Under worst-case adversarial blocks strictly `<= 500,000` compute mass, is `OpWotsC` (139k units) CPU-DoS safe at 10 BPS, and how does it compare with `OpSphincs` (flat 200k units)? | [00/8](attempts/2026-12-25/00/8.md) |
 
 ## What
 
@@ -854,6 +858,11 @@ On 24 December 2026, [`kaspanet/rusty-kaspa` PR #1201](https://github.com/kaspan
 - **Vault compression vs unchanged limits (**A**):** A native `OpWotsC` + `OpSigHash` covenant vault redeem script is **54 bytes** (131× smaller than KOC2's 7,073 bytes; bare P2SH is 37 bytes), lifting non-dust empty-block capacity from **26** to **116–123 txs/block** (~4.5×). Two constraints from the original study do **not** go away:
   1. **One-time discipline:** `OpWotsC` is stateless, and across 40 seeds `w = 32, l = 52` actually degrades ~8.5 bits *faster* than KOC2 `w = 16, l = 64` on two-signature reuse (median `63.11` vs `71.68` bits). A live 9-witness forgery from seed `0x5a` (`17.63` bits, zero secret-key access) ground in 26,799 tries (`6.30 ms`) and passed the real `OpWotsC` VM (`Ok(())`).
   2. **KIP-0009 storage mass & activation:** Covenant outputs still carry `utxo_plurality = 2`, so a 1,000,000 sompi (0.01 KAS) vault continuation still exceeds the 500,000 block storage mass limit (`3,970,399`, 0 txs/block), and 1 KAS outputs bind on storage mass (16–41 txs/block). `pq_activation` is `always` only on `TESTNET14_PARAMS` and `never` on TN10 (`v2.1.0`/`v2.3.0`) and mainnet.
+
+- **Extended simulations (Passes 5–8, Findings 33–36, **A**):**
+  - *Signing tail & 500-seed Pareto frontier ([00/5](attempts/2026-12-25/00/5.md)):* Across 10,000 messages, `OpWotsC` signs in p50 `96.7 µs`, p99 `240.2 µs`, max `421.3 µs` (negligible vs 100 ms blocks). Across 500 seeds, single-reuse (`k = 2`) security drops monotonically with `w` (`71.90 -> 65.56 -> 58.91 -> 49.46` median bits), and `k = 3` drops `OpWotsC` to median `40.03` (min `27.38`) bits; five live VM forgeries (`k = 6..10`) all passed in `0.45–50.44 ms`.
+  - *20-hop vault lifecycle ([00/6](attempts/2026-12-25/00/6.md)):* Hops 1–19 held flat at `2,072 B` / `~74 µs` while storage mass climbed from `10,104` to `26,220`, until hop 20 (`0.01 tKAS` continuation) tripped KIP-0009 (`3,973,947 > 500,000`). Stale-witness replay, recipient swap, and dropped continuation all rejected; a buggy 9-hop key-reuse vault was stolen in `7.46 ms`.
+  - *100-block 10-BPS mixed traffic & adversarial CPU-DoS ([00/7](attempts/2026-12-25/00/7.md), [00/8](attempts/2026-12-25/00/8.md)):* Pure `OpWotsC` sustains **1,230 TPS** (`2.49 MB/s`, `1.24 ms` 8-core validation); mixed PQ sustains **913.5 TPS** (`4.41 ms` 8-core); congested 2× demand builds a `75.42 MB` mempool backlog in 10 s. Worst-case 1-input `OpWotsC` (352 checks, `C = 499,366`) takes **25.01 ms** (safe vs 100 ms), whereas `OpSphincs` (PR #1199, flat `200,000` units) allows 221 `Shake128f` checks in one input (`C = 498,302`) taking **451.08 ms** (4.5× the 100 ms budget).
 
 ## What was not done
 

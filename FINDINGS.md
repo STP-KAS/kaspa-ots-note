@@ -391,3 +391,50 @@ No mainnet transaction was sent. No second issue was opened. Upstream has no com
 **Why.** Connects PR #1201 directly to `kaspa-ots-chain`'s vault architecture and the wider PQAI roadmap (read-only cross-check with `STP-KAS/kaspa-master-file` and `STP-KAS/tn-master`).
 
 **How.** [25 December, 00 attempt 4](attempts/2026-12-25/00/4.md). **A** for all VM executions, byte lengths, mass calculations, and activation parameters at `e5fdb3e5`. **B** for cross-referencing against Finding 28's ~9.5 KB gossip window and the `kaspa-master-file` PQAI roadmap.
+
+## 33. 10,000-sample `OpWotsC` signing tail peaks at 0.421 ms; 500-seed Pareto sweep shows monotonic `k = 2` reuse collapse across `w ∈ {16, 32, 64, 256}` and 5 live VM forgeries (`k = 6..10`) in 0.45–50.44 ms
+
+**What.** Release-mode signing and 500-seed exact-DP reuse simulation across `w ∈ {16, 32, 64, 256}` at `e5fdb3e5`:
+- Signing tail (`w = 32`, `n = 10,000` messages, incl. chain hashing): mean `170.0` tries (`108.1 µs`), p50 `118` tries (`96.7 µs`), p99 `766` tries (`240.2 µs`), p99.9 `1,147` tries (`322.4 µs`), max `1,593` tries (**0.421 ms** — <0.5% of a 100 ms 10-BPS block).
+- 500-seed single-reuse (`k = 2`) median / p5 / min bits fall monotonically with `w`: `w = 16` (`71.90 / 62.30 / 57.33`), **`w = 32` `OpWotsC` (`65.56 / 55.78 / 48.15`)**, `w = 64` (`58.91 / 49.12 / 44.05`), `w = 256` (`49.46 / 41.35 / 35.73`). At `k = 3` (triple-sign DAG race), `OpWotsC` drops to median **40.03 bits** (p5 `34.14`, min **27.38 bits**).
+- Five live forgeries on seed #0 across `k = 6..10` (`19.18 -> 13.91 bits`) all ground without secret-key access in **50.44 ms (`k=6`), 3.29 ms (`k=7`), 0.45 ms (`k=8`), 1.22 ms (`k=9`), and 0.95 ms (`k=10`)** and passed the real `OpWotsC` (`0xdd`) VM (`Ok(())`, `139,001` units).
+
+**Why.** Quantifies why `w = 32` avoids `w = 256`'s severe `k = 2` fragility while keeping wallet signing sub-millisecond, and shows why buggy RBF/retry double-signing during 10-BPS DAG races is fatal for OTS wallets.
+
+**How.** [25 December, 00 attempt 5](attempts/2026-12-25/00/5.md). **A** for all 10,000 signing trials, 500-seed DP tables, and 5 live VM forgeries at `e5fdb3e5`.
+
+## 34. Full 20-hop `OpWotsC` covenant vault lifecycle holds flat at 2,072 B / 74 µs per hop until hop 20 hits KIP-0009 storage mass (3,973,947); 3/3 honest-vault attacks rejected, buggy key-reuse vault stolen in 7.46 ms
+
+**What.** Executed a 20-hop covenant vault (`20.15 tKAS -> 0.01 tKAS`, 54-byte redeem script) end-to-end through `TxScriptEngine` and `MassCalculator` (`TESTNET14_PARAMS`):
+- Hops 1–19 held flat at `2,072 B`, `139,242` units, `C = 4,102`, `T = 8,288`, `~74 µs/hop`, while storage mass rose from `10,104` (hop 1) to `26,220` (hop 19).
+- Hop 20 (leaving a `0.01 tKAS = 1,000,000 sompi` covenant continuation) passed the script VM (`Ok(())`) but failed consensus block admission with `storage_mass = 3,973,947 > 500,000`.
+- Adversarial attacks: hop-6 stale-witness replay (`Err(EvalFalse)`), hop-9 recipient address swap (`Err(EvalFalse)`), and hop-12 dropped continuation (`Err(VerifyError)`) all failed; a separate buggy vault reusing 1 key across 9 hops was forged in **34,121 tries (7.46 ms)** to steal **9.9989 tKAS** while satisfying every covenant rule (`Ok(())`).
+
+**Why.** Shows end-to-end that native `OpWotsC` vaults work cleanly across long hop chains, require a dust-avoiding close/sweep path before hitting KIP-0009's cliff, and still depend completely on key rotation.
+
+**How.** [25 December, 00 attempt 6](attempts/2026-12-25/00/6.md). **A** for all 20 hops, mass logs, and 4 adversarial VM executions at `e5fdb3e5`.
+
+## 35. 100-block (10 s @ 10 BPS) mixed-traffic simulation sustains 1,230 TPS pure `OpWotsC` (1.24 ms 8-core validation) and 913.5 TPS mixed PQ; congested 2× demand builds a 75.42 MB backlog in 10 s
+
+**What.** Discrete-event 100-block simulator using real `rusty-kaspa` transactions, `MassCalculator`, and input-level `rayon` 8-core validation:
+- **100% `OpWotsC` P2SH (50 KAS):** **1,230.0 TPS**, `2.49 MB/s`, 99.4% C & 99.4% T saturation, **9.09 ms** 1-thread / **1.24 ms** 8-core median validation.
+- **Mixed PQ transition (50% Schnorr / 25% WOTS+C / 15% Vault / 10% SLH-DSA):** **913.5 TPS**, `2.50 MB/s` (transient-capped at 99.9%), **24.72 ms** 1-thread / **4.41 ms** 8-core median validation.
+- **Congested 2×-demand fee market:** **1,550.0 TPS**, `1.52 MB/s`, high-fee Schnorr and Vault txs displaced low-fee `OpWotsC` and 17.4 KB `OpSphincs` txs into a **75.42 MB unconfirmed mempool backlog in 10 s**.
+
+**Why.** Demonstrates that `transient_mass = 1,000,000` caps block bandwidth at ~2.5 MB/s regardless of signature mix, honest PQ validation easily clears the 100 ms 10-BPS budget, and unconfirmed multi-kilobyte PQ transactions accelerate mempool byte-cap pressure (connecting to `tn-master`'s 24 Dec `v2.3.0` byte-cap investigation).
+
+**How.** [25 December, 00 attempt 7](attempts/2026-12-25/00/7.md). **A** for all 100-block metrics and timings at `e5fdb3e5`. **B** for extrapolating backlog growth to `v2.3.0`'s byte-cap eviction regime.
+
+## 36. Worst-case adversarial blocks confirm `OpWotsC` (139k units -> 25.01 ms max) is 10-BPS CPU-DoS safe, while `OpSphincs` (PR #1199, flat 200k units) allows a 221-check Shake128f block taking 451.08 ms (4.5× the 100 ms budget)
+
+**What.** Constructed and timed maximum-density consensus-valid blocks strictly inside `C <= 500,000` and `T <= 1,000,000` across 6 regimes (1-thread and 8-core):
+- Schnorr P2PK (182 txs, 364 checks): `13.35 ms` 1-thread / `1.77 ms` 8-core (**SAFE**).
+- Honest `OpWotsC` P2SH (123 txs): `9.09 ms` 1-thread / `1.25 ms` 8-core (**SAFE**).
+- Adversarial `OpWotsC` 1-input 352-check (`C = 499,366`): **25.01 ms** 1-thread / **24.99 ms** 8-core (**SAFE**, 4× under 100 ms).
+- Adversarial `OpWotsC` late-fail bad-pubkey block (125 txs): `9.04 ms` 1-thread / `1.24 ms` 8-core (**SAFE**).
+- Honest `OpSphincs` Sha2-128s P2SH (30 txs, `C = 326,070`): `5.40 ms` 1-thread / `0.88 ms` 8-core (**SAFE**).
+- **Adversarial `OpSphincs` Shake128f 1-input max (221 checks, `C = 498,302`, `T = 72,968`):** **451.08 ms** 1-thread / **450.57 ms** 8-core (**EXCEED, 4.5× the 100 ms budget**).
+
+**Why.** Validates Ori Newman's empirical 139,000-unit calibration of `OpWotsC` in PR #1201, and reveals a sharp pricing asymmetry in PR #1199's `OpSphincs`, which charges a flat `200,000` units across both fast `Sha2-128s` (`173 µs`) and ~12× slower `Shake128f` (`2,099 µs`). Because `MAX_STANDARD_P2SH_SIG_OPS = 15` is mempool-only, a miner-crafted consensus block can pack 221 unparallelizable `Shake128f` checks into one input. No upstream issue was opened.
+
+**How.** [25 December, 00 attempt 8](attempts/2026-12-25/00/8.md). **A** for all block masses, check counts, and single-threaded / 8-core timings at `e5fdb3e5`. **B** for treating the mempool-vs-consensus distinction on `MAX_STANDARD_P2SH_SIG_OPS` as an open pricing note on the `pq` research branch.
