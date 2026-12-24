@@ -913,3 +913,5 @@ Other files opened for this pass: `kaspa-txscript` 2.2.0 `standard.rs` (P2SH is 
 Secondary pages for the 2 December 2026 NSA advisory, after `nsa.gov` returned access denied: the PQC Handbook summary, iTnews, and the repository's own citation of the press-release URL. They are context for why the post exists. They are not a source for the script behavior.
 
 Sorry for the time.
+| 25 Dec, 00 attempt 9 | Full 12-set `OpSphincs` (`0xdb`) CPU-DoS & pricing calibration matrix: honest blocks safe (`3.81–28.67 ms`), 10/12 sets exceed 100 ms in adversarial 1-input blocks (peak `Shake192f` `604.26 ms` / `6.04×`) (**A**) | [9](attempts/2026-12-25/00/9.md) |
+| 25 Dec, 00 attempt 10 | Isolated local TN14 (`pq`) `kaspad` live run (1,026 mined PoW blocks): confirmed `OpWotsC`, 3-hop 54 B covenant vault, `OpSphincs` `Sha2_128s`, live KIP-0009 `3,996,991 > 500,000` reject, and 16-`OpWotsC` mempool-reject vs. consensus `Success` (**A**) | [10](attempts/2026-12-25/00/10.md) |

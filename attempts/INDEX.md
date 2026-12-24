@@ -28,6 +28,8 @@ Native `OpWotsC` (`0xdd`) on `kaspanet/rusty-kaspa` branch `pq` (PR #1201, commi
 | 00 attempt 5 | Across 10,000 signing trials and 500 seeds over `w ∈ {16, 32, 64, 256}`, what is the full WOTS+C Pareto frontier, 10-BPS DAG conflict-race bit drop, and `k = 6..10` live forgery cliff? | [00/5](2026-12-25/00/5.md) |
 | 00 attempt 6 | Across a full 20-hop `OpWotsC` covenant vault lifecycle, how do mass and bytes evolve, where does KIP-0009 storage mass kill hop 20, and how do 4 intermediate-hop attacks behave? | [00/6](2026-12-25/00/6.md) |
 | 00 attempt 7 | In a 100-block (10 s @ 10 BPS) mixed-traffic & fee-market simulator, what TPS, bandwidth, mempool backlog, and 1-thread vs 8-core validation times emerge? | [00/7](2026-12-25/00/7.md) |
+| 00 attempt 10 | Do `OpWotsC`, a 3-hop 54-byte covenant vault, `OpSphincs`, the KIP-0009 cliff, and the 16-check mempool-vs-consensus gap hold on a live isolated TN14 `kaspad`? | [00/10](2026-12-25/00/10.md) |
+| 00 attempt 9 | Across all 12 FIPS 205 `OpSphincs` (`0xdb`) parameter sets, which ones exceed 100 ms in adversarial blocks under flat 200,000-unit pricing? | [00/9](2026-12-25/00/9.md) |
 | 00 attempt 8 | Under worst-case adversarial blocks strictly `<= 500,000` compute mass, is `OpWotsC` (139k units) CPU-DoS safe at 10 BPS, and how does it compare with `OpSphincs` (flat 200k units)? | [00/8](2026-12-25/00/8.md) |
 
 ## 17 December

@@ -438,3 +438,26 @@ No mainnet transaction was sent. No second issue was opened. Upstream has no com
 **Why.** Validates Ori Newman's empirical 139,000-unit calibration of `OpWotsC` in PR #1201, and reveals a sharp pricing asymmetry in PR #1199's `OpSphincs`, which charges a flat `200,000` units across both fast `Sha2-128s` (`173 µs`) and ~12× slower `Shake128f` (`2,099 µs`). Because `MAX_STANDARD_P2SH_SIG_OPS = 15` is mempool-only, a miner-crafted consensus block can pack 221 unparallelizable `Shake128f` checks into one input. No upstream issue was opened.
 
 **How.** [25 December, 00 attempt 8](attempts/2026-12-25/00/8.md). **A** for all block masses, check counts, and single-threaded / 8-core timings at `e5fdb3e5`. **B** for treating the mempool-vs-consensus distinction on `MAX_STANDARD_P2SH_SIG_OPS` as an open pricing note on the `pq` research branch.
+
+## 37. Full 12-parameter-set `OpSphincs` (`0xdb`) matrix shows 10 of 12 FIPS 205 sets exceed the 100 ms 10-BPS budget in adversarial blocks (up to 604.26 ms / 6.04× for `Shake192f`)
+
+**What.** Benchmarked all 12 `OpSphincs` (`0xdb`) parameter sets (`0x00 Sha2_128s` through `0x0b Shake256f`) in honest P2SH blocks and consensus-valid 1-input adversarial blocks (`C <= 500,000`):
+- **Honest blocks (all 12 sets):** safe (`3.81–28.67 ms` 1-thread / `0.65–4.20 ms` 8-core, `4–30` txs/block, transient-bound).
+- **Adversarial 1-input blocks:** only `0x00 Sha2_128s` (`43.73 ms`) and `0x04 Sha2_192s` (`74.87 ms`) stay under 100 ms; **10 of 12 sets exceed 100 ms**, peaking at `0x07 Shake192f` (**604.26 ms, 6.04×**), `0x0b Shake256f` (**560.44 ms, 5.60×**), and `0x03 Shake128f` (**452.67 ms, 4.53×**).
+- **Pricing spread:** VM verification ranges **15.1×** (`207.4 µs` to `3,121.4 µs`) while `OpSphincs` charges a flat `200,000` units. Empirical 25 ms-equivalent calibration spans `414,820` units (`Sha2_128s`) to `6,242,750` units (`Shake256f`), vs. `OpWotsC`'s calibrated `139,000` units (`25.01 ms`).
+
+**Why.** Extends Finding 36 into a complete per-variant calibration table for PR #1199's `OpSphincs`, showing that flat pricing breaks down across SHA2 vs. SHAKE and `-s` vs. `-f` variants. No upstream issue was opened.
+
+**How.** [25 December, 00 attempt 9](attempts/2026-12-25/00/9.md). **A** for all 12 parameter-set benchmarks at `e5fdb3e5`. **B** for the derived 25 ms-equivalent unit table.
+
+## 38. Isolated local TN14 (`pq`) `kaspad` end-to-end run confirms `OpWotsC`, 3-hop 54-byte covenant vaults, `OpSphincs`, KIP-0009 cliff, and live mempool-vs-consensus boundary across 1,026 mined PoW blocks
+
+**What.** Launched an isolated local TN14 `kaspad` (`e5fdb3e5`, loopback ports `28110–28310`, temporary `appdir`, cleanly stopped by exact PID after verification) and mined 1,026 real kHeavyHash PoW blocks:
+- **Live `OpWotsC` (`0xdd`) P2SH spend:** 1-sompi tampered spend rejected by live mempool (`false stack entry`); valid spend accepted and confirmed in block `b2f029f9…`.
+- **Live 3-hop 54-byte `OpWotsC` Covenant Vault:** Genesis + 3 hops (`20 -> 14.98 -> 9.96 -> 4.94 tKAS`) confirmed on-chain; stale-witness replays rejected by live mempool; `0.01 KAS` continuation rejected with exact KIP-0009 error `transaction storage mass of 3996991 is larger than max allowed size of 500000`.
+- **Live mempool vs. consensus boundary:** 16-`OpWotsC` P2SH tx (`2,251,185` units, `C=24,921`, `T=8,244`) rejected by live mempool (`16 signature operations > max 15`), then **accepted by live TN14 consensus** via direct miner-crafted `submit_block` (`hash=cf105b1a…`, `report=Success`).
+- **Live `OpSphincs` (`0xdb`, `Sha2_128s`, 7,856 B sig) P2SH spend:** accepted by live mempool and confirmed in block `00d0615e…` (`units=200,140`, `C=10,869`, `T=32,596`).
+
+**Why.** Moves every core finding of this study from in-process VM simulation to live TN14 `kaspad` daemon execution (mempool policy, gRPC RPC, real PoW mining, and consensus block validation).
+
+**How.** [25 December, 00 attempt 10](attempts/2026-12-25/00/10.md). **A** for every live txid, block hash, and daemon verdict at `e5fdb3e5`.
