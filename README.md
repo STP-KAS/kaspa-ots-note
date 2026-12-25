@@ -12,7 +12,7 @@ On 15 December 2026 a companion row was added to [tn-master](https://github.com/
 ## Read this
 
 1. [DISCLAIMER.md](DISCLAIMER.md). **A** is a measurement or a sentence in the named file. **B** was read and not re-derived. **C** is a wish.
-2. [FINDINGS.md](FINDINGS.md). Start here. Thirty-eight readings (including native `OpWotsC` PR #1201 & `OpSphincs` PR #1199 Passes 1–10, Findings 29–38, through live isolated TN14 `kaspad` verification).
+2. [FINDINGS.md](FINDINGS.md). Start here. Forty readings (including native `OpWotsC` PR #1201 & `OpSphincs` PR #1199 Passes 1–12, Findings 29–40, through live isolated TN14 `kaspad` at-scale burst & core-scaling stress tests).
 3. [WHAT-WHY-HOW.md](WHAT-WHY-HOW.md). The long record: what the vault is, why this desk looked, how a payment is authorized.
 4. [PQ.md](PQ.md). Signatures, the UTXO commitment, the ZK opcodes. The runnable queue is [quhash/queue.py](quhash/queue.py).
 5. [attempts/INDEX.md](attempts/INDEX.md). Every logged pass, grouped by date, newest day first.

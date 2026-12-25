@@ -461,3 +461,26 @@ No mainnet transaction was sent. No second issue was opened. Upstream has no com
 **Why.** Moves every core finding of this study from in-process VM simulation to live TN14 `kaspad` daemon execution (mempool policy, gRPC RPC, real PoW mining, and consensus block validation).
 
 **How.** [25 December, 00 attempt 10](attempts/2026-12-25/00/10.md). **A** for every live txid, block hash, and daemon verdict at `e5fdb3e5`.
+
+## 39. Live TN14 `kaspad` single-block adversarial matrix confirms `OpWotsC` stays safe at 27.64 ms (0.28×) while 1-input `OpSphincs` `Shake192f` takes 750.00 ms (7.50×); multi-tx splitting proves live 5.65× per-check core scaling
+
+**What.** Mined and submitted consensus-valid blocks directly into an isolated live TN14 `kaspad` (`pq` @ `e5fdb3e5`, confirmed unchanged upstream; 0 disqualified blocks, 0 rejected txs):
+- Controls & honest `OpWotsC`: empty `2.37 ms`, 100-tx Schnorr `5.19 ms`, 123-tx honest `OpWotsC` `24.41 ms` (**SAFE**).
+- Adversarial 1-input max: `OpWotsC` (352 checks) **27.64 ms (0.28×, SAFE)**; `OpSphincs` `Sha2_128s` (235 checks) **55.87 ms (0.56×, SAFE)**; `Shake128f` (221 checks) **582.22 ms (5.82×, EXCEED)**; `Shake256f` (179 checks) **705.23 ms (7.05×, EXCEED)**; `Shake192f` (196 checks) **750.00 ms (7.50×, EXCEED)**.
+- Live core-scaling proof: splitting `Shake128f` across 8 txs (160 checks) drops wall-clock validation from **582.22 ms** to **74.56 ms (SAFE)** (**7.81× raw / 5.65× per-check core scaling**); splitting `Shake192f` across 6 txs (114 checks) drops it from **750.00 ms** to **143.14 ms** (**5.24× raw / 3.05× per-check**).
+
+**Why.** Proves on a real running `kaspad` daemon that consensus parallelizes across inputs/txs while serializing a single input on 1 CPU core, making flat-priced `OpSphincs` 1-input blocks 7.5× over the 10-BPS budget while `OpWotsC`'s 139k-unit pricing holds cleanly. No upstream issue was opened.
+
+**How.** [25 December, 09 attempt 11](attempts/2026-12-25/09/11.md). **A** for all live `kaspad` timings and zero-disqualification audit at `e5fdb3e5`.
+
+## 40. Sustained 25-block live TN14 bursts collapse `Shake192f` validation to 1.33 BPS (+16.36 s lag / 109.9% 1-core CPU), while `OpWotsC` sustains 36.58–46.50 BPS (+0.00 s lag) and live mempool drains 400 `OpWotsC` txs in 4 blocks
+
+**What.** Executed 25-block consecutive chains (`DAA = +25`) and multi-block mempool floods against live isolated TN14 `kaspad`:
+- **25-block adversarial `Shake192f` 1-in burst (4,900 checks):** `18.86 s` total validation, **1.33 BPS**, p50 `750.60 ms` (max `781.18 ms`), **+16.36 s lag** (extrapolated **+65.45 s** over 100 blocks), `190.4 MB` peak RSS, `109.9%` peak CPU (1 core pinned).
+- **25-block adversarial `OpWotsC` 1-in burst (8,800 checks):** `0.68 s` total, **36.58 BPS**, p50 `27.33 ms`, **+0.00 s lag**, `190.9 MB` RSS.
+- **25-block honest `OpWotsC` 123-tx burst (3,075 txs):** `0.54 s` total, **46.50 BPS**, p50 `21.26 ms`, **+0.00 s lag**, `214.3 MB` RSS.
+- **Live mempool + `get_block_template` drain:** 400 `OpWotsC` txs admitted at **2,740.9 tx/s** and drained in 4 blocks (`126+126+126+22`, GBT p50 `20.57 ms`); 80 `Sha2_128s` txs at **1,109.2 tx/s** in 3 blocks (`30+30+20`, GBT p50 `25.40 ms`); 40 `Shake128f` txs at **240.7 tx/s** in 3 blocks (`14+14+12`, GBT p50 `29.76 ms`).
+
+**Why.** Quantifies sustained real-daemon 10-BPS throughput, clock lag, RSS stability, and live mempool-to-template packing for both `OpWotsC` and `OpSphincs` at scale.
+
+**How.** [25 December, 09 attempt 12](attempts/2026-12-25/09/12.md). **A** for all live 25-block burst metrics, RSS/CPU telemetry, and mempool drain measurements at `e5fdb3e5`.
