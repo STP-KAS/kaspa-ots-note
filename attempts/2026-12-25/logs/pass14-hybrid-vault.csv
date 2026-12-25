@@ -1,0 +1,5 @@
+step,branch,tx_bytes,script_units,compute_mass,transient_mass,storage_mass,vm_us,live_block_ms,max_honest_txs_per_blk,status
+hop_1,fast_OpWotsC,2115,139324,4145,8460,2670,127.5,1.69,118,CONFIRMED
+hop_2,fast_OpWotsC,2115,139324,4145,8460,3346,99.7,2.34,118,CONFIRMED
+hop_3,fast_OpWotsC,2115,139324,4145,8460,6081,99.6,1.61,118,CONFIRMED
+hop_4_recovery,recovery_OpSphincs_Sha2_128s,8156,200254,10516,32624,0,431.5,2.66,30,CONFIRMED

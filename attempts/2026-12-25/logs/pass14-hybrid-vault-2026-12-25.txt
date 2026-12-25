@@ -1,0 +1,23 @@
+=== PASS 14: HYBRID PQ COVENANT VAULT (OpWotsC FAST-PATH + OpSphincs Sha2_128s RECOVERY-PATH) ON STOCK TN14 kaspad ===
+Connected to stock TN14 kaspad: network=testnet-14, virtual_daa=0
+  Bootstrap mined 250/1015 blocks (27.97 s)...
+  Bootstrap mined 500/1015 blocks (53.61 s)...
+  Bootstrap mined 750/1015 blocks (79.70 s)...
+  Bootstrap mined 1000/1015 blocks (107.96 s)...
+[PASS] Mined 1015 real PoW blocks in 109.67 s (virtual_daa=1015)
+  Hybrid Vault Redeem Script Size: 94 bytes (vs KOC2 7,073 B = 75.2x smaller; vs pure OpWotsC 54 B = +40 B for stateless recovery!)
+[PASS] Hybrid Vault Genesis confirmed: txid=4f6d2070a91923af38f53d306ac65f7f06f19d3a497850c75493b89d957c82f2, cov_id=edcb4de6f9d9ddb5169801563cd165a9ddc814ede3b96d9187d2c5548fa29aa7, val=20.00 tKAS, block=9013723e9a0e4b80355ddd6af6d9df4cb55c1d7b41f84aec3bf3503fefd2c768
+  [PASS] Live mempool REJECTED tampered fast-path OpWotsC spend: Err(General("Rejected transaction f7cd971a37c09689406e22dacf24ba7e6ca86ffb145e506fef096c36227f8a97: failed to verify the signature script: false stack entry at end of script execution"))
+  [PASS] Fast-Path Hop 1 confirmed: txid=4d470cec5846677a0cbfe2be5da82792dbb91ca7c6dbeb7c7e6869f30de8c4ba, cont=14.98 tKAS, bytes=2115, units=139324, C=4145, T=8460, S=2670, vm=127.5us, blk=1.69ms, max_hon=118/blk, block=0901005dce1ba47928e190a5454a60e71f0ece3f097b14309226cb729c87a250
+  [PASS] Live mempool REJECTED stale-witness fast-path replay on hop 2: Err(General("Rejected transaction 77849535e4acc827c8c338f4255cdd17522aac45c99736b81d8cb3c685b50a8b: failed to verify the signature script: false stack entry at end of script execution"))
+  [PASS] Fast-Path Hop 2 confirmed: txid=77849535e4acc827c8c338f4255cdd17522aac45c99736b81d8cb3c685b50a8b, cont=9.96 tKAS, bytes=2115, units=139324, C=4145, T=8460, S=3346, vm=99.7us, blk=2.34ms, max_hon=118/blk, block=15bf692ae20447c6f003a4ed8b7b88ff51122011683391d6a4ab42a703a15f18
+  [PASS] Fast-Path Hop 3 confirmed: txid=b2467c7a3d56636d4f029e438d262e2002eda4666dcc40c3ccec58642a020479, cont=4.94 tKAS, bytes=2115, units=139324, C=4145, T=8460, S=6081, vm=99.6us, blk=1.61ms, max_hon=118/blk, block=c581f7b6b108c41240a294e9d398764ae68dcbbc0ad7021150466b31e00beb43
+
+--- Hop 4: Simulated DAG-Conflict / Lost-WOTS-State Event -> Branch 2 (OpSphincs Sha2_128s) Emergency Recovery ---
+  [PASS] Live mempool REJECTED tampered recovery-path OpSphincs spend: Err(General("Rejected transaction e7d48a80ff940fd62bf32961f17528ff2fd4a864d2ecd8e758405164f611013f: failed to verify the signature script: false stack entry at end of script execution"))
+  [PASS] Live mempool REJECTED wrong-key recovery-path attempt: Err(General("Rejected transaction f22d0bca28d199a3c2d8ac95612e4a963e65087891f2dfd8130b13b2a1be2400: failed to verify the signature script: false stack entry at end of script execution"))
+  [PASS] Recovery-Path Branch 2 (OpSphincs Sha2_128s) CONFIRMED: txid=f22d0bca28d199a3c2d8ac95612e4a963e65087891f2dfd8130b13b2a1be2400, swept=4.89 tKAS, bytes=8156, units=200254, C=10516, T=32624, S=0, vm=431.5us, blk=2.66ms, max_hon=30/blk, block=263ddb2d465643633e0b671fbb2bab96c8c2fa0d1bf5518fd9ca8117ad141d1b
+  [PASS] Verified recovery address balance on-chain: 4.89 tKAS (489000000 sompi)
+  [PASS] Post-recovery fast-path spend of swept UTXO REJECTED: Err(General("Rejected transaction 95da295bda1516f631e18d30dbe2ced591ca0bae760e9dff502cf33203747848: transaction output 0 value is higher than the max allowed of 2900000000000000000"))
+
+=== PASS 14 COMPLETE (final virtual_daa=1020) ===

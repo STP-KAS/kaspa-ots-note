@@ -16,3 +16,5 @@ Copied unchanged from the study's log directory. Synthetic loopback tests only: 
 | `pass11-tn14-adv-matrix-2026-12-25.txt`, `pass11-tn14-adv-matrix.csv` | Pass 11 |
 | `pass12-tn14-burst-2026-12-25.txt`, `pass12-tn14-burst.csv`, `pass12-tn14-drain.csv` | Pass 12 |
 | `pass11-12-tn14-kaspad.log` | Passes 11–12, `kaspad` log (0 disqualified blocks, 0 rejected transactions) |
+| `pass13-reprice-live-2026-12-25.txt`, `pass13-reprice-live.csv`, `pass13-reprice-tradeoff.csv`, `pass13-tn14-patched-kaspad.log` | Pass 13 (0 disqualified blocks, 0 rejected txs) |
+| `pass14-hybrid-vault-2026-12-25.txt`, `pass14-hybrid-vault.csv`, `pass14-tn14-stock-kaspad.log` | Pass 14 (0 disqualified blocks) |

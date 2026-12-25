@@ -484,3 +484,27 @@ No mainnet transaction was sent. No second issue was opened. Upstream has no com
 **Why.** Quantifies sustained real-daemon 10-BPS throughput, clock lag, RSS stability, and live mempool-to-template packing for both `OpWotsC` and `OpSphincs` at scale.
 
 **How.** [25 December, 09 attempt 12](attempts/2026-12-25/09/12.md). **A** for all live 25-block burst metrics, RSS/CPU telemetry, and mempool drain measurements at `e5fdb3e5`.
+
+## 41. Local per-parameter-set `OpSphincs` (`0xdb`) repricing patch cuts worst-case live TN14 `Shake192f` latency 23.5× (750.00 -> 31.91 ms) and restores 25-block burst throughput 23.6× (1.33 -> 31.37 BPS, 0.00 s lag) with zero honest-capacity loss on 8 of 12 sets
+
+**What.** Replaced PR #1199's flat `200,000`-unit `OpSphincs` charge in a temporary detached `rusty-kaspa` worktree (`e5fdb3e5`) with an empirically calibrated 12-set `script_units()` table (`420k` `Sha2_128s` to `6.24M` `Shake256f`; **161/161** `kaspa-txscript` unit tests passing) and tested on live isolated TN14 `kaspad` (0 disqualified blocks, 0 rejected txs):
+- Old 196-check `Shake192f` block: **REJECTED** (`Reject(BlockInvalid)`, `C = 6,590,594 > 500,000`, and `1.20B` units overflows `ComputeBudget(u16)`).
+- New consensus-max 1-input blocks: `Sha2_128s` (114 chk) **28.09 ms**, `Shake128f` (11 chk) **31.69 ms** (18.4× safer), `Shake256f` (7 chk) **33.74 ms** (20.9× safer), `Shake192f` (7 chk) **31.91 ms** (23.5× safer) — all **SAFE**.
+- Sustained 25-block `Shake192f` burst: **31.37 BPS** (up from 1.33 BPS, **23.6× recovery**), p50 **31.68 ms**, **+0.00 s lag** (was +16.36 s), `153.6 MB` RSS.
+- Honest 1-in/1-out capacity: **8 of 12 sets lose 0 txs/block**; all 4 tested honest txs confirmed via live patched mempool + PoW blocks.
+
+**Why.** Proves empirically on live `kaspad` that a ~25-line per-parameter-set pricing table closes the `OpSphincs` single-input CPU-DoS vector with minimal honest-capacity impact. Saved as a local research prototype only; no upstream PR/issue opened.
+
+**How.** [25 December, 11 attempt 13](attempts/2026-12-25/11/13.md) and [patch](sim/wots-c-study/patches/opsphincs-per-set-repricing-e5fdb3e5.patch). **A** for all patched live `kaspad` timings and unit tests.
+
+## 42. Original 94-byte Hybrid PQ Covenant Vault (`OpWotsC` Fast-Path + Stateless `OpSphincs` `Sha2_128s` Recovery-Path) confirmed end-to-end on unmodified TN14 `kaspad`
+
+**What.** Designed and ran a two-branch P2SH Hybrid PQ Covenant Vault on **unmodified** `pq` (`e5fdb3e5`) live TN14 `kaspad` (0 disqualified blocks):
+- **Redeem script:** **94 bytes** (75.2× smaller than KOC2's 7,073 B; only +40 B over Pass 4's 54 B pure-`OpWotsC` vault).
+- **Branch 1 (Fast Path, `OpWotsC`):** 3 consecutive live covenant hops (`20 -> 14.98 -> 9.96 -> 4.94 tKAS`), `2,115 B` tx, `C=4,145`, `T=8,460`, `~100 µs` VM, `1.61–2.34 ms` live block, **118 honest txs/block**.
+- **Branch 2 (Stateless Recovery, `OpSphincs` `Sha2_128s`):** simulated DAG-conflict / lost-WOTS-state escape at hop 4 swept `4.89 tKAS` cleanly on-chain (`8,156 B` tx, `C=10,516`, `T=32,624`, `431.5 µs` VM, `2.66 ms` live block, **30 txs/block**).
+- **Live mempool rejections:** tampered fast-path, stale-witness fast-path replay, tampered recovery-path, and wrong-key recovery all rejected (`false stack entry`).
+
+**Why.** Solves WOTS+C's operational Achilles heel (key reuse after wallet crash or 10-BPS DAG conflict race) on stock TN14 without consensus changes, at a cost of just +40 bytes in the redeem script.
+
+**How.** [25 December, 11 attempt 14](attempts/2026-12-25/11/14.md). **A** for all live txids, block hashes, and timings on stock `e5fdb3e5`.

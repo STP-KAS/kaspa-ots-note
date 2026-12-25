@@ -31,6 +31,8 @@ cargo build --release
 | `pass8` | Worst-case adversarial block timing, `OpWotsC` vs `OpSphincs` | Pass 8, Finding 36 |
 | `pass9` | All 12 FIPS 205 `OpSphincs` parameter sets, honest and adversarial blocks | Pass 9, Finding 37 |
 | `pass10` | Live isolated TN14 `kaspad`: `OpWotsC` spend, 3-hop vault, 16-check mempool-vs-consensus, `OpSphincs` spend | Pass 10, Finding 38 |
+| `pass13` | Patched per-parameter-set `OpSphincs` repricing proof-of-fix (adversarial matrix, 25-block burst, 12-set honest trade-off) | Pass 13, Finding 41 |
+| `pass14` | 94-byte Hybrid PQ Covenant Vault (`OpWotsC` fast-path + `OpSphincs` `Sha2_128s` recovery) on stock TN14 `kaspad` | Pass 14, Finding 42 |
 | `wave4` | Live isolated TN14 `kaspad`: single-block adversarial matrix, 1-input vs multi-tx core scaling, 25-block bursts, mempool-to-template drain | Passes 11–12, Findings 39–40 |
 | `wave2` | `pass5` through `pass8` in order | — |
 | `all` (default) | `audit`, `bench`, `forge`, `covenant` | — |
@@ -71,3 +73,7 @@ Record the exact PID of the node you started and stop only that PID (`kill <PID>
 8. **gRPC client timeout is 5,000 ms by default** (`REQUEST_TIMEOUT_DURATION`). One adversarial `Shake192f` block takes about 750 ms, so single submissions fit. An earlier Wave 4 design that submitted 25 sibling blocks built on one tip failed with `RPC request timeout`. The logged bursts are sequential chains, one block on the previous tip. For sibling layouts or longer bursts, connect with a timeout of at least 60 s.
 9. **`OpSigHash` argument.** The honest `OpSphincs` redeem script needs `Op1 OpSigHash`; `OpFalse OpSigHash` fails with `InvalidSigHashTypeLength(0)`.
 10. **Mempool sigop limit is relay-only.** `MAX_STANDARD_P2SH_SIG_OPS = 15` rejected a 16-`OpWotsC` P2SH spend in the mempool, while consensus accepted the same transaction inside a miner-crafted block (`report=Success`).
+
+## Research patch prototype
+
+- [patches/opsphincs-per-set-repricing-e5fdb3e5.patch](patches/opsphincs-per-set-repricing-e5fdb3e5.patch): local research prototype for Pass 13 (not submitted upstream).

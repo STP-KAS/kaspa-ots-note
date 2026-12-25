@@ -1,0 +1,80 @@
+diff --git a/crypto/txscript/src/lib.rs b/crypto/txscript/src/lib.rs
+index aed6669..9c175f1 100644
+--- a/crypto/txscript/src/lib.rs
++++ b/crypto/txscript/src/lib.rs
+@@ -2089,7 +2089,7 @@ mod tests {
+                 previous_outpoint: TransactionOutpoint { transaction_id: TransactionId::default(), index: 0 },
+                 signature_script: vec![],
+                 sequence: 0,
+-                compute_commit: ComputeBudget(20).into(),
++                compute_commit: ComputeBudget(42).into(),
+             }],
+             vec![TransactionOutput::new(10, spk.clone())],
+             0,
+@@ -2117,7 +2117,7 @@ mod tests {
+         let budget = tx.inputs[0].compute_commit.allowed_script_units();
+         assert_eq!(verify(&mut tx, &signature, budget)?, Ok(()));
+         assert_eq!(p2sh_sig_scanner(&tx.inputs[0].signature_script, &spk), 1);
+-        assert_match!(verify(&mut tx, &signature, ScriptUnits(199_999))?, Err(TxScriptError::ExceededCommittedScriptUnits { .. }));
++        assert_match!(verify(&mut tx, &signature, ScriptUnits(419_999))?, Err(TxScriptError::ExceededCommittedScriptUnits { .. }));
+         signature[0] ^= 1;
+         assert_eq!(verify(&mut tx, &signature, budget)?, Err(TxScriptError::EvalFalse));
+         assert_eq!(verify(&mut tx, &signature[..signature.len() - 1], budget)?, Err(TxScriptError::InvalidSphincsPlusSignature));
+diff --git a/crypto/txscript/src/opcodes/mod.rs b/crypto/txscript/src/opcodes/mod.rs
+index a050ae9..f0b6d2f 100644
+--- a/crypto/txscript/src/opcodes/mod.rs
++++ b/crypto/txscript/src/opcodes/mod.rs
+@@ -37,7 +37,6 @@ pub const OP_DATA_MAX_VAL: u8 = self::codes::OpData75;
+ /// Minus 1 value
+ pub const OP_1_NEGATE_VAL: u8 = 0x81;
+ 
+-const SPHINCS_PLUS_SCRIPT_UNITS: ScriptUnits = ScriptUnits(200_000);
+ // This charge is based on empirical WOTS+C verification and block pricing benchmarks.
+ const WOTS_C_SCRIPT_UNITS: ScriptUnits = ScriptUnits(139_000);
+ 
+@@ -1525,7 +1524,7 @@ opcode_list! {
+         let [signature, msg_hash, pubkey] = vm.dstack.pop_raw()?;
+         let msg_hash: &[u8; 32] = msg_hash.as_slice().try_into()
+             .map_err(|_| TxScriptError::InvalidState("message hash must be 32 bytes".to_string()))?;
+-        vm.consume_script_units(SPHINCS_PLUS_SCRIPT_UNITS)?;
++        vm.consume_script_units(parameter_set.script_units())?;
+         let is_valid = parameter_set.verify(&pubkey, msg_hash, &signature)?;
+         vm.dstack.push_item(is_valid)
+     }
+diff --git a/crypto/txscript/src/opcodes/sphincs_plus.rs b/crypto/txscript/src/opcodes/sphincs_plus.rs
+index b3b2e28..d111a3b 100644
+--- a/crypto/txscript/src/opcodes/sphincs_plus.rs
++++ b/crypto/txscript/src/opcodes/sphincs_plus.rs
+@@ -1,4 +1,5 @@
+ use crate::TxScriptError;
++use kaspa_consensus_core::mass::ScriptUnits;
+ use slh_dsa::{
+     ParameterSet, Sha2_128f, Sha2_128s, Sha2_192f, Sha2_192s, Sha2_256f, Sha2_256s, Shake128f, Shake128s, Shake192f, Shake192s,
+     Shake256f, Shake256s, Signature, VerifyingKey, signature::Verifier,
+@@ -47,6 +48,26 @@ impl TryFrom<i64> for SphincsPlusParameterSet {
+ }
+ 
+ impl SphincsPlusParameterSet {
++    /// Empirically calibrated per-parameter-set script-unit charges targeting ~25-30 ms
++    /// worst-case 1-input block validation (matching OpWotsC's 139,000-unit calibration
++    /// at ~2,000 units/us from Passes 9 & 11 on e5fdb3e5).
++    pub const fn script_units(self) -> ScriptUnits {
++        ScriptUnits(match self {
++            Self::Sha2_128s => 420_000,
++            Self::Shake128s => 1_400_000,
++            Self::Sha2_128f => 1_090_000,
++            Self::Shake128f => 4_080_000,
++            Self::Sha2_192s => 670_000,
++            Self::Shake192s => 2_240_000,
++            Self::Sha2_192f => 1_750_000,
++            Self::Shake192f => 6_120_000,
++            Self::Sha2_256s => 980_000,
++            Self::Shake256s => 3_020_000,
++            Self::Sha2_256f => 1_890_000,
++            Self::Shake256f => 6_240_000,
++        })
++    }
++
+     pub(super) fn verify(self, pubkey: &[u8], msg_hash: &[u8; 32], signature: &[u8]) -> Result<bool, TxScriptError> {
+         match self {
+             Self::Sha2_128s => verify_for::<Sha2_128s>(pubkey, msg_hash, signature),

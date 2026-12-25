@@ -1,0 +1,39 @@
+=== PASS 13: PATCHED PER-PARAMETER-SET OpSphincs (0xdb) REPRICING PROOF-OF-FIX (PID=1235790) ===
+Connected to patched TN14 kaspad: network=testnet-14, virtual_daa=0
+  Bootstrap mined 250/1030 blocks (24.17 s)...
+  Bootstrap mined 500/1030 blocks (48.59 s)...
+  Bootstrap mined 750/1030 blocks (74.20 s)...
+  Bootstrap mined 1000/1030 blocks (100.08 s)...
+[PASS] Mined 1030 real PoW blocks in 102.87 s (virtual_daa=1030)
+  Matured coinbases: 29
+  Patched max 1-input checks: Sha2_128s=114, Shake128f=11, Shake256f=7, Shake192f=7
+
+--- Test 13A: Patched Live TN14 kaspad Adversarial Single-Block Proof-of-Fix ---
+  [PASS] Old 196-check Shake192f block (new C=6590594 > 500,000) REJECTED by patched consensus: Reject(BlockInvalid)
+  Patched_Sha2_128s                | chk=114 units= 420000 C=496642 T= 34328 | min=27.51 p50=28.09 max=28.32ms (was  55.87ms ->   2.0x safer) SAFE
+  Patched_Shake128f                | chk= 11 units=4080000 C=468261 T= 69604 | min=31.50 p50=31.69 max=31.81ms (was 582.22ms ->  18.4x safer) SAFE
+  Patched_Shake256f                | chk=  7 units=6240000 C=490345 T=200740 | min=33.08 p50=33.74 max=34.71ms (was 705.23ms ->  20.9x safer) SAFE
+  Patched_Shake192f                | chk=  7 units=6120000 C=466837 T=143908 | min=31.56 p50=31.91 max=32.18ms (was 750.00ms ->  23.5x safer) SAFE
+
+--- Test 13B: Sustained 25-Block Adversarial Shake192f Burst on Patched TN14 kaspad ---
+  Patched_Burst_Shake192f_25blk | N=25 (7 chk/blk) val=0.80s eff=31.37 BPS (was 1.33 BPS -> 23.6x recovery!) | min=30.97 p50=31.68 p95=34.45 max=35.05ms | lag=+0.00s (was +16.36s) | RSS=153.6MB CPU=59.9% DAA=+25
+
+--- Test 13C: Honest 1-in/1-out OpSphincs Capacity Trade-Off (All 12 Sets) & Live Confirmations ---
+  0x00 Sha2_128s  | sig_ss= 7897B | old_C= 10457 (30 tx/blk) -> new_C= 12657 (30 tx/blk) | T= 32388 | delta=0
+  0x01 Shake128s  | sig_ss= 7897B | old_C= 10457 (30 tx/blk) -> new_C= 22457 (22 tx/blk) | T= 32388 | delta=-8
+  0x02 Sha2_128f  | sig_ss=17129B | old_C= 19689 (14 tx/blk) -> new_C= 28589 (14 tx/blk) | T= 69316 | delta=0
+  0x03 Shake128f  | sig_ss=17129B | old_C= 19689 (14 tx/blk) -> new_C= 58489 ( 8 tx/blk) | T= 69316 | delta=-6
+  0x04 Sha2_192s  | sig_ss=16281B | old_C= 18841 (15 tx/blk) -> new_C= 23541 (15 tx/blk) | T= 65924 | delta=0
+  0x05 Shake192s  | sig_ss=16281B | old_C= 18841 (15 tx/blk) -> new_C= 39241 (12 tx/blk) | T= 65924 | delta=-3
+  0x06 Sha2_192f  | sig_ss=35721B | old_C= 38281 ( 6 tx/blk) -> new_C= 53781 ( 6 tx/blk) | T=143684 | delta=0
+  0x07 Shake192f  | sig_ss=35721B | old_C= 38281 ( 6 tx/blk) -> new_C= 97481 ( 5 tx/blk) | T=143684 | delta=-1
+  0x08 Sha2_256s  | sig_ss=29865B | old_C= 32425 ( 8 tx/blk) -> new_C= 40225 ( 8 tx/blk) | T=120260 | delta=0
+  0x09 Shake256s  | sig_ss=29865B | old_C= 32425 ( 8 tx/blk) -> new_C= 60625 ( 8 tx/blk) | T=120260 | delta=0
+  0x0a Sha2_256f  | sig_ss=49929B | old_C= 52489 ( 4 tx/blk) -> new_C= 69389 ( 4 tx/blk) | T=200516 | delta=0
+  0x0b Shake256f  | sig_ss=49929B | old_C= 52489 ( 4 tx/blk) -> new_C=112889 ( 4 tx/blk) | T=200516 | delta=0
+  [PASS] Live patched mempool + block CONFIRMED honest Sha2_128s : txid=8c589d65bc6d01f4b3fda3dc3822dba19c91cf0bb1540f73a0e036e0e1a7625d, C=12657, T=32388, block=cac3cfb9d1df690354ba6a7ee80ada00680d682cbc3d8f533048622c882f97c0 (2.61 ms)
+  [PASS] Live patched mempool + block CONFIRMED honest Shake128f : txid=fe5791630b62ebf47b473e36ed5f57c9e7ce5cbf7764b69b7d173d90158dfb28, C=58489, T=69316, block=93a5cc48b73adf29f593eaaba4c8ac66cd6016ab15443e195596607816448941 (5.28 ms)
+  [PASS] Live patched mempool + block CONFIRMED honest Shake192f : txid=acfea67c0fbf14d74b2fbd420d620f8137d8404cc756540f6ea51dc017bca499, C=97481, T=143684, block=8d364558d5e2d7eab27397a129c8c5f3a07872fb11a36be8f893ecc86cb44514 (8.74 ms)
+  [PASS] Live patched mempool + block CONFIRMED honest Shake256f : txid=2b9f6b4fbdd853db241eda17ab9b4e563c564148939b8afc7d34f2e2628e2609, C=112889, T=200516, block=f6f440b0199369813661c7c5a8c6ee31e4a5ed4a00618c8af6f28d9811e107ef (9.96 ms)
+
+=== PASS 13 COMPLETE (final virtual_daa=1089) ===

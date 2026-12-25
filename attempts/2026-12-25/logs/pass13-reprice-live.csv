@@ -1,0 +1,5 @@
+regime,checks,units_per_chk,block_C,block_T,min_ms,p50_ms,max_ms,unpatched_p50_ms,speedup_x,status
+Patched_Sha2_128s,114,420000,496642,34328,27.51,28.09,28.32,55.87,1.99,SAFE
+Patched_Shake128f,11,4080000,468261,69604,31.50,31.69,31.81,582.22,18.37,SAFE
+Patched_Shake256f,7,6240000,490345,200740,33.08,33.74,34.71,705.23,20.90,SAFE
+Patched_Shake192f,7,6120000,466837,143908,31.56,31.91,32.18,750.00,23.50,SAFE
