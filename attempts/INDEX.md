@@ -30,6 +30,8 @@ Native `OpWotsC` (`0xdd`) on `kaspanet/rusty-kaspa` branch `pq` (PR #1201, commi
 | 00 attempt 5 | Across 10,000 signing trials and 500 seeds over `w ∈ {16, 32, 64, 256}`, what is the full WOTS+C Pareto frontier, 10-BPS DAG conflict-race bit drop, and `k = 6..10` live forgery cliff? | [00/5](2026-12-25/00/5.md) |
 | 00 attempt 6 | Across a full 20-hop `OpWotsC` covenant vault lifecycle, how do mass and bytes evolve, where does KIP-0009 storage mass kill hop 20, and how do 4 intermediate-hop attacks behave? | [00/6](2026-12-25/00/6.md) |
 | 00 attempt 7 | In a 100-block (10 s @ 10 BPS) mixed-traffic & fee-market simulator, what TPS, bandwidth, mempool backlog, and 1-thread vs 8-core validation times emerge? | [00/7](2026-12-25/00/7.md) |
+| 12 attempt 20 | Do `OpCat`, `OpDup`, or `OpTx*Substr` hide any remaining CPU or RSS DoS on `045eb46a`, and what is the final 8-wave security matrix (Passes 1–20)? | [12/20](2026-12-25/12/20.md) |
+| 12 attempt 19 | What is the live 25-block sustained BPS of unpatched `OpSigHash` (`0xdc`) on `045eb46a`, and does a per-input sighash cache + Blake2b pricing patch restore >10 BPS? | [12/19](2026-12-25/12/19.md) |
 | 12 attempt 18 | How do `ComputeBudget` griefing, invalid-signature mempool CPU burn, and mempool-vs-consensus asymmetries behave on live TN14 `kaspad` (`045eb46a`)? | [12/18](2026-12-25/12/18.md) |
 | 12 attempt 17 | Do `OpWotsC`, `OpSigHash`, or hash opcodes on `pq` HEAD `045eb46a` still harbor panics or >100 ms consensus 10-BPS breaks? | [12/17](2026-12-25/12/17.md) |
 | 11 attempt 16 | Is RustCrypto's `slh-dsa 0.2.0` (`OpSphincs` backend) safe and mature enough vs OpenSSL under a static + 56,204-case adversarial `TxScriptEngine` audit? | [11/16](2026-12-25/11/16.md) |

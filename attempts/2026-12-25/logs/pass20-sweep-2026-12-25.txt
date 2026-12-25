@@ -1,0 +1,12 @@
+=== PASS 20: Final Covenant & Stack-Memory CPU/RSS Sweep (pq HEAD 045eb46a) ===
+RPC: grpc://127.0.0.1:28110 | kaspad PID: 1331237 | baseline RSS: 86.4 MB
+Mining 1090 blocks for coinbase maturity...
+Matured 89 coinbases (virtual_daa=1090).
+  20A_OpCat_998KB_x20                  units= 41427979 C=416813 T=   9012 | VM= 13.11ms | live min=  3.32 p50=  3.57 max=  4.95ms | RSS=158.5->161.6MB (+3.1) -> SAFE_<50MS
+  20B_OpDup_235x200KB_47MB_stack       units= 47522509 C=477034 T=   5896 | VM= 21.60ms | live min=  6.55 p50=  7.85 max= 32.18ms | RSS=161.7->213.4MB (+51.8) -> SAFE_<50MS
+  20C1_OpTxOutputSpkSubstr_4KB_x9k     units= 36126035 C=468390 T= 268680 | VM=  2.67ms | live min=  4.71 p50=  4.81 max=  6.68ms | RSS=214.0->215.7MB (+1.7) -> SAFE_<50MS
+  20C2_OpTxInputSpkSubstr_35B_x35k     units=  1645035 C=226966 T= 840824 | VM=  8.93ms | live min= 10.23 p50= 10.36 max= 11.50ms | RSS=215.8->218.3MB (+2.5) -> SAFE_<50MS
+  20C3_OpTxOutputSpkSubstr_0B_x35k     units=   350035 C=179066 T= 700824 | VM=  7.59ms | live min=  8.78 p50=  9.00 max=  9.69ms | RSS=218.8->219.7MB (+0.9) -> SAFE_<50MS
+  20D_OpTxPayloadSubstr_4KB_x9k        units= 36108035 C=419564 T= 232816 | VM=  2.39ms | live min=  3.79 p50=  4.21 max=  4.69ms | RSS=219.7->219.4MB (-0.3) -> SAFE_<50MS
+
+PASS 20 COMPLETE. Final kaspad RSS: 219.4 MB

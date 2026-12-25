@@ -540,3 +540,19 @@ No mainnet transaction was sent. No second issue was opened. Upstream has no com
 **Why.** Caching the 6 per-input sighash digests, adding a short-TTL invalid-txid cache / per-peer invalid-PQ CPU limiter, and aligning `p2sh_sig_scanner` close these remaining DoS surfaces cleanly.
 
 **How.** [25 December 12 attempt 18](attempts/2026-12-25/12/18.md) (**A**).
+
+## 47. Live 25-block `OpSigHash` burst degrades `045eb46a` to 2.87 BPS (+24.88 s lag / 100 blocks); 86-line sighash-cache + Blake2b-pricing patch restores 100.62 BPS (35.1× faster)
+
+**What.** On unpatched `pq` HEAD `045eb46a`, a sustained 25-block live TN14 burst of `OpSigHash_P2SH_SINGLE_4000B_70k` (`C = 281,495`, 0 disqualified blocks, 0 panics) took **`8.721 s`** (**`2.87 BPS`**, `p50 = 347.39 ms`, `max = 361.38 ms`, **`+6.22 s`** lag over 25 blocks / **`+24.88 s`** per 100 blocks, `119.8%` CPU, `174.5 MB` RSS). Adding a 6-slot per-input `sighash_cache: [Option<Hash>; 6]` to `TxScriptEngine` and charging `HashOpcodePricing::Blake2b.script_units_for_data(200 + input_spk.len() + single_out_spk_len)` on cache miss (`2 files, +86/-6 lines`; **163/163** `kaspa-txscript` and **61/61** `kaspa-consensus-core` tests passing) cut the exact same 25-block live burst to **`0.248 s`** (**`100.62 BPS`**, `p50 = 9.69 ms`, `max = 11.95 ms`, **`+0.00 s`** lag, `39.9%` CPU — **35.1× faster**) and held 6-flag cycling (`60,000` calls across all 6 valid `SigHashType`s) at **`10.75 ms`** p50.
+
+**Why.** Caching the 6 possible per-input sighash digests is semantically identical to uncached evaluation and eliminates both single-flag and multi-flag `OpSigHash` consensus CPU DoS without breaking any valid covenant script.
+
+**How.** [25 December 12 attempt 19](attempts/2026-12-25/12/19.md) (**A**); patch at [sim/wots-c-study/patches/opsighash-cache-and-pricing-045eb46a.patch](sim/wots-c-study/patches/opsighash-cache-and-pricing-045eb46a.patch).
+
+## 48. Final covenant & stack-memory sweep (`OpCat`, `OpDup`, `OpTx*Substr`) on `045eb46a` stays 3.57–10.36 ms p50 with bounded RSS; `OpSigHash` was the sole remaining live 10-BPS consensus DoS
+
+**What.** Live isolated TN14 `kaspad` (`045eb46a`, 0 disqualified blocks, 0 panics) validated 6 worst-case single-input covenant/stack-memory P2SH blocks (`C <= 500,000`): `OpCat` 998 KB × 20 (**`3.57 ms`** p50, `+3.1 MB` RSS), `OpDup` 235 × 200 KB = 47 MB live stack (**`7.85 ms`** p50, `max = 32.18 ms`, `+51.8 MB` RSS with no subsequent leak), `OpTxOutputSpkSubstr` 4 KB × 9k (**`4.81 ms`** p50), `OpTxInputSpkSubstr` 35 B × 35k (**`10.36 ms`** p50), `OpTxOutputSpkSubstr` 0 B × 35k (**`9.00 ms`** p50), and `OpTxPayloadSubstr` 4 KB × 9k (**`4.21 ms`** p50).
+
+**Why.** Byte-proportional script-unit charges and transient-mass limits already bound the remaining covenant and stack-memory opcodes cleanly, closing the 8-wave (Passes 1–20, Findings 29–48) TN14 PQ security study.
+
+**How.** [25 December 12 attempt 20](attempts/2026-12-25/12/20.md) (**A**, includes the full 8-Wave Executive Security Matrix).

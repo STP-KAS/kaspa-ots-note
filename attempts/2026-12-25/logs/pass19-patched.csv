@@ -1,0 +1,6 @@
+mode,test,blocks,calls,compute_mass,min_ms,p50_ms,p95_ms,max_ms,total_s,sustained_bps,lag_25_s,lag_100_s,peak_rss_mb,peak_cpu_pct
+patched,OpSigHash_P2SH_ALL_35B_out_75k,3,75000,255069,9.58,11.19,13.01,13.01,0,0,0,0,0,0
+patched,OpSigHash_P2SH_SINGLE_1500B_70k,3,70000,254295,9.41,9.67,9.84,9.84,0,0,0,0,0,0
+patched,OpSigHash_P2SH_SINGLE_4000B_70k,3,70000,281795,9.61,10.87,11.39,11.39,0,0,0,0,0,0
+patched,OpSigHash_P2SH_6FLAG_CYCLE_4000B_60k,3,60000,308492,10.29,10.75,11.57,11.57,0,0,0,0,0,0
+patched,burst25_OpSigHash_SINGLE_4000B_70k,25,70000,281795,8.89,9.69,11.50,11.95,0.248,100.62,0.00,0.00,183.7,39.9

@@ -1,0 +1,165 @@
+diff --git a/crypto/txscript/src/lib.rs b/crypto/txscript/src/lib.rs
+index a3bd0f5..9d6c87b 100644
+--- a/crypto/txscript/src/lib.rs
++++ b/crypto/txscript/src/lib.rs
+@@ -133,6 +133,7 @@ pub struct TxScriptEngine<'a, T: VerifiableTransaction, Reused: SigHashReusedVal
+ 
+     num_ops: i32,
+     runtime_resource_meter: RuntimeResourceMeter,
++    sighash_cache: [Option<kaspa_hashes::Hash>; 6],
+     opcode_execution_log_buffer: Option<&'a mut dyn Write>,
+ }
+ 
+@@ -362,6 +363,7 @@ impl<'a, T: VerifiableTransaction, Reused: SigHashReusedValues> TxScriptEngine<'
+             cond_stack: vec![],
+             num_ops: 0,
+             runtime_resource_meter,
++            sighash_cache: [None; 6],
+             opcode_execution_log_buffer: None,
+         }
+     }
+@@ -451,6 +453,7 @@ impl<'a, T: VerifiableTransaction, Reused: SigHashReusedValues> TxScriptEngine<'
+             cond_stack: Default::default(),
+             num_ops: 0,
+             runtime_resource_meter,
++            sighash_cache: [None; 6],
+             opcode_execution_log_buffer: None,
+         }
+     }
+@@ -480,6 +483,7 @@ impl<'a, T: VerifiableTransaction, Reused: SigHashReusedValues> TxScriptEngine<'
+             cond_stack: Default::default(),
+             num_ops: 0,
+             runtime_resource_meter,
++            sighash_cache: [None; 6],
+             opcode_execution_log_buffer: None,
+         }
+     }
+@@ -2028,8 +2032,14 @@ mod tests {
+                     let (input, entry) = tx.populated_input(1);
+                     let execution_cache = SigHashReusedValuesUnsync::new();
+                     let ctx = EngineCtx::new(&cache).with_reused(&execution_cache).with_pq_opcodes(true);
+-                    // The 32-byte hash and OpEqual's one-byte result incur ordinary stack charges.
+-                    let stack_units = ScriptUnits(32 + 1);
++                    // First OpSigHash call for this (input, flag) pays uncached BLAKE2b bytes + stack charges (32 + 1).
++                    let single_out_len = if flag.is_sighash_single() {
++                        tx.outputs().get(1).map_or(0, |o| o.script_public_key.script().len())
++                    } else {
++                        0
++                    };
++                    let uncached_bytes = 200 + entry.script_public_key.script().len() + single_out_len;
++                    let expected_units = ScriptUnits(32 + 1 + (uncached_bytes as u64) * 2);
+                     let mut vm = TxScriptEngine::from_transaction_input_with_script_units_limit(
+                         &tx,
+                         input,
+@@ -2037,10 +2047,10 @@ mod tests {
+                         entry,
+                         ctx,
+                         EngineFlags::default(),
+-                        stack_units,
++                        expected_units,
+                     );
+                     assert_eq!(vm.execute(), Ok(()), "{flag}");
+-                    assert_eq!(vm.used_script_units(), stack_units, "{flag}");
++                    assert_eq!(vm.used_script_units(), expected_units, "{flag}");
+                 }
+             }
+ 
+@@ -2133,6 +2143,50 @@ mod tests {
+         Ok(())
+     }
+ 
++    #[test]
++    fn test_op_sighash_cached_matches_calc_schnorr_across_all_six_types() -> ScriptBuilderResult<()> {
++        use kaspa_consensus_core::hashing::sighash_type::{
++            SIG_HASH_ALL, SIG_HASH_ANY_ONE_CAN_PAY, SIG_HASH_NONE, SIG_HASH_SINGLE, SigHashType,
++        };
++        let all_flags = [
++            SIG_HASH_ALL,
++            SIG_HASH_NONE,
++            SIG_HASH_SINGLE,
++            SigHashType::from_u8(SIG_HASH_ALL.to_u8() | SIG_HASH_ANY_ONE_CAN_PAY.to_u8()).unwrap(),
++            SigHashType::from_u8(SIG_HASH_NONE.to_u8() | SIG_HASH_ANY_ONE_CAN_PAY.to_u8()).unwrap(),
++            SigHashType::from_u8(SIG_HASH_SINGLE.to_u8() | SIG_HASH_ANY_ONE_CAN_PAY.to_u8()).unwrap(),
++        ];
++        let mut sb = ScriptBuilder::new();
++        for &ft in &all_flags {
++            // Invoke each SigHashType twice: first is cache miss, second is cache hit; assert bit-equality via OpEqualVerify
++            sb.add_data(&[ft.to_u8()])?.add_op(OpSigHash)?
++              .add_data(&[ft.to_u8()])?.add_op(OpSigHash)?
++              .add_op(opcodes::codes::OpEqualVerify)?;
++        }
++        sb.add_op(OpTrue)?;
++        let spk = ScriptPublicKey::new(0, sb.drain().into());
++        let tx = Transaction::new(
++            1,
++            vec![TransactionInput {
++                previous_outpoint: TransactionOutpoint { transaction_id: TransactionId::default(), index: 0 },
++                signature_script: vec![],
++                sequence: 0,
++                compute_commit: ComputeBudget(10).into(),
++            }],
++            vec![TransactionOutput::new(100, spk.clone())],
++            0, Default::default(), 0, vec![],
++        );
++        let entry = UtxoEntry::new(200, spk, 0, false, None);
++        let pop = PopulatedTransaction::new(&tx, vec![entry.clone()]);
++        let cache = Cache::new(0);
++        let reused = SigHashReusedValuesUnsync::new();
++        let mut vm = TxScriptEngine::from_transaction_input(
++            &pop, &tx.inputs[0], 0, &entry, EngineCtx::new(&cache).with_reused(&reused).with_pq_opcodes(true), EngineFlags::default(),
++        );
++        assert_eq!(vm.execute(), Ok(()));
++        Ok(())
++    }
++
+     #[test]
+     fn test_sphincs_plus_charges_by_parameter_set_before_verification() -> ScriptBuilderResult<()> {
+         use SphincsPlusParameterSet::*;
+diff --git a/crypto/txscript/src/opcodes/mod.rs b/crypto/txscript/src/opcodes/mod.rs
+index 5bf07d5..6a6e2c4 100644
+--- a/crypto/txscript/src/opcodes/mod.rs
++++ b/crypto/txscript/src/opcodes/mod.rs
+@@ -1533,7 +1533,7 @@ opcode_list! {
+         if !vm.pq_opcodes_enabled {
+             return Err(TxScriptError::InvalidOpcode(format!("{self:?}")));
+         }
+-        let ScriptSource::TxInput { tx, idx, .. } = vm.script_source else {
++        let ScriptSource::TxInput { tx, idx, utxo_entry, .. } = vm.script_source else {
+             return Err(TxScriptError::NotATransactionInput);
+         };
+         let [flag] = vm.dstack.pop_raw()?;
+@@ -1541,7 +1541,33 @@ opcode_list! {
+             return Err(TxScriptError::InvalidSigHashTypeLength(flag.len()));
+         };
+         let hash_type = SigHashType::from_u8(flag_byte).map_err(|_| TxScriptError::InvalidSigHashType(flag_byte))?;
+-        let hash = calc_schnorr_signature_hash(tx, idx, hash_type, vm.reused_values);
++        let slot = match hash_type.to_u8() {
++            0x01 => 0,
++            0x02 => 1,
++            0x04 => 2,
++            0x81 => 3,
++            0x82 => 4,
++            0x84 => 5,
++            _ => return Err(TxScriptError::InvalidSigHashType(flag_byte)),
++        };
++        let hash = if let Some(cached) = vm.sighash_cache[slot] {
++            cached
++        } else {
++            // Price uncached BLAKE2b hashing on first computation of this (input, SigHashType):
++            // ~200 fixed tx bytes + input script_public_key + (if SIG_HASH_SINGLE) matching output script_public_key.
++            let single_out_spk_len = if hash_type.is_sighash_single() {
++                tx.outputs().get(idx).map_or(0, |o| o.script_public_key.script().len())
++            } else {
++                0
++            };
++            let uncached_bytes = 200usize
++                .saturating_add(utxo_entry.script_public_key.script().len())
++                .saturating_add(single_out_spk_len);
++            vm.consume_script_units(HashOpcodePricing::Blake2b.script_units_for_data(uncached_bytes))?;
++            let computed = calc_schnorr_signature_hash(tx, idx, hash_type, vm.reused_values);
++            vm.sighash_cache[slot] = Some(computed);
++            computed
++        };
+         vm.dstack.push_item(hash)
+     }
+ 

@@ -14,6 +14,8 @@ mod pass15;
 mod pass16;
 mod pass17;
 mod pass18;
+mod pass19;
+mod pass20;
 mod wave4;
 mod wots;
 
@@ -36,6 +38,8 @@ fn main() {
         "pass16" => pass16::run_pass16(),
         "pass17" => pass17::run_pass17(),
         "pass18" => pass18::run_pass18(),
+        "pass19" => pass19::run_pass19(),
+        "pass20" => pass20::run_pass20(),
         "wave4" => wave4::run_wave4(),
         "wave2" => {
             pass5::run_pass5();

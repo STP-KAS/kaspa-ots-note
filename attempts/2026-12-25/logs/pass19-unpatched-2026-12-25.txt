@@ -1,0 +1,8 @@
+=== PASS 19 (unpatched): OpSigHash Sustained 25-Block Burst & Proof-of-Fix ===
+RPC: grpc://127.0.0.1:28110 | kaspad PID: 1326197
+Mining 1220 blocks for coinbase maturity...
+Matured 219 coinbases (virtual_daa=1220).
+
+--- Sustained 25-Block Burst (unpatched): OpSigHash_P2SH_SINGLE_4000B_70k ---
+  25-block burst (unpatched): DAA=+25 C=281495 | submit_total=8.721s | sustained_BPS=2.87 | min=346.68 p50=347.39 p95=355.38 max=361.38ms | lag_25=+6.22s (lag_100=+24.88s) | RSS=174.5MB CPU=119.8%
+PASS 19 (unpatched) COMPLETE.

@@ -1,0 +1,162 @@
+2026-12-25 12:26:56.386+01:00 [INFO ] kaspad v2.3.0-045eb46
+2026-12-25 12:26:56.386+01:00 [INFO ] Application directory: /workspace/ots-study/tn14-wave8-data
+2026-12-25 12:26:56.386+01:00 [INFO ] Data directory: /workspace/ots-study/tn14-wave8-data/kaspa-testnet-14/datadir
+2026-12-25 12:26:56.386+01:00 [INFO ] Logs directory: /workspace/ots-study/tn14-wave8-data/kaspa-testnet-14/logs
+2026-12-25 12:26:56.386+01:00 [INFO ] Utxoindex Data directory /workspace/ots-study/tn14-wave8-data/kaspa-testnet-14/datadir/utxoindex
+2026-12-25 12:26:56.409+01:00 [INFO ] Resyncing the utxoindex...
+2026-12-25 12:26:56.414+01:00 [INFO ] GRPC Server starting on: 127.0.0.1:28110
+2026-12-25 12:26:56.414+01:00 [INFO ] P2P Server starting on: 127.0.0.1:28111
+2026-12-25 12:26:56.415+01:00 [INFO ] WRPC Server starting on: 127.0.0.1:28210
+2026-12-25 12:26:56.415+01:00 [INFO ] WRPC Server starting on: 127.0.0.1:28310
+2026-12-25 12:26:56.641+01:00 [INFO ] GRPC, new incoming connection 6671bd7a-96c0-4d24-a41e-b8e1034958f9@127.0.0.1:40280 #1
+2026-12-25 12:26:57.668+01:00 [INFO ] Accepted 12 blocks ...c4ababe5c5b44aa5f84185381d28fc83b2502a9402073cca7fc983c58390e33f via submit block
+2026-12-25 12:26:58.720+01:00 [INFO ] Accepted 10 blocks ...4cd173b69f6e2a48dbe8ea88d003fd4108d8362db93da650f5656498018e3dc5 via submit block
+2026-12-25 12:26:59.788+01:00 [INFO ] Accepted 11 blocks ...fceb3f90f28a89b544209b11be671e15a2e0199954c3bd0d52a890c8cd6c0918 via submit block
+2026-12-25 12:27:00.930+01:00 [INFO ] Accepted 7 blocks ...f0d324253f4999e4f0102ad743331c23514370ab9ee06dae0f056174e8357a9a via submit block
+2026-12-25 12:27:01.976+01:00 [INFO ] Accepted 13 blocks ...16c52cfc0446bb8346858ea0795e046fc56bbf734d07388518eb69e84eab5ea3 via submit block
+2026-12-25 12:27:02.986+01:00 [INFO ] Accepted 12 blocks ...bf6daa9b5d4cb967ea87ebd9ed9c72b3126696d987386e21f4644cbf74ce32e0 via submit block
+2026-12-25 12:27:04.186+01:00 [INFO ] Accepted 6 blocks ...ca55ef1f7b3d6515863ceb53eb0a3ea84f4cae86dfa33474630d23348b4c642c via submit block
+2026-12-25 12:27:05.258+01:00 [INFO ] Accepted 7 blocks ...0227e84221864e50e9f3bba3f73beb9d89ab941a9c1829aed92c15d04c383d82 via submit block
+2026-12-25 12:27:06.327+01:00 [INFO ] Accepted 19 blocks ...1a27d3aa5d6a38d027584e236ab2e00804cccddd18f76e7378269999454e7536 via submit block
+2026-12-25 12:27:06.415+01:00 [INFO ] Processed 100 blocks and 100 headers in the last 10.00s (100 transactions; 100 UTXO-validated blocks; 1.00 parents; 1.00 mergeset; 1.00 TPB; mass: 0.0s/0.0c/0.0t; 1.0 lanes/mergeset)
+2026-12-25 12:27:07.376+01:00 [INFO ] Accepted 10 blocks ...ccc0672e4949d475a4d19a6baba08aea43a7209319b498e0fa615719b4a837b2 via submit block
+2026-12-25 12:27:08.514+01:00 [INFO ] Accepted 8 blocks ...b32ab9f6bcf081b54279630533cf36ce5447e2bcdcecbff61eb9303c1c7ab1b5 via submit block
+2026-12-25 12:27:09.521+01:00 [INFO ] Accepted 7 blocks ...0c7538a1cd8f03cfd270ac67cc63658efc5bf61cb7747dcae2e8324cfcba16ad via submit block
+2026-12-25 12:27:10.627+01:00 [INFO ] Accepted 11 blocks ...5611037259b6bc2842d9c2d907d04c4b1e38bb1f50048d9ddf1335560f49cb28 via submit block
+2026-12-25 12:27:11.645+01:00 [INFO ] Accepted 15 blocks ...8bbd6f17420086ec5409bdd20ea90a2eaf6e48c5d6c398c7a9806cac83639740 via submit block
+2026-12-25 12:27:12.772+01:00 [INFO ] Accepted 11 blocks ...d806f95b4ba42d1e087fcc8fbdc24cd2a46f8e3da99fa7d77d55236c284a7482 via submit block
+2026-12-25 12:27:13.777+01:00 [INFO ] Accepted 12 blocks ...bb17fde55ecd34336820b1c0ddf1e934e18cf68a3b7528b4e6ffd0ede5488f78 via submit block
+2026-12-25 12:27:14.792+01:00 [INFO ] Accepted 14 blocks ...ae426397a4ded5b73691490695f9e0aed1db097f9a4e4a00cc65dee9c64a4819 via submit block
+2026-12-25 12:27:15.909+01:00 [INFO ] Accepted 7 blocks ...14661772e65913e9e5ed2f08ba2f20dd7cd81a83580a1effb35d76a65b1b6e4c via submit block
+2026-12-25 12:27:16.417+01:00 [INFO ] Processed 98 blocks and 98 headers in the last 10.00s (98 transactions; 98 UTXO-validated blocks; 1.00 parents; 1.00 mergeset; 1.00 TPB; mass: 0.0s/0.0c/0.0t; 1.0 lanes/mergeset)
+2026-12-25 12:27:16.948+01:00 [INFO ] Accepted 12 blocks ...e6a81edac457daa672c2c339efc7f0b8cc3be66458d6a2f699da84fda1ee2cd7 via submit block
+2026-12-25 12:27:17.964+01:00 [INFO ] Accepted 4 blocks ...271159fd389f2a927f78d86cb749eb10b86915bcf56bae52cadd6c037c1848ee via submit block
+2026-12-25 12:27:19.085+01:00 [INFO ] Accepted 5 blocks ...142d9a3f67fa2ad0dfa2b0cd2b582c8f597afb97814b194b38fe1835f1b31c82 via submit block
+2026-12-25 12:27:20.248+01:00 [INFO ] Accepted 11 blocks ...7cba6324380f2386db41ba3f22d372a331f41b1d4f899d4ff16eae120a4238d2 via submit block
+2026-12-25 12:27:21.331+01:00 [INFO ] Accepted 8 blocks ...febd572ce0e7b698c1770f14424bea2a29073df6481328c0278498f977f341bf via submit block
+2026-12-25 12:27:22.562+01:00 [INFO ] Accepted 13 blocks ...bd82aa0e72f1ef2b8b417252a42fd16ff9dedc0fcce622217e3f44f876286b39 via submit block
+2026-12-25 12:27:23.675+01:00 [INFO ] Accepted 6 blocks ...d91fa6882fc862407ed336c828400e8d4f05ca6adebaec97282a008916d1e051 via submit block
+2026-12-25 12:27:24.849+01:00 [INFO ] Accepted 10 blocks ...351a81e74b2cfdfb9af86487a937db610f63982cb32d68330cf9c23e457e0168 via submit block
+2026-12-25 12:27:25.894+01:00 [INFO ] Accepted 12 blocks ...0ac4f5fe06d2167351530bd5490782878374cce4d0954208b2f7e8fb26dc291d via submit block
+2026-12-25 12:27:26.418+01:00 [INFO ] Processed 79 blocks and 79 headers in the last 10.00s (79 transactions; 79 UTXO-validated blocks; 1.00 parents; 1.00 mergeset; 1.00 TPB; mass: 0.0s/0.0c/0.0t; 1.0 lanes/mergeset)
+2026-12-25 12:27:27.110+01:00 [INFO ] Accepted 12 blocks ...b7870c1c5a0de4d3be128f943f5e46a75c629c74a5262dd036c2e79a5029f351 via submit block
+2026-12-25 12:27:28.284+01:00 [INFO ] Accepted 14 blocks ...675bc1824a73fc4a64a0b0da862cc2da35f83bdad4d34e00559ac215f5a52410 via submit block
+2026-12-25 12:27:29.321+01:00 [INFO ] Accepted 12 blocks ...9ceacf507e21c2da67f71d153c643de1ee20d8dfbad1ed91e9d7fa8191869d28 via submit block
+2026-12-25 12:27:30.613+01:00 [INFO ] Accepted 10 blocks ...f904f9a34a079252fbd2fdaf26af51c2eefad577b07e5d49d6cc6dfea0bdc663 via submit block
+2026-12-25 12:27:31.690+01:00 [INFO ] Accepted 5 blocks ...1aa2a114d69605ca9f86d7635b1aa66b84fc2cfa245a4dc7bdb09be78d4bea49 via submit block
+2026-12-25 12:27:32.829+01:00 [INFO ] Accepted 4 blocks ...2245b67114afe739af08cb6a6735856b8b1016a3859a3afc03b7b6b47ad04c60 via submit block
+2026-12-25 12:27:33.921+01:00 [INFO ] Accepted 16 blocks ...8fb6e3e622cd914fa7445c4546e9c517a12dc00f1ecc14f55cbbd659a630f1f8 via submit block
+2026-12-25 12:27:35.045+01:00 [INFO ] Accepted 9 blocks ...925fe744989c7608e20339e5d8e0c1a90cb09afa6d50e5a20b2b8ba2ae395718 via submit block
+2026-12-25 12:27:36.075+01:00 [INFO ] Accepted 9 blocks ...d3c8245d6f7b4caa34833c8a99e187ec95e388c46be5d0a3ffd2d615fb5f9492 via submit block
+2026-12-25 12:27:36.419+01:00 [INFO ] Processed 91 blocks and 91 headers in the last 10.00s (91 transactions; 91 UTXO-validated blocks; 1.00 parents; 1.00 mergeset; 1.00 TPB; mass: 0.0s/0.0c/0.0t; 1.0 lanes/mergeset)
+2026-12-25 12:27:37.101+01:00 [INFO ] Accepted 8 blocks ...394d998f1821aa942506f69a112530a57bf0ee16fa764874bdfe19d9ae7a8277 via submit block
+2026-12-25 12:27:38.255+01:00 [INFO ] Accepted 14 blocks ...fb19ee334792c390500955d53266fd5dd2808db19da9605d8fbd32332ab55122 via submit block
+2026-12-25 12:27:39.260+01:00 [INFO ] Accepted 12 blocks ...a79c968664a976828df57c75c61a8326f783fdd7c8de37872b0a5215ed752fa9 via submit block
+2026-12-25 12:27:40.307+01:00 [INFO ] Accepted 12 blocks ...a3186bb7e666c5f16e00521865c02efdc109734c810ae6268878894f1925b285 via submit block
+2026-12-25 12:27:41.391+01:00 [INFO ] Accepted 6 blocks ...5250f2e598bb640d1cae3eaab82eddaf7874f7584a43f15de3f7518c24c8e10a via submit block
+2026-12-25 12:27:42.419+01:00 [INFO ] Accepted 7 blocks ...5c2ebb0ef47b8a3a114e035f1b7e763c4e583cb1668346a624614fb727ad6a17 via submit block
+2026-12-25 12:27:43.532+01:00 [INFO ] Accepted 4 blocks ...674d22064f418e98bac05ae9d31e5215c84652ff6598797500084d6983d90921 via submit block
+2026-12-25 12:27:44.539+01:00 [INFO ] Accepted 10 blocks ...44c13fd51ccbc4b3f6f5f47f47dac3ac24d2fe23cf7353f278ba686bee923b4c via submit block
+2026-12-25 12:27:45.590+01:00 [INFO ] Accepted 11 blocks ...0128fbab8602a4a213935e340f323cefc21c18daba5e23f8b5fe78b0c6b0e63b via submit block
+2026-12-25 12:27:46.420+01:00 [INFO ] Processed 90 blocks and 90 headers in the last 10.00s (90 transactions; 90 UTXO-validated blocks; 1.00 parents; 1.00 mergeset; 1.00 TPB; mass: 0.0s/0.0c/0.0t; 1.0 lanes/mergeset)
+2026-12-25 12:27:46.608+01:00 [INFO ] Accepted 10 blocks ...9ecac2ca2989a577861fe62c0a3b4930b6545411c48b20d26de97f53f2a9c772 via submit block
+2026-12-25 12:27:47.614+01:00 [INFO ] Accepted 9 blocks ...dc9b12dad68215d5a22c31f3bf9404b269ad5fd8f37bbabbe242dfea70653037 via submit block
+2026-12-25 12:27:48.733+01:00 [INFO ] Accepted 20 blocks ...edae807f23c4c828e99062fb6bf693224684b9d12e23f733146c78622b56ac73 via submit block
+2026-12-25 12:27:49.796+01:00 [INFO ] Accepted 8 blocks ...b47203f1ab0acb881ad93553266219bf6e70af67750870252bda7a7289a5c734 via submit block
+2026-12-25 12:27:51.058+01:00 [INFO ] Accepted 11 blocks ...a6ba4221ed830e112b586619d243e5e3438f50b173945556d653f41c955fc7e7 via submit block
+2026-12-25 12:27:52.205+01:00 [INFO ] Accepted 7 blocks ...843cf7afd752fa3b55b28e8f82daa0272da99f276f705b53994be66aa74ccef4 via submit block
+2026-12-25 12:27:53.254+01:00 [INFO ] Accepted 13 blocks ...ecc9ac6145fe5ba229dae858e1b710dc41730218fddd7c2c11978c7ee2b0bf3e via submit block
+2026-12-25 12:27:54.272+01:00 [INFO ] Accepted 7 blocks ...da6f9c482d47bbeea20e96e26305c72e279a9587a303cc1f75faf5e627cbcf2d via submit block
+2026-12-25 12:27:55.476+01:00 [INFO ] Accepted 14 blocks ...d11bc1ffac0baca93bef284d36bd0d198ea43a7366c69bd0aeda2adbedd45190 via submit block
+2026-12-25 12:27:56.422+01:00 [INFO ] Processed 98 blocks and 98 headers in the last 10.00s (98 transactions; 98 UTXO-validated blocks; 1.00 parents; 1.00 mergeset; 1.00 TPB; mass: 0.0s/0.0c/0.0t; 1.0 lanes/mergeset)
+2026-12-25 12:27:56.500+01:00 [INFO ] Accepted 9 blocks ...6f192c69bfaa520057694718733afa77cd478265404956fcac9f16c3581e39a0 via submit block
+2026-12-25 12:27:57.517+01:00 [INFO ] Accepted 9 blocks ...428c7b9b9a57b400dcf6273650f5b7be5a15b037a0a7861bbdb747fff081bb7c via submit block
+2026-12-25 12:27:58.524+01:00 [INFO ] Accepted 9 blocks ...422f70e2750c8115162a366ece9da7c3d84d74209911434bccdc3556c024aadc via submit block
+2026-12-25 12:27:59.532+01:00 [INFO ] Accepted 14 blocks ...ab1aa90dc1e680624a60806cf4bfd2cb8b74c616c1233fe7a32089941449602e via submit block
+2026-12-25 12:28:00.556+01:00 [INFO ] Accepted 14 blocks ...6805ff9c1c1b75cf07dd9deaa86e7d0f3565fd38b05457230edccdafb12fd0e8 via submit block
+2026-12-25 12:28:01.777+01:00 [INFO ] Accepted 8 blocks ...fe82f62e9bd5622f21a89844af11baaf219f2a41fcace88594edc43c36c989a0 via submit block
+2026-12-25 12:28:02.786+01:00 [INFO ] Accepted 9 blocks ...8b3df7541b2b67197ba4fc4da4ff80e0aa16aec9cdf4578323d32141373be63a via submit block
+2026-12-25 12:28:03.825+01:00 [INFO ] Accepted 13 blocks ...3d6f0c6e04db778160621639e1f10bb13fbe9d5af2900b194905deaa271f0662 via submit block
+2026-12-25 12:28:04.859+01:00 [INFO ] Accepted 13 blocks ...68b903da3b5f521793ad42ffda85f4c20d544c8e3acfacc5854e5cbfe9057d02 via submit block
+2026-12-25 12:28:05.898+01:00 [INFO ] Accepted 9 blocks ...b68c544fb7aabf2af5eed815c48ff39920636b22a747925114a00cbad1d0055d via submit block
+2026-12-25 12:28:06.423+01:00 [INFO ] Processed 108 blocks and 108 headers in the last 10.00s (108 transactions; 108 UTXO-validated blocks; 1.00 parents; 1.00 mergeset; 1.00 TPB; mass: 0.0s/0.0c/0.0t; 1.0 lanes/mergeset)
+2026-12-25 12:28:06.925+01:00 [INFO ] Accepted 16 blocks ...61670eb0e030eedc33efbeef3711de418c654eb0c9d5dc46169772e9349ff1c1 via submit block
+2026-12-25 12:28:07.977+01:00 [INFO ] Accepted 6 blocks ...0b8a6030bb4f12679e8cd60be68998f72e350b163037854346ed8cf8a34e95af via submit block
+2026-12-25 12:28:08.981+01:00 [INFO ] Accepted 12 blocks ...3bc92e5e116902a484d3e11ac3b47962ec2204b6c6661a63a26a38153e33207a via submit block
+2026-12-25 12:28:09.995+01:00 [INFO ] Accepted 15 blocks ...1cfcb81b5eb43167481b3282cbd496c9b0b7e17f436939e8ca4beb00f5335fc1 via submit block
+2026-12-25 12:28:11.042+01:00 [INFO ] Accepted 7 blocks ...e6fc0d759bc118594757a5b81a0b0a72d8c0800e7b436bd49e2098fb950cb509 via submit block
+2026-12-25 12:28:12.127+01:00 [INFO ] Accepted 12 blocks ...62702bce2ac5210240a0490a1d6cfe37ef79fe2cfeba35997e1a0775f29e31e6 via submit block
+2026-12-25 12:28:13.234+01:00 [INFO ] Accepted 8 blocks ...53f4f94bdb71dc03d5cb1d21c0fa1fbceb23a9235e95b3bed191c36179f0ac58 via submit block
+2026-12-25 12:28:14.315+01:00 [INFO ] Accepted 12 blocks ...633c0f52cc6cefa545de5c37e565c51a758ae1c6a8a505a38ba6237173b91eb4 via submit block
+2026-12-25 12:28:15.421+01:00 [INFO ] Accepted 14 blocks ...be03a971aa6675b908d24f3319458639172c0247e6c0b8039b9e9e975557e26a via submit block
+2026-12-25 12:28:16.424+01:00 [INFO ] Processed 101 blocks and 101 headers in the last 10.00s (101 transactions; 101 UTXO-validated blocks; 1.00 parents; 1.00 mergeset; 1.00 TPB; mass: 0.0s/0.0c/0.0t; 1.0 lanes/mergeset)
+2026-12-25 12:28:16.513+01:00 [INFO ] Accepted 10 blocks ...57cba053f5ef95635e9a012f43b98e227fe3b6338cefd7f18fd333098c49c169 via submit block
+2026-12-25 12:28:17.516+01:00 [INFO ] Accepted 10 blocks ...b7f3958b4a77a62b349777113b8c4b71ff08efb0a138ed4ea1f085b5abe87a8f via submit block
+2026-12-25 12:28:18.519+01:00 [INFO ] Accepted 14 blocks ...0f4ba3c1754b2e2177b898c407bf911aaff302fea6b99617f695257cafe10003 via submit block
+2026-12-25 12:28:19.542+01:00 [INFO ] Accepted 10 blocks ...e2b6828fb48418486858d9075b614aef029be8cee6c810149ab56b9dc26f7749 via submit block
+2026-12-25 12:28:20.733+01:00 [INFO ] Accepted 12 blocks ...b0a1eea6dbd414aaecb4e0be9c7eee8c56124b8006c41cb3e3229231026a6211 via submit block
+2026-12-25 12:28:21.781+01:00 [INFO ] Accepted 15 blocks ...23e264b7f011ba684c1a43692338c52aee487dcd15957c87fc04e7d43b63f073 via submit block
+2026-12-25 12:28:22.799+01:00 [INFO ] Accepted 11 blocks ...a7cbf32a73c7fb9646b578bb4d92f3aa47c0cbfb61ef2687bd37c2798348b73d via submit block
+2026-12-25 12:28:23.847+01:00 [INFO ] Accepted 13 blocks ...0d9c0d78a9829edc941248d3534bc1ff5a8db9d68262a0b548f26a5b43b4fca9 via submit block
+2026-12-25 12:28:24.850+01:00 [INFO ] Accepted 12 blocks ...3e2be8bef72c48d8e592892522c6c1a59f089399ed95beffa70072abda769d8a via submit block
+2026-12-25 12:28:25.953+01:00 [INFO ] Accepted 12 blocks ...9e3d3ca2f47c4e8ccfd3278ed60a7100722c15211a3dee95c7f6d15fe07d0473 via submit block
+2026-12-25 12:28:26.425+01:00 [INFO ] Processed 114 blocks and 114 headers in the last 10.00s (114 transactions; 114 UTXO-validated blocks; 1.00 parents; 1.00 mergeset; 1.00 TPB; mass: 0.0s/0.0c/0.0t; 1.0 lanes/mergeset)
+2026-12-25 12:28:27.021+01:00 [INFO ] Accepted 10 blocks ...090b73f4e9f9db269b24a99e60fd7ed0fdae6f7225c2780577fd4b55e4e1eb25 via submit block
+2026-12-25 12:28:28.129+01:00 [INFO ] Accepted 9 blocks ...905b7304ea4307a43d5ccf5b14288fd902ad72ac84c6b5c5aed5f2f54a2fe7e3 via submit block
+2026-12-25 12:28:29.411+01:00 [INFO ] Accepted 9 blocks ...1c05adb5ac1ce7f5865c89ff47e8a90ed37d010a9d029b88943c445384cd0d84 via submit block
+2026-12-25 12:28:30.414+01:00 [INFO ] Accepted 11 blocks ...2dd2d1a3cb448f683d2e286d406672eb42fa765b034ca1a54a2a4e8ad1b770c1 via submit block
+2026-12-25 12:28:31.468+01:00 [INFO ] Accepted 8 blocks ...7a405f7f9001afd7abd6c0f3c9fd4874232fe672ddf013c7b866d4cb20ad183d via submit block
+2026-12-25 12:28:32.575+01:00 [INFO ] Accepted 9 blocks ...a38b6234689ec6f168a86221649895879997fb35d9042d63f58e50ba0c8bf5d9 via submit block
+2026-12-25 12:28:34.043+01:00 [INFO ] Accepted 5 blocks ...7642213c5cd54b6419ffd704068a98aa036f7e8ab8eab4cdb35485904883f5bd via submit block
+2026-12-25 12:28:35.145+01:00 [INFO ] Accepted 6 blocks ...bd095a70e53fee90fbf48031cc445163991bf2cf906ccd3a80b8924d24aaff20 via submit block
+2026-12-25 12:28:36.426+01:00 [INFO ] Processed 77 blocks and 77 headers in the last 10.00s (77 transactions; 77 UTXO-validated blocks; 1.00 parents; 1.00 mergeset; 1.00 TPB; mass: 0.0s/0.0c/0.0t; 1.0 lanes/mergeset)
+2026-12-25 12:28:36.487+01:00 [INFO ] Accepted 14 blocks ...a8c11aabcfbac79882053dbf8e295d60ceb9cdca2aa7415d577594a207c56903 via submit block
+2026-12-25 12:28:37.615+01:00 [INFO ] Accepted 15 blocks ...9870bfdc737bf8e46530300edc4afb786a9b76e94d5af66d354f31ae80599116 via submit block
+2026-12-25 12:28:38.642+01:00 [INFO ] Accepted 14 blocks ...5a60eb7093f9d438854e75183d3d8db69442a1e7faaf8e728d7b14a90725c3bd via submit block
+2026-12-25 12:28:39.708+01:00 [INFO ] Accepted 11 blocks ...7f428d2ca2bcb5b10e51069b9e24b66fd0268b33b584b07895e7f5dd69db809b via submit block
+2026-12-25 12:28:40.739+01:00 [INFO ] Accepted 8 blocks ...c8269abb1a5c2cd43c20398b8319e1a77147a22967c8094c6e2c20873582424d via submit block
+2026-12-25 12:28:41.851+01:00 [INFO ] Accepted 13 blocks ...df29cc410b3893c81412172c3cbf51cae3a576a419eb2bd43967100ea951b3e7 via submit block
+2026-12-25 12:28:43.013+01:00 [INFO ] Accepted 15 blocks ...b2d999582f397128687319cc6c495aedeedfd4ccca5b84329ee4f43063d5bb71 via submit block
+2026-12-25 12:28:44.153+01:00 [INFO ] Accepted 12 blocks ...881b8c295ecdee1a71b0ae7cd967d0f380d5683f3bdc44995bd151942a7d4286 via submit block
+2026-12-25 12:28:45.202+01:00 [INFO ] Accepted 12 blocks ...84032a76bdfd7cde7b245fb6dc3a0330a6326ab5e2c7c88b49283c814f4185b7 via submit block
+2026-12-25 12:28:46.282+01:00 [INFO ] Accepted 18 blocks ...670e3b2bd2750fecc7b2ffea3f1eb8127249c9b0869e8d5fd58dc203fb08d138 via submit block
+2026-12-25 12:28:46.427+01:00 [INFO ] Processed 122 blocks and 122 headers in the last 10.00s (122 transactions; 122 UTXO-validated blocks; 1.00 parents; 1.00 mergeset; 1.00 TPB; mass: 0.0s/0.0c/0.0t; 1.0 lanes/mergeset)
+2026-12-25 12:28:47.298+01:00 [INFO ] Accepted 10 blocks ...1f1d5f1e478ebdcf3fb2ba1c030178028d242f17c73ea4ed40e9c16b0129a83e via submit block
+2026-12-25 12:28:48.299+01:00 [INFO ] Accepted 7 blocks ...6e68c9eb951247e5c9f35c9fad8f3e81c0874a66b765e1456b8f0ed0463f016b via submit block
+2026-12-25 12:28:49.626+01:00 [INFO ] Accepted 9 blocks ...039157eaddadb367368b298c6ce450d2e311a54883380c61b28c905d4557a675 via submit block
+2026-12-25 12:28:50.665+01:00 [INFO ] Accepted 11 blocks ...995dd62ceb91b0f560be35b2438cd667e76b001cf1f047e23d42d996364594ca via submit block
+2026-12-25 12:28:51.681+01:00 [INFO ] Accepted 11 blocks ...dda5955bd8b2882d4d75773cf4689240e96e7b4084a521ef057fe971f3ce24f9 via submit block
+2026-12-25 12:28:52.767+01:00 [INFO ] Accepted 11 blocks ...ee767d795d3c195ff2d20df0cd97e76e23d8e1cbe742b36a4f8f5599dc18a948 via submit block
+2026-12-25 12:28:53.787+01:00 [INFO ] Accepted 12 blocks ...d3e0f632f144a15b5a71bd79ba189f8dafeae275676fe4518acbfec43badfa42 via submit block
+2026-12-25 12:28:54.874+01:00 [INFO ] Accepted 6 blocks ...e461fa55f8889e6c9f8ce540ceb76dd323d7014ed07ae3f5f0d40a3badbf4e0b via submit block
+2026-12-25 12:28:55.979+01:00 [INFO ] Accepted 13 blocks ...501b2156b5aa343f8252712020376be1c4c996006696d37d54f53e9107769b3e via submit block
+2026-12-25 12:28:56.428+01:00 [INFO ] Processed 88 blocks and 88 headers in the last 10.00s (88 transactions; 88 UTXO-validated blocks; 1.00 parents; 1.00 mergeset; 1.00 TPB; mass: 0.0s/0.0c/0.0t; 1.0 lanes/mergeset)
+2026-12-25 12:28:57.073+01:00 [INFO ] Accepted 8 blocks ...c824f9c26aa8fceaf417c3dece494ffe1b2ddfb19c0b88deabacf057b9673059 via submit block
+2026-12-25 12:28:58.389+01:00 [INFO ] Accepted 10 blocks ...2501c6c7ee7923771c03fe37766a278dbd603918d2566a340607d538531d3958 via submit block
+2026-12-25 12:28:59.676+01:00 [INFO ] Accepted 11 blocks ...38940e84f72e7635e72d45ce0dfa26384f3e1c7e5b3e22aeac48e2c655d98db6 via submit block
+2026-12-25 12:29:00.783+01:00 [INFO ] Accepted 5 blocks ...73c1f0fdcfed0ed46d9a5d47659ca2a0e724829f28dda9d326dc1f2182b09cfd via submit block
+2026-12-25 12:29:01.790+01:00 [INFO ] Accepted 8 blocks ...289b26129069018424a300e28a4bb217534ca064af733ccd74f1afb210700dea via submit block
+2026-12-25 12:29:02.808+01:00 [INFO ] Accepted 16 blocks ...c8a416fe49a42c3e0138e8600c69c74ff9dc399969f891c50758a6153c5aea50 via submit block
+2026-12-25 12:29:04.169+01:00 [INFO ] Accepted 8 blocks ...2e338a3401ba3ad5a0d225aae8af8f7abe243010c756d151398b6b6ce079593f via submit block
+2026-12-25 12:29:05.180+01:00 [INFO ] Accepted 9 blocks ...4368bdabe493f79ab162ff1f16c20ded6f2104ffa5df368e9ccc899a38a043d1 via submit block
+2026-12-25 12:29:06.396+01:00 [INFO ] Accepted 6 blocks ...8b10e0ea5b6fa3b809f8948ff98f4ad4ca305fbf040bede2ad38f6a55441d43a via submit block
+2026-12-25 12:29:06.428+01:00 [INFO ] Tx throughput stats: 2.50 u-tps, 100.00% e-tps (in: 0 via RPC, 0 via P2P, out: 25 via accepted blocks)
+2026-12-25 12:29:06.429+01:00 [INFO ] Processed 80 blocks and 80 headers in the last 10.00s (106 transactions; 79 UTXO-validated blocks; 1.00 parents; 1.00 mergeset; 1.32 TPB; mass: 598.3s/6480.2c/12092.5t; 1.3 lanes/mergeset)
+2026-12-25 12:29:07.615+01:00 [INFO ] Accepted 3 blocks ...b3e056e57ecff877b3f7904281535938e8ec1a0f0cf6e1c2f649ee77eabee2fc via submit block
+2026-12-25 12:29:09.074+01:00 [INFO ] Accepted 3 blocks ...63ba123cbe4a1c7ce40a120b3a14bc63ee13977f60d96f9f14de1dfce1681832 via submit block
+2026-12-25 12:29:10.371+01:00 [INFO ] Accepted 3 blocks ...ef579567405dd5b0239c00532e29a0bb0bc0757d74b81abc49fe9416c9f60a17 via submit block
+2026-12-25 12:29:11.562+01:00 [INFO ] Accepted 3 blocks ...00c0bd6d595a018111c4d5fbc9641660a497590474956267781ff77196955c4e via submit block
+2026-12-25 12:29:12.784+01:00 [INFO ] Accepted 3 blocks ...c5ec425c4e2694429ab2215944230d54b67d937db89c31a6f916a8d00bc4f74b via submit block
+2026-12-25 12:29:14.102+01:00 [INFO ] Accepted 3 blocks ...ecc537f584a9e5c696b1a77860ca5d09e6e65ceb3f58a856b72678c0e2df695d via submit block
+2026-12-25 12:29:15.540+01:00 [INFO ] Accepted 3 blocks ...106ee3e798f9b76529e0da847ec0f5eb24070bcffbe6baa4be9ada5605dda1f5 via submit block
+2026-12-25 12:29:16.429+01:00 [INFO ] Tx throughput stats: 2.30 u-tps, 100.00% e-tps (in: 0 via RPC, 0 via P2P, out: 23 via accepted blocks)
+2026-12-25 12:29:16.431+01:00 [INFO ] Processed 23 blocks and 23 headers in the last 10.00s (46 transactions; 23 UTXO-validated blocks; 1.00 parents; 1.00 mergeset; 2.00 TPB; mass: 47863.0s/281495.0c/856700.0t; 2.0 lanes/mergeset)
+2026-12-25 12:29:16.707+01:00 [INFO ] Accepted 3 blocks ...afa6634802796d8b079a2e176948202db584ecd9fe396295c75ddf0fa2a31739 via submit block
+2026-12-25 12:29:17.151+01:00 [INFO ] GRPC, end connection 6671bd7a-96c0-4d24-a41e-b8e1034958f9@127.0.0.1:40280 #1
+^SIGTERM - shutting down...
+2026-12-25 12:29:17.152+01:00 [INFO ] P2P Server stopped: 127.0.0.1:28111
+2026-12-25 12:29:17.153+01:00 [INFO ] WRPC Server stopped on: 127.0.0.1:28210
+2026-12-25 12:29:17.153+01:00 [INFO ] WRPC Server stopped on: 127.0.0.1:28310
+2026-12-25 12:29:17.153+01:00 [INFO ] GRPC Server stopped on: 127.0.0.1:28110
+2026-12-25 12:29:17.653+01:00 [INFO ] Accepted block 452fd75d4d3a98573f488fc6bbdb9e8afca1a6ad71b5b4a605d69f3eaaa055ea via submit block
+2026-12-25 12:29:17.662+01:00 [INFO ] Kaspad has stopped...

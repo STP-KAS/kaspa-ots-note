@@ -87,3 +87,9 @@ Record the exact PID of the node you started and stop only that PID (`kill <PID>
 
 - `pass17`: `OpWotsC` 54,368-case adversarial fuzz suite, `OpSigHash` 256-byte flag sweep, and live isolated TN14 amplification matrix (`OpSigHash`, `OpBlake3`, `OpSHA256`, `OpBlake3WithKey`, mixed PQ).
 - `pass18`: Live `ComputeBudget` off-by-1 & block-stuffing griefing test, invalid-sig mempool CPU flood, and mempool-vs-consensus asymmetry matrix.
+
+## Wave 8 subcommands & patch (Passes 19–20, `pq` HEAD `045eb46a`)
+
+- `pass19`: Sustained 25-block live TN14 burst of `OpSigHash_P2SH_SINGLE_4000B_70k` (unpatched `2.87 BPS` vs patched `100.62 BPS`) + single-block & 6-flag cycling verification.
+- `pass20`: Final live TN14 covenant & stack-memory CPU/RSS sweep (`OpCat`, `OpDup`, `OpTxOutputSpkSubstr`, `OpTxInputSpkSubstr`, `OpTxPayloadSubstr`).
+- [patches/opsighash-cache-and-pricing-045eb46a.patch](patches/opsighash-cache-and-pricing-045eb46a.patch): local 86-line proof-of-fix patch adding a 6-slot per-input `sighash_cache` and cache-miss Blake2b pricing to `OpSigHash` (not submitted upstream).

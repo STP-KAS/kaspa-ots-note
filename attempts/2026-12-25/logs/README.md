@@ -22,3 +22,6 @@ Copied unchanged from the study's log directory. Synthetic loopback tests only: 
 | `pass16-slhdsa-audit-2026-12-25.txt`, `pass16-slhdsa-fuzz.csv` | Pass 16 — RustCrypto `slh-dsa 0.2.0` 56,204-case adversarial audit |
 | `pass17-audit-2026-12-25.txt`, `pass17-wots-fuzz.csv`, `pass17-live-amp.csv`, `pass17-tn14-kaspad.log` | Pass 17 — `OpWotsC` 54,368-case fuzz + live `OpSigHash` 348.85 ms consensus DoS + hash/mixed matrix |
 | `pass18-mempool-2026-12-25.txt`, `pass18-mempool-dos.csv`, `pass18-asymmetry.csv`, `pass18-tn14-kaspad.log` | Pass 18 — `ComputeBudget` griefing, invalid-sig mempool flood & mempool-vs-consensus matrix |
+| `pass19-unpatched-2026-12-25.txt`, `pass19-unpatched.csv`, `pass19-unpatched-kaspad.log` | Pass 19 BEFORE — unpatched `045eb46a` 25-block `OpSigHash` burst (2.87 BPS, 347.39 ms p50, 0 disqualified) |
+| `pass19-patched-2026-12-25.txt`, `pass19-patched.csv`, `pass19-patched-kaspad.log` | Pass 19 AFTER — patched `OpSigHash` cache+pricing single-block, 6-flag cycle & 25-block burst (100.62 BPS, 9.69 ms p50, 0 disqualified) |
+| `pass20-sweep-2026-12-25.txt`, `pass20-cov-stack-sweep.csv`, `pass20-tn14-kaspad.log` | Pass 20 — final covenant & stack-memory CPU/RSS sweep on `045eb46a` (3.57–10.36 ms p50, 0 disqualified) |
