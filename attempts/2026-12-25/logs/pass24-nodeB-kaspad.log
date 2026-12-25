@@ -1,0 +1,28 @@
+2026-12-25 14:37:31.427+01:00 [INFO ] kaspad v2.3.0-2833a3d
+2026-12-25 14:37:31.427+01:00 [INFO ] Application directory: /workspace/ots-study/tmp/tn14-p24-b
+2026-12-25 14:37:31.427+01:00 [INFO ] Data directory: /workspace/ots-study/tmp/tn14-p24-b/kaspa-testnet-14/datadir
+2026-12-25 14:37:31.427+01:00 [INFO ] Logs directory: /workspace/ots-study/tmp/tn14-p24-b/kaspa-testnet-14/logs
+2026-12-25 14:37:31.427+01:00 [INFO ] Utxoindex Data directory /workspace/ots-study/tmp/tn14-p24-b/kaspa-testnet-14/datadir/utxoindex
+2026-12-25 14:37:31.455+01:00 [INFO ] Resyncing the utxoindex...
+2026-12-25 14:37:31.459+01:00 [INFO ] GRPC Server starting on: 127.0.0.1:28120
+2026-12-25 14:37:31.460+01:00 [INFO ] WRPC Server starting on: 127.0.0.1:28220
+2026-12-25 14:37:31.460+01:00 [INFO ] WRPC Server starting on: 127.0.0.1:28320
+2026-12-25 14:37:31.466+01:00 [INFO ] Registering p2p flows for peer 127.0.0.1:28111 for protocol version 12
+2026-12-25 14:37:31.466+01:00 [INFO ] P2P Connected to outgoing peer 127.0.0.1:28111 (outbound: 1)
+2026-12-25 14:37:31.469+01:00 [INFO ] IBD started with peer 127.0.0.1:28111
+2026-12-25 14:37:31.476+01:00 [INFO ] current sink is:e57e61e05713a0c6a91e09caf97d43659a3e8e422db73135f4be4d75f2f3a842
+2026-12-25 14:37:31.476+01:00 [INFO ] current pruning point is:e57e61e05713a0c6a91e09caf97d43659a3e8e422db73135f4be4d75f2f3a842
+2026-12-25 14:37:31.476+01:00 [INFO ] syncing ahead from current pruning point
+2026-12-25 14:37:31.684+01:00 [INFO ] GRPC, new incoming connection 8a65010f-eca0-435c-aa82-0ae0ecd519e1@127.0.0.1:42924 #1
+2026-12-25 14:37:31.718+01:00 [INFO ] IBD: Processed 1025 block headers (89%) last block timestamp: 2026-12-25 14:37:14.000:+0100
+2026-12-25 14:37:31.743+01:00 [INFO ] IBD: Processed 1148 block headers (100%)
+2026-12-25 14:37:31.764+01:00 [INFO ] IBD: Processed 99 blocks (8%) last block timestamp: 2026-12-25 14:35:41.000:+0100
+2026-12-25 14:37:31.831+01:00 [INFO ] IBD: Processed 693 blocks (60%) last block timestamp: 2026-12-25 14:36:40.000:+0100
+2026-12-25 14:37:31.897+01:00 [INFO ] IBD: Processed 1148 blocks (100%)
+2026-12-25 14:37:31.897+01:00 [INFO ] IBD with peer 127.0.0.1:28111 completed successfully
+2026-12-25 14:37:31.942+01:00 [INFO ] GRPC, end connection 8a65010f-eca0-435c-aa82-0ae0ecd519e1@127.0.0.1:42924 #1
+^SIGTERM - shutting down...
+2026-12-25 14:37:31.946+01:00 [INFO ] WRPC Server stopped on: 127.0.0.1:28220
+2026-12-25 14:37:31.946+01:00 [INFO ] WRPC Server stopped on: 127.0.0.1:28320
+2026-12-25 14:37:31.946+01:00 [INFO ] GRPC Server stopped on: 127.0.0.1:28120
+2026-12-25 14:37:32.459+01:00 [INFO ] Kaspad has stopped...

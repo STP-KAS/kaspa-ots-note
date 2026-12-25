@@ -1,0 +1,546 @@
+2026-12-25 14:40:45.375+01:00 [INFO ] kaspad v2.3.0-2833a3d
+2026-12-25 14:40:45.375+01:00 [INFO ] Application directory: /workspace/ots-study/tmp/tn14-p25-b
+2026-12-25 14:40:45.375+01:00 [INFO ] Data directory: /workspace/ots-study/tmp/tn14-p25-b/kaspa-testnet-14/datadir
+2026-12-25 14:40:45.375+01:00 [INFO ] Logs directory: /workspace/ots-study/tmp/tn14-p25-b/kaspa-testnet-14/logs
+2026-12-25 14:40:45.375+01:00 [INFO ] Utxoindex Data directory /workspace/ots-study/tmp/tn14-p25-b/kaspa-testnet-14/datadir/utxoindex
+2026-12-25 14:40:45.399+01:00 [INFO ] Resyncing the utxoindex...
+2026-12-25 14:40:45.400+01:00 [INFO ] GRPC Server starting on: 127.0.0.1:28120
+2026-12-25 14:40:45.400+01:00 [INFO ] WRPC Server starting on: 127.0.0.1:28220
+2026-12-25 14:40:45.400+01:00 [INFO ] WRPC Server starting on: 127.0.0.1:28320
+2026-12-25 14:40:45.402+01:00 [INFO ] Registering p2p flows for peer 127.0.0.1:28111 for protocol version 12
+2026-12-25 14:40:45.402+01:00 [INFO ] P2P Connected to outgoing peer 127.0.0.1:28111 (outbound: 1)
+2026-12-25 14:40:45.404+01:00 [INFO ] IBD started with peer 127.0.0.1:28111
+2026-12-25 14:40:45.409+01:00 [INFO ] Starting IBD with headers proof with peer 127.0.0.1:28111
+2026-12-25 14:40:45.413+01:00 [INFO ] Received pruning point proof chunk #1: level 250
+2026-12-25 14:40:45.413+01:00 [INFO ] Received pruning point proof chunk #2: level 249
+2026-12-25 14:40:45.413+01:00 [INFO ] Received pruning point proof chunk #3: level 248
+2026-12-25 14:40:45.413+01:00 [INFO ] Received pruning point proof chunk #4: level 247
+2026-12-25 14:40:45.413+01:00 [INFO ] Received pruning point proof chunk #5: level 246
+2026-12-25 14:40:45.413+01:00 [INFO ] Received pruning point proof chunk #6: level 245
+2026-12-25 14:40:45.413+01:00 [INFO ] Received pruning point proof chunk #7: level 244
+2026-12-25 14:40:45.413+01:00 [INFO ] Received pruning point proof chunk #8: level 243
+2026-12-25 14:40:45.413+01:00 [INFO ] Received pruning point proof chunk #9: level 242
+2026-12-25 14:40:45.413+01:00 [INFO ] Received pruning point proof chunk #10: level 241
+2026-12-25 14:40:45.413+01:00 [INFO ] Received pruning point proof chunk #11: level 240
+2026-12-25 14:40:45.413+01:00 [INFO ] Received pruning point proof chunk #12: level 239
+2026-12-25 14:40:45.413+01:00 [INFO ] Received pruning point proof chunk #13: level 238
+2026-12-25 14:40:45.413+01:00 [INFO ] Received pruning point proof chunk #14: level 237
+2026-12-25 14:40:45.413+01:00 [INFO ] Received pruning point proof chunk #15: level 236
+2026-12-25 14:40:45.413+01:00 [INFO ] Received pruning point proof chunk #16: level 235
+2026-12-25 14:40:45.413+01:00 [INFO ] Received pruning point proof chunk #17: level 234
+2026-12-25 14:40:45.413+01:00 [INFO ] Received pruning point proof chunk #18: level 233
+2026-12-25 14:40:45.413+01:00 [INFO ] Received pruning point proof chunk #19: level 232
+2026-12-25 14:40:45.413+01:00 [INFO ] Received pruning point proof chunk #20: level 231
+2026-12-25 14:40:45.413+01:00 [INFO ] Received pruning point proof chunk #21: level 230
+2026-12-25 14:40:45.413+01:00 [INFO ] Received pruning point proof chunk #22: level 229
+2026-12-25 14:40:45.413+01:00 [INFO ] Received pruning point proof chunk #23: level 228
+2026-12-25 14:40:45.413+01:00 [INFO ] Received pruning point proof chunk #24: level 227
+2026-12-25 14:40:45.413+01:00 [INFO ] Received pruning point proof chunk #25: level 226
+2026-12-25 14:40:45.413+01:00 [INFO ] Received pruning point proof chunk #26: level 225
+2026-12-25 14:40:45.413+01:00 [INFO ] Received pruning point proof chunk #27: level 224
+2026-12-25 14:40:45.413+01:00 [INFO ] Received pruning point proof chunk #28: level 223
+2026-12-25 14:40:45.413+01:00 [INFO ] Received pruning point proof chunk #29: level 222
+2026-12-25 14:40:45.413+01:00 [INFO ] Received pruning point proof chunk #30: level 221
+2026-12-25 14:40:45.413+01:00 [INFO ] Received pruning point proof chunk #31: level 220
+2026-12-25 14:40:45.413+01:00 [INFO ] Received pruning point proof chunk #32: level 219
+2026-12-25 14:40:45.413+01:00 [INFO ] Received pruning point proof chunk #33: level 218
+2026-12-25 14:40:45.413+01:00 [INFO ] Received pruning point proof chunk #34: level 217
+2026-12-25 14:40:45.413+01:00 [INFO ] Received pruning point proof chunk #35: level 216
+2026-12-25 14:40:45.413+01:00 [INFO ] Received pruning point proof chunk #36: level 215
+2026-12-25 14:40:45.413+01:00 [INFO ] Received pruning point proof chunk #37: level 214
+2026-12-25 14:40:45.413+01:00 [INFO ] Received pruning point proof chunk #38: level 213
+2026-12-25 14:40:45.413+01:00 [INFO ] Received pruning point proof chunk #39: level 212
+2026-12-25 14:40:45.413+01:00 [INFO ] Received pruning point proof chunk #40: level 211
+2026-12-25 14:40:45.413+01:00 [INFO ] Received pruning point proof chunk #41: level 210
+2026-12-25 14:40:45.413+01:00 [INFO ] Received pruning point proof chunk #42: level 209
+2026-12-25 14:40:45.413+01:00 [INFO ] Received pruning point proof chunk #43: level 208
+2026-12-25 14:40:45.413+01:00 [INFO ] Received pruning point proof chunk #44: level 207
+2026-12-25 14:40:45.413+01:00 [INFO ] Received pruning point proof chunk #45: level 206
+2026-12-25 14:40:45.413+01:00 [INFO ] Received pruning point proof chunk #46: level 205
+2026-12-25 14:40:45.413+01:00 [INFO ] Received pruning point proof chunk #47: level 204
+2026-12-25 14:40:45.413+01:00 [INFO ] Received pruning point proof chunk #48: level 203
+2026-12-25 14:40:45.413+01:00 [INFO ] Received pruning point proof chunk #49: level 202
+2026-12-25 14:40:45.413+01:00 [INFO ] Received pruning point proof chunk #50: level 201
+2026-12-25 14:40:45.413+01:00 [INFO ] Received pruning point proof chunk #51: level 200
+2026-12-25 14:40:45.413+01:00 [INFO ] Received pruning point proof chunk #52: level 199
+2026-12-25 14:40:45.413+01:00 [INFO ] Received pruning point proof chunk #53: level 198
+2026-12-25 14:40:45.413+01:00 [INFO ] Received pruning point proof chunk #54: level 197
+2026-12-25 14:40:45.413+01:00 [INFO ] Received pruning point proof chunk #55: level 196
+2026-12-25 14:40:45.413+01:00 [INFO ] Received pruning point proof chunk #56: level 195
+2026-12-25 14:40:45.413+01:00 [INFO ] Received pruning point proof chunk #57: level 194
+2026-12-25 14:40:45.413+01:00 [INFO ] Received pruning point proof chunk #58: level 193
+2026-12-25 14:40:45.413+01:00 [INFO ] Received pruning point proof chunk #59: level 192
+2026-12-25 14:40:45.414+01:00 [INFO ] Received pruning point proof chunk #60: level 191
+2026-12-25 14:40:45.414+01:00 [INFO ] Received pruning point proof chunk #61: level 190
+2026-12-25 14:40:45.414+01:00 [INFO ] Received pruning point proof chunk #62: level 189
+2026-12-25 14:40:45.414+01:00 [INFO ] Received pruning point proof chunk #63: level 188
+2026-12-25 14:40:45.414+01:00 [INFO ] Received pruning point proof chunk #64: level 187
+2026-12-25 14:40:45.414+01:00 [INFO ] Received pruning point proof chunk #65: level 186
+2026-12-25 14:40:45.414+01:00 [INFO ] Received pruning point proof chunk #66: level 185
+2026-12-25 14:40:45.414+01:00 [INFO ] Received pruning point proof chunk #67: level 184
+2026-12-25 14:40:45.414+01:00 [INFO ] Received pruning point proof chunk #68: level 183
+2026-12-25 14:40:45.414+01:00 [INFO ] Received pruning point proof chunk #69: level 182
+2026-12-25 14:40:45.414+01:00 [INFO ] Received pruning point proof chunk #70: level 181
+2026-12-25 14:40:45.414+01:00 [INFO ] Received pruning point proof chunk #71: level 180
+2026-12-25 14:40:45.414+01:00 [INFO ] Received pruning point proof chunk #72: level 179
+2026-12-25 14:40:45.414+01:00 [INFO ] Received pruning point proof chunk #73: level 178
+2026-12-25 14:40:45.414+01:00 [INFO ] Received pruning point proof chunk #74: level 177
+2026-12-25 14:40:45.414+01:00 [INFO ] Received pruning point proof chunk #75: level 176
+2026-12-25 14:40:45.414+01:00 [INFO ] Received pruning point proof chunk #76: level 175
+2026-12-25 14:40:45.414+01:00 [INFO ] Received pruning point proof chunk #77: level 174
+2026-12-25 14:40:45.414+01:00 [INFO ] Received pruning point proof chunk #78: level 173
+2026-12-25 14:40:45.414+01:00 [INFO ] Received pruning point proof chunk #79: level 172
+2026-12-25 14:40:45.414+01:00 [INFO ] Received pruning point proof chunk #80: level 171
+2026-12-25 14:40:45.414+01:00 [INFO ] Received pruning point proof chunk #81: level 170
+2026-12-25 14:40:45.414+01:00 [INFO ] Received pruning point proof chunk #82: level 169
+2026-12-25 14:40:45.414+01:00 [INFO ] Received pruning point proof chunk #83: level 168
+2026-12-25 14:40:45.414+01:00 [INFO ] Received pruning point proof chunk #84: level 167
+2026-12-25 14:40:45.414+01:00 [INFO ] Received pruning point proof chunk #85: level 166
+2026-12-25 14:40:45.414+01:00 [INFO ] Received pruning point proof chunk #86: level 165
+2026-12-25 14:40:45.414+01:00 [INFO ] Received pruning point proof chunk #87: level 164
+2026-12-25 14:40:45.414+01:00 [INFO ] Received pruning point proof chunk #88: level 163
+2026-12-25 14:40:45.414+01:00 [INFO ] Received pruning point proof chunk #89: level 162
+2026-12-25 14:40:45.414+01:00 [INFO ] Received pruning point proof chunk #90: level 161
+2026-12-25 14:40:45.414+01:00 [INFO ] Received pruning point proof chunk #91: level 160
+2026-12-25 14:40:45.414+01:00 [INFO ] Received pruning point proof chunk #92: level 159
+2026-12-25 14:40:45.414+01:00 [INFO ] Received pruning point proof chunk #93: level 158
+2026-12-25 14:40:45.414+01:00 [INFO ] Received pruning point proof chunk #94: level 157
+2026-12-25 14:40:45.414+01:00 [INFO ] Received pruning point proof chunk #95: level 156
+2026-12-25 14:40:45.414+01:00 [INFO ] Received pruning point proof chunk #96: level 155
+2026-12-25 14:40:45.414+01:00 [INFO ] Received pruning point proof chunk #97: level 154
+2026-12-25 14:40:45.414+01:00 [INFO ] Received pruning point proof chunk #98: level 153
+2026-12-25 14:40:45.414+01:00 [INFO ] Received pruning point proof chunk #99: level 152
+2026-12-25 14:40:45.414+01:00 [INFO ] Received pruning point proof chunk #100: level 151
+2026-12-25 14:40:45.414+01:00 [INFO ] Received pruning point proof chunk #101: level 150
+2026-12-25 14:40:45.414+01:00 [INFO ] Received pruning point proof chunk #102: level 149
+2026-12-25 14:40:45.414+01:00 [INFO ] Received pruning point proof chunk #103: level 148
+2026-12-25 14:40:45.414+01:00 [INFO ] Received pruning point proof chunk #104: level 147
+2026-12-25 14:40:45.414+01:00 [INFO ] Received pruning point proof chunk #105: level 146
+2026-12-25 14:40:45.414+01:00 [INFO ] Received pruning point proof chunk #106: level 145
+2026-12-25 14:40:45.414+01:00 [INFO ] Received pruning point proof chunk #107: level 144
+2026-12-25 14:40:45.414+01:00 [INFO ] Received pruning point proof chunk #108: level 143
+2026-12-25 14:40:45.414+01:00 [INFO ] Received pruning point proof chunk #109: level 142
+2026-12-25 14:40:45.414+01:00 [INFO ] Received pruning point proof chunk #110: level 141
+2026-12-25 14:40:45.414+01:00 [INFO ] Received pruning point proof chunk #111: level 140
+2026-12-25 14:40:45.414+01:00 [INFO ] Received pruning point proof chunk #112: level 139
+2026-12-25 14:40:45.414+01:00 [INFO ] Received pruning point proof chunk #113: level 138
+2026-12-25 14:40:45.414+01:00 [INFO ] Received pruning point proof chunk #114: level 137
+2026-12-25 14:40:45.414+01:00 [INFO ] Received pruning point proof chunk #115: level 136
+2026-12-25 14:40:45.414+01:00 [INFO ] Received pruning point proof chunk #116: level 135
+2026-12-25 14:40:45.414+01:00 [INFO ] Received pruning point proof chunk #117: level 134
+2026-12-25 14:40:45.414+01:00 [INFO ] Received pruning point proof chunk #118: level 133
+2026-12-25 14:40:45.414+01:00 [INFO ] Received pruning point proof chunk #119: level 132
+2026-12-25 14:40:45.414+01:00 [INFO ] Received pruning point proof chunk #120: level 131
+2026-12-25 14:40:45.414+01:00 [INFO ] Received pruning point proof chunk #121: level 130
+2026-12-25 14:40:45.414+01:00 [INFO ] Received pruning point proof chunk #122: level 129
+2026-12-25 14:40:45.414+01:00 [INFO ] Received pruning point proof chunk #123: level 128
+2026-12-25 14:40:45.414+01:00 [INFO ] Received pruning point proof chunk #124: level 127
+2026-12-25 14:40:45.414+01:00 [INFO ] Received pruning point proof chunk #125: level 126
+2026-12-25 14:40:45.414+01:00 [INFO ] Received pruning point proof chunk #126: level 125
+2026-12-25 14:40:45.414+01:00 [INFO ] Received pruning point proof chunk #127: level 124
+2026-12-25 14:40:45.420+01:00 [INFO ] Received pruning point proof chunk #128: level 123
+2026-12-25 14:40:45.420+01:00 [INFO ] Received pruning point proof chunk #129: level 122
+2026-12-25 14:40:45.420+01:00 [INFO ] Received pruning point proof chunk #130: level 121
+2026-12-25 14:40:45.420+01:00 [INFO ] Received pruning point proof chunk #131: level 120
+2026-12-25 14:40:45.420+01:00 [INFO ] Received pruning point proof chunk #132: level 119
+2026-12-25 14:40:45.420+01:00 [INFO ] Received pruning point proof chunk #133: level 118
+2026-12-25 14:40:45.420+01:00 [INFO ] Received pruning point proof chunk #134: level 117
+2026-12-25 14:40:45.420+01:00 [INFO ] Received pruning point proof chunk #135: level 116
+2026-12-25 14:40:45.420+01:00 [INFO ] Received pruning point proof chunk #136: level 115
+2026-12-25 14:40:45.420+01:00 [INFO ] Received pruning point proof chunk #137: level 114
+2026-12-25 14:40:45.420+01:00 [INFO ] Received pruning point proof chunk #138: level 113
+2026-12-25 14:40:45.420+01:00 [INFO ] Received pruning point proof chunk #139: level 112
+2026-12-25 14:40:45.420+01:00 [INFO ] Received pruning point proof chunk #140: level 111
+2026-12-25 14:40:45.420+01:00 [INFO ] Received pruning point proof chunk #141: level 110
+2026-12-25 14:40:45.420+01:00 [INFO ] Received pruning point proof chunk #142: level 109
+2026-12-25 14:40:45.420+01:00 [INFO ] Received pruning point proof chunk #143: level 108
+2026-12-25 14:40:45.420+01:00 [INFO ] Received pruning point proof chunk #144: level 107
+2026-12-25 14:40:45.420+01:00 [INFO ] Received pruning point proof chunk #145: level 106
+2026-12-25 14:40:45.420+01:00 [INFO ] Received pruning point proof chunk #146: level 105
+2026-12-25 14:40:45.420+01:00 [INFO ] Received pruning point proof chunk #147: level 104
+2026-12-25 14:40:45.420+01:00 [INFO ] Received pruning point proof chunk #148: level 103
+2026-12-25 14:40:45.420+01:00 [INFO ] Received pruning point proof chunk #149: level 102
+2026-12-25 14:40:45.420+01:00 [INFO ] Received pruning point proof chunk #150: level 101
+2026-12-25 14:40:45.420+01:00 [INFO ] Received pruning point proof chunk #151: level 100
+2026-12-25 14:40:45.420+01:00 [INFO ] Received pruning point proof chunk #152: level 99
+2026-12-25 14:40:45.420+01:00 [INFO ] Received pruning point proof chunk #153: level 98
+2026-12-25 14:40:45.420+01:00 [INFO ] Received pruning point proof chunk #154: level 97
+2026-12-25 14:40:45.420+01:00 [INFO ] Received pruning point proof chunk #155: level 96
+2026-12-25 14:40:45.420+01:00 [INFO ] Received pruning point proof chunk #156: level 95
+2026-12-25 14:40:45.420+01:00 [INFO ] Received pruning point proof chunk #157: level 94
+2026-12-25 14:40:45.420+01:00 [INFO ] Received pruning point proof chunk #158: level 93
+2026-12-25 14:40:45.420+01:00 [INFO ] Received pruning point proof chunk #159: level 92
+2026-12-25 14:40:45.420+01:00 [INFO ] Received pruning point proof chunk #160: level 91
+2026-12-25 14:40:45.420+01:00 [INFO ] Received pruning point proof chunk #161: level 90
+2026-12-25 14:40:45.421+01:00 [INFO ] Received pruning point proof chunk #162: level 89
+2026-12-25 14:40:45.421+01:00 [INFO ] Received pruning point proof chunk #163: level 88
+2026-12-25 14:40:45.421+01:00 [INFO ] Received pruning point proof chunk #164: level 87
+2026-12-25 14:40:45.421+01:00 [INFO ] Received pruning point proof chunk #165: level 86
+2026-12-25 14:40:45.421+01:00 [INFO ] Received pruning point proof chunk #166: level 85
+2026-12-25 14:40:45.421+01:00 [INFO ] Received pruning point proof chunk #167: level 84
+2026-12-25 14:40:45.421+01:00 [INFO ] Received pruning point proof chunk #168: level 83
+2026-12-25 14:40:45.421+01:00 [INFO ] Received pruning point proof chunk #169: level 82
+2026-12-25 14:40:45.421+01:00 [INFO ] Received pruning point proof chunk #170: level 81
+2026-12-25 14:40:45.421+01:00 [INFO ] Received pruning point proof chunk #171: level 80
+2026-12-25 14:40:45.421+01:00 [INFO ] Received pruning point proof chunk #172: level 79
+2026-12-25 14:40:45.421+01:00 [INFO ] Received pruning point proof chunk #173: level 78
+2026-12-25 14:40:45.421+01:00 [INFO ] Received pruning point proof chunk #174: level 77
+2026-12-25 14:40:45.421+01:00 [INFO ] Received pruning point proof chunk #175: level 76
+2026-12-25 14:40:45.421+01:00 [INFO ] Received pruning point proof chunk #176: level 75
+2026-12-25 14:40:45.421+01:00 [INFO ] Received pruning point proof chunk #177: level 74
+2026-12-25 14:40:45.421+01:00 [INFO ] Received pruning point proof chunk #178: level 73
+2026-12-25 14:40:45.421+01:00 [INFO ] Received pruning point proof chunk #179: level 72
+2026-12-25 14:40:45.421+01:00 [INFO ] Received pruning point proof chunk #180: level 71
+2026-12-25 14:40:45.421+01:00 [INFO ] Received pruning point proof chunk #181: level 70
+2026-12-25 14:40:45.421+01:00 [INFO ] Received pruning point proof chunk #182: level 69
+2026-12-25 14:40:45.421+01:00 [INFO ] Received pruning point proof chunk #183: level 68
+2026-12-25 14:40:45.421+01:00 [INFO ] Received pruning point proof chunk #184: level 67
+2026-12-25 14:40:45.421+01:00 [INFO ] Received pruning point proof chunk #185: level 66
+2026-12-25 14:40:45.421+01:00 [INFO ] Received pruning point proof chunk #186: level 65
+2026-12-25 14:40:45.421+01:00 [INFO ] Received pruning point proof chunk #187: level 64
+2026-12-25 14:40:45.421+01:00 [INFO ] Received pruning point proof chunk #188: level 63
+2026-12-25 14:40:45.421+01:00 [INFO ] Received pruning point proof chunk #189: level 62
+2026-12-25 14:40:45.421+01:00 [INFO ] Received pruning point proof chunk #190: level 61
+2026-12-25 14:40:45.421+01:00 [INFO ] Received pruning point proof chunk #191: level 60
+2026-12-25 14:40:45.421+01:00 [INFO ] Received pruning point proof chunk #192: level 59
+2026-12-25 14:40:45.421+01:00 [INFO ] Received pruning point proof chunk #193: level 58
+2026-12-25 14:40:45.421+01:00 [INFO ] Received pruning point proof chunk #194: level 57
+2026-12-25 14:40:45.421+01:00 [INFO ] Received pruning point proof chunk #195: level 56
+2026-12-25 14:40:45.421+01:00 [INFO ] Received pruning point proof chunk #196: level 55
+2026-12-25 14:40:45.421+01:00 [INFO ] Received pruning point proof chunk #197: level 54
+2026-12-25 14:40:45.421+01:00 [INFO ] Received pruning point proof chunk #198: level 53
+2026-12-25 14:40:45.421+01:00 [INFO ] Received pruning point proof chunk #199: level 52
+2026-12-25 14:40:45.421+01:00 [INFO ] Received pruning point proof chunk #200: level 51
+2026-12-25 14:40:45.421+01:00 [INFO ] Received pruning point proof chunk #201: level 50
+2026-12-25 14:40:45.421+01:00 [INFO ] Received pruning point proof chunk #202: level 49
+2026-12-25 14:40:45.421+01:00 [INFO ] Received pruning point proof chunk #203: level 48
+2026-12-25 14:40:45.421+01:00 [INFO ] Received pruning point proof chunk #204: level 47
+2026-12-25 14:40:45.421+01:00 [INFO ] Received pruning point proof chunk #205: level 46
+2026-12-25 14:40:45.421+01:00 [INFO ] Received pruning point proof chunk #206: level 45
+2026-12-25 14:40:45.421+01:00 [INFO ] Received pruning point proof chunk #207: level 44
+2026-12-25 14:40:45.421+01:00 [INFO ] Received pruning point proof chunk #208: level 43
+2026-12-25 14:40:45.421+01:00 [INFO ] Received pruning point proof chunk #209: level 42
+2026-12-25 14:40:45.421+01:00 [INFO ] Received pruning point proof chunk #210: level 41
+2026-12-25 14:40:45.421+01:00 [INFO ] Received pruning point proof chunk #211: level 40
+2026-12-25 14:40:45.421+01:00 [INFO ] Received pruning point proof chunk #212: level 39
+2026-12-25 14:40:45.421+01:00 [INFO ] Received pruning point proof chunk #213: level 38
+2026-12-25 14:40:45.421+01:00 [INFO ] Received pruning point proof chunk #214: level 37
+2026-12-25 14:40:45.421+01:00 [INFO ] Received pruning point proof chunk #215: level 36
+2026-12-25 14:40:45.421+01:00 [INFO ] Received pruning point proof chunk #216: level 35
+2026-12-25 14:40:45.421+01:00 [INFO ] Received pruning point proof chunk #217: level 34
+2026-12-25 14:40:45.421+01:00 [INFO ] Received pruning point proof chunk #218: level 33
+2026-12-25 14:40:45.421+01:00 [INFO ] Received pruning point proof chunk #219: level 32
+2026-12-25 14:40:45.421+01:00 [INFO ] Received pruning point proof chunk #220: level 31
+2026-12-25 14:40:45.421+01:00 [INFO ] Received pruning point proof chunk #221: level 30
+2026-12-25 14:40:45.421+01:00 [INFO ] Received pruning point proof chunk #222: level 29
+2026-12-25 14:40:45.421+01:00 [INFO ] Received pruning point proof chunk #223: level 28
+2026-12-25 14:40:45.421+01:00 [INFO ] Received pruning point proof chunk #224: level 27
+2026-12-25 14:40:45.421+01:00 [INFO ] Received pruning point proof chunk #225: level 26
+2026-12-25 14:40:45.421+01:00 [INFO ] Received pruning point proof chunk #226: level 25
+2026-12-25 14:40:45.421+01:00 [INFO ] Received pruning point proof chunk #227: level 24
+2026-12-25 14:40:45.421+01:00 [INFO ] Received pruning point proof chunk #228: level 23
+2026-12-25 14:40:45.421+01:00 [INFO ] Received pruning point proof chunk #229: level 22
+2026-12-25 14:40:45.421+01:00 [INFO ] Received pruning point proof chunk #230: level 21
+2026-12-25 14:40:45.421+01:00 [INFO ] Received pruning point proof chunk #231: level 20
+2026-12-25 14:40:45.421+01:00 [INFO ] Received pruning point proof chunk #232: level 19
+2026-12-25 14:40:45.421+01:00 [INFO ] Received pruning point proof chunk #233: level 18
+2026-12-25 14:40:45.421+01:00 [INFO ] Received pruning point proof chunk #234: level 17
+2026-12-25 14:40:45.421+01:00 [INFO ] Received pruning point proof chunk #235: level 16
+2026-12-25 14:40:45.421+01:00 [INFO ] Received pruning point proof chunk #236: level 15
+2026-12-25 14:40:45.421+01:00 [INFO ] Received pruning point proof chunk #237: level 14
+2026-12-25 14:40:45.421+01:00 [INFO ] Received pruning point proof chunk #238: level 13
+2026-12-25 14:40:45.421+01:00 [INFO ] Received pruning point proof chunk #239: level 12
+2026-12-25 14:40:45.421+01:00 [INFO ] Received pruning point proof chunk #240: level 11
+2026-12-25 14:40:45.421+01:00 [INFO ] Received pruning point proof chunk #241: level 10
+2026-12-25 14:40:45.421+01:00 [INFO ] Received pruning point proof chunk #242: level 9
+2026-12-25 14:40:45.421+01:00 [INFO ] Received pruning point proof chunk #243: level 8
+2026-12-25 14:40:45.421+01:00 [INFO ] Received pruning point proof chunk #244: level 7
+2026-12-25 14:40:45.422+01:00 [INFO ] Received pruning point proof chunk #245: level 6
+2026-12-25 14:40:45.422+01:00 [INFO ] Received pruning point proof chunk #246: level 5
+2026-12-25 14:40:45.422+01:00 [INFO ] Received pruning point proof chunk #247: level 4
+2026-12-25 14:40:45.422+01:00 [INFO ] Received pruning point proof chunk #248: level 3
+2026-12-25 14:40:45.422+01:00 [INFO ] Received pruning point proof chunk #249: level 2
+2026-12-25 14:40:45.422+01:00 [INFO ] Received pruning point proof chunk #250: level 1
+2026-12-25 14:40:45.422+01:00 [INFO ] Received pruning point proof chunk #251: level 0
+2026-12-25 14:40:45.422+01:00 [INFO ] Received headers proof with overall 756 headers (90 unique)
+2026-12-25 14:40:45.430+01:00 [INFO ] Validating level 250 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.430+01:00 [INFO ] Validating level 249 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.430+01:00 [INFO ] Validating level 248 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.430+01:00 [INFO ] Validating level 247 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.430+01:00 [INFO ] Validating level 246 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.430+01:00 [INFO ] Validating level 245 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.430+01:00 [INFO ] Validating level 244 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.430+01:00 [INFO ] Validating level 243 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.430+01:00 [INFO ] Validating level 242 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.430+01:00 [INFO ] Validating level 241 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.430+01:00 [INFO ] Validating level 240 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.430+01:00 [INFO ] Validating level 239 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.430+01:00 [INFO ] Validating level 238 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.430+01:00 [INFO ] Validating level 237 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.430+01:00 [INFO ] Validating level 236 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.430+01:00 [INFO ] Validating level 235 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.430+01:00 [INFO ] Validating level 234 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.430+01:00 [INFO ] Validating level 233 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.431+01:00 [INFO ] Validating level 232 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.431+01:00 [INFO ] Validating level 231 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.431+01:00 [INFO ] Validating level 230 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.431+01:00 [INFO ] Validating level 229 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.431+01:00 [INFO ] Validating level 228 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.431+01:00 [INFO ] Validating level 227 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.431+01:00 [INFO ] Validating level 226 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.431+01:00 [INFO ] Validating level 225 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.431+01:00 [INFO ] Validating level 224 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.431+01:00 [INFO ] Validating level 223 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.431+01:00 [INFO ] Validating level 222 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.431+01:00 [INFO ] Validating level 221 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.431+01:00 [INFO ] Validating level 220 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.431+01:00 [INFO ] Validating level 219 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.431+01:00 [INFO ] Validating level 218 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.431+01:00 [INFO ] Validating level 217 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.431+01:00 [INFO ] Validating level 216 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.431+01:00 [INFO ] Validating level 215 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.431+01:00 [INFO ] Validating level 214 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.431+01:00 [INFO ] Validating level 213 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.431+01:00 [INFO ] Validating level 212 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.431+01:00 [INFO ] Validating level 211 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.431+01:00 [INFO ] Validating level 210 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.431+01:00 [INFO ] Validating level 209 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.431+01:00 [INFO ] Validating level 208 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.431+01:00 [INFO ] Validating level 207 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.431+01:00 [INFO ] Validating level 206 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.431+01:00 [INFO ] Validating level 205 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.431+01:00 [INFO ] Validating level 204 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.431+01:00 [INFO ] Validating level 203 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.431+01:00 [INFO ] Validating level 202 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.431+01:00 [INFO ] Validating level 201 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.431+01:00 [INFO ] Validating level 200 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.431+01:00 [INFO ] Validating level 199 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.431+01:00 [INFO ] Validating level 198 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.431+01:00 [INFO ] Validating level 197 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.431+01:00 [INFO ] Validating level 196 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.431+01:00 [INFO ] Validating level 195 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.431+01:00 [INFO ] Validating level 194 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.431+01:00 [INFO ] Validating level 193 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.431+01:00 [INFO ] Validating level 192 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.431+01:00 [INFO ] Validating level 191 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.431+01:00 [INFO ] Validating level 190 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.431+01:00 [INFO ] Validating level 189 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.431+01:00 [INFO ] Validating level 188 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.431+01:00 [INFO ] Validating level 187 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.431+01:00 [INFO ] Validating level 186 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.431+01:00 [INFO ] Validating level 185 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.432+01:00 [INFO ] Validating level 184 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.432+01:00 [INFO ] Validating level 183 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.432+01:00 [INFO ] Validating level 182 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.432+01:00 [INFO ] Validating level 181 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.432+01:00 [INFO ] Validating level 180 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.432+01:00 [INFO ] Validating level 179 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.432+01:00 [INFO ] Validating level 178 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.432+01:00 [INFO ] Validating level 177 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.432+01:00 [INFO ] Validating level 176 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.432+01:00 [INFO ] Validating level 175 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.432+01:00 [INFO ] Validating level 174 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.432+01:00 [INFO ] Validating level 173 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.432+01:00 [INFO ] Validating level 172 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.432+01:00 [INFO ] Validating level 171 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.432+01:00 [INFO ] Validating level 170 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.432+01:00 [INFO ] Validating level 169 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.432+01:00 [INFO ] Validating level 168 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.432+01:00 [INFO ] Validating level 167 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.432+01:00 [INFO ] Validating level 166 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.432+01:00 [INFO ] Validating level 165 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.432+01:00 [INFO ] Validating level 164 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.432+01:00 [INFO ] Validating level 163 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.432+01:00 [INFO ] Validating level 162 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.432+01:00 [INFO ] Validating level 161 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.432+01:00 [INFO ] Validating level 160 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.432+01:00 [INFO ] Validating level 159 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.432+01:00 [INFO ] Validating level 158 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.432+01:00 [INFO ] Validating level 157 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.432+01:00 [INFO ] Validating level 156 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.432+01:00 [INFO ] Validating level 155 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.432+01:00 [INFO ] Validating level 154 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.432+01:00 [INFO ] Validating level 153 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.432+01:00 [INFO ] Validating level 152 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.432+01:00 [INFO ] Validating level 151 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.432+01:00 [INFO ] Validating level 150 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.432+01:00 [INFO ] Validating level 149 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.432+01:00 [INFO ] Validating level 148 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.432+01:00 [INFO ] Validating level 147 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.432+01:00 [INFO ] Validating level 146 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.432+01:00 [INFO ] Validating level 145 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.432+01:00 [INFO ] Validating level 144 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.432+01:00 [INFO ] Validating level 143 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.432+01:00 [INFO ] Validating level 142 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.432+01:00 [INFO ] Validating level 141 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.432+01:00 [INFO ] Validating level 140 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.432+01:00 [INFO ] Validating level 139 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.432+01:00 [INFO ] Validating level 138 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.433+01:00 [INFO ] Validating level 137 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.433+01:00 [INFO ] Validating level 136 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.433+01:00 [INFO ] Validating level 135 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.433+01:00 [INFO ] Validating level 134 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.433+01:00 [INFO ] Validating level 133 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.433+01:00 [INFO ] Validating level 132 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.433+01:00 [INFO ] Validating level 131 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.433+01:00 [INFO ] Validating level 130 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.433+01:00 [INFO ] Validating level 129 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.433+01:00 [INFO ] Validating level 128 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.433+01:00 [INFO ] Validating level 127 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.433+01:00 [INFO ] Validating level 126 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.433+01:00 [INFO ] Validating level 125 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.433+01:00 [INFO ] Validating level 124 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.433+01:00 [INFO ] Validating level 123 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.433+01:00 [INFO ] Validating level 122 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.433+01:00 [INFO ] Validating level 121 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.433+01:00 [INFO ] Validating level 120 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.433+01:00 [INFO ] Validating level 119 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.433+01:00 [INFO ] Validating level 118 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.433+01:00 [INFO ] Validating level 117 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.433+01:00 [INFO ] Validating level 116 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.433+01:00 [INFO ] Validating level 115 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.433+01:00 [INFO ] Validating level 114 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.433+01:00 [INFO ] Validating level 113 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.433+01:00 [INFO ] Validating level 112 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.433+01:00 [INFO ] Validating level 111 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.433+01:00 [INFO ] Validating level 110 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.433+01:00 [INFO ] Validating level 109 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.433+01:00 [INFO ] Validating level 108 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.433+01:00 [INFO ] Validating level 107 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.433+01:00 [INFO ] Validating level 106 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.433+01:00 [INFO ] Validating level 105 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.433+01:00 [INFO ] Validating level 104 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.433+01:00 [INFO ] Validating level 103 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.433+01:00 [INFO ] Validating level 102 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.433+01:00 [INFO ] Validating level 101 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.433+01:00 [INFO ] Validating level 100 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.433+01:00 [INFO ] Validating level 99 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.433+01:00 [INFO ] Validating level 98 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.433+01:00 [INFO ] Validating level 97 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.433+01:00 [INFO ] Validating level 96 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.433+01:00 [INFO ] Validating level 95 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.433+01:00 [INFO ] Validating level 94 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.434+01:00 [INFO ] Validating level 93 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.434+01:00 [INFO ] Validating level 92 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.434+01:00 [INFO ] Validating level 91 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.434+01:00 [INFO ] Validating level 90 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.434+01:00 [INFO ] Validating level 89 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.434+01:00 [INFO ] Validating level 88 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.434+01:00 [INFO ] Validating level 87 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.434+01:00 [INFO ] Validating level 86 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.434+01:00 [INFO ] Validating level 85 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.434+01:00 [INFO ] Validating level 84 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.434+01:00 [INFO ] Validating level 83 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.434+01:00 [INFO ] Validating level 82 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.434+01:00 [INFO ] Validating level 81 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.434+01:00 [INFO ] Validating level 80 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.434+01:00 [INFO ] Validating level 79 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.434+01:00 [INFO ] Validating level 78 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.434+01:00 [INFO ] Validating level 77 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.434+01:00 [INFO ] Validating level 76 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.434+01:00 [INFO ] Validating level 75 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.434+01:00 [INFO ] Validating level 74 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.434+01:00 [INFO ] Validating level 73 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.434+01:00 [INFO ] Validating level 72 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.434+01:00 [INFO ] Validating level 71 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.434+01:00 [INFO ] Validating level 70 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.434+01:00 [INFO ] Validating level 69 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.434+01:00 [INFO ] Validating level 68 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.434+01:00 [INFO ] Validating level 67 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.434+01:00 [INFO ] Validating level 66 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.434+01:00 [INFO ] Validating level 65 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.434+01:00 [INFO ] Validating level 64 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.434+01:00 [INFO ] Validating level 63 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.434+01:00 [INFO ] Validating level 62 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.434+01:00 [INFO ] Validating level 61 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.434+01:00 [INFO ] Validating level 60 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.434+01:00 [INFO ] Validating level 59 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.434+01:00 [INFO ] Validating level 58 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.434+01:00 [INFO ] Validating level 57 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.434+01:00 [INFO ] Validating level 56 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.434+01:00 [INFO ] Validating level 55 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.434+01:00 [INFO ] Validating level 54 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.434+01:00 [INFO ] Validating level 53 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.434+01:00 [INFO ] Validating level 52 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.434+01:00 [INFO ] Validating level 51 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.434+01:00 [INFO ] Validating level 50 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.434+01:00 [INFO ] Validating level 49 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.435+01:00 [INFO ] Validating level 48 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.435+01:00 [INFO ] Validating level 47 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.435+01:00 [INFO ] Validating level 46 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.435+01:00 [INFO ] Validating level 45 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.435+01:00 [INFO ] Validating level 44 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.435+01:00 [INFO ] Validating level 43 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.435+01:00 [INFO ] Validating level 42 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.435+01:00 [INFO ] Validating level 41 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.435+01:00 [INFO ] Validating level 40 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.435+01:00 [INFO ] Validating level 39 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.435+01:00 [INFO ] Validating level 38 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.435+01:00 [INFO ] Validating level 37 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.435+01:00 [INFO ] Validating level 36 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.435+01:00 [INFO ] Validating level 35 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.435+01:00 [INFO ] Validating level 34 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.435+01:00 [INFO ] Validating level 33 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.435+01:00 [INFO ] Validating level 32 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.435+01:00 [INFO ] Validating level 31 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.435+01:00 [INFO ] Validating level 30 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.435+01:00 [INFO ] Validating level 29 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.435+01:00 [INFO ] Validating level 28 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.435+01:00 [INFO ] Validating level 27 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.435+01:00 [INFO ] Validating level 26 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.435+01:00 [INFO ] Validating level 25 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.435+01:00 [INFO ] Validating level 24 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.435+01:00 [INFO ] Validating level 23 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.435+01:00 [INFO ] Validating level 22 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.435+01:00 [INFO ] Validating level 21 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.435+01:00 [INFO ] Validating level 20 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.435+01:00 [INFO ] Validating level 19 from the pruning point proof (1 headers)
+2026-12-25 14:40:45.435+01:00 [INFO ] Validating level 18 from the pruning point proof (2 headers)
+2026-12-25 14:40:45.435+01:00 [INFO ] Validating level 17 from the pruning point proof (4 headers)
+2026-12-25 14:40:45.436+01:00 [INFO ] Validating level 16 from the pruning point proof (4 headers)
+2026-12-25 14:40:45.436+01:00 [INFO ] Validating level 15 from the pruning point proof (9 headers)
+2026-12-25 14:40:45.437+01:00 [INFO ] Validating level 14 from the pruning point proof (18 headers)
+2026-12-25 14:40:45.439+01:00 [INFO ] Validating level 13 from the pruning point proof (45 headers)
+2026-12-25 14:40:45.443+01:00 [INFO ] Validating level 12 from the pruning point proof (33 headers)
+2026-12-25 14:40:45.446+01:00 [INFO ] Validating level 11 from the pruning point proof (35 headers)
+2026-12-25 14:40:45.449+01:00 [INFO ] Validating level 10 from the pruning point proof (34 headers)
+2026-12-25 14:40:45.452+01:00 [INFO ] Validating level 9 from the pruning point proof (34 headers)
+2026-12-25 14:40:45.455+01:00 [INFO ] Validating level 8 from the pruning point proof (34 headers)
+2026-12-25 14:40:45.458+01:00 [INFO ] Validating level 7 from the pruning point proof (34 headers)
+2026-12-25 14:40:45.461+01:00 [INFO ] Validating level 6 from the pruning point proof (34 headers)
+2026-12-25 14:40:45.464+01:00 [INFO ] Validating level 5 from the pruning point proof (34 headers)
+2026-12-25 14:40:45.467+01:00 [INFO ] Validating level 4 from the pruning point proof (34 headers)
+2026-12-25 14:40:45.470+01:00 [INFO ] Validating level 3 from the pruning point proof (34 headers)
+2026-12-25 14:40:45.473+01:00 [INFO ] Validating level 2 from the pruning point proof (34 headers)
+2026-12-25 14:40:45.476+01:00 [INFO ] Validating level 1 from the pruning point proof (34 headers)
+2026-12-25 14:40:45.479+01:00 [INFO ] Validating level 0 from the pruning point proof (34 headers)
+2026-12-25 14:40:45.486+01:00 [INFO ] Built headers proof with overall 251 headers (1 unique)
+2026-12-25 14:40:45.505+01:00 [INFO ] Received trusted data chunk #1: 34 DAA blocks
+2026-12-25 14:40:45.505+01:00 [INFO ] Finished downloading 0 blocks from the pruning point anticone
+2026-12-25 14:40:45.505+01:00 [INFO ] Starting to download the pruning point chain segment
+2026-12-25 14:40:45.505+01:00 [INFO ] Finished downloading 68 headers from the pruning point chain segment
+2026-12-25 14:40:45.519+01:00 [INFO ] Setting 03946921afa3793df9cc0ba7db3d0785d80683940296fb8d3c9762f726034dee as the staging pruning point
+2026-12-25 14:40:45.519+01:00 [INFO ] Building the proof which was just applied (sanity test)
+2026-12-25 14:40:45.545+01:00 [INFO ] Built headers proof with overall 756 headers (90 unique)
+2026-12-25 14:40:45.545+01:00 [INFO ] Proof was locally built successfully
+2026-12-25 14:40:45.545+01:00 [INFO ] Starting to process 34 trusted blocks
+2026-12-25 14:40:45.549+01:00 [INFO ] Done processing trusted blocks
+2026-12-25 14:40:45.602+01:00 [INFO ] IBD: Processed 200 block headers (100%)
+2026-12-25 14:40:45.603+01:00 [INFO ] Resyncing the utxoindex...
+2026-12-25 14:40:45.604+01:00 [INFO ] Header download stage of IBD with headers proof completed successfully from 127.0.0.1:28111. Committed staging consensus.
+2026-12-25 14:40:45.604+01:00 [INFO ] downloading the pruning point SMT state from 127.0.0.1:28111
+2026-12-25 14:40:45.605+01:00 [INFO ] SMT import complete (2 lanes)
+2026-12-25 14:40:45.605+01:00 [INFO ] Imported SMT state for pruning point 03946921afa3793df9cc0ba7db3d0785d80683940296fb8d3c9762f726034dee: 2 lanes, root 1bcb9d2b68d5fd94db11520b9c2cfec42223deb4f13766afbaf12b14e261b627
+2026-12-25 14:40:45.605+01:00 [INFO ] SMT state synced: 2 lanes
+2026-12-25 14:40:45.616+01:00 [INFO ] Importing the UTXO set of the pruning point 03946921afa3793df9cc0ba7db3d0785d80683940296fb8d3c9762f726034dee
+2026-12-25 14:40:45.619+01:00 [INFO ] Resyncing the utxoindex...
+2026-12-25 14:40:45.631+01:00 [INFO ] GRPC, new incoming connection eba07d1c-c065-4783-b52d-fe23285f3a51@127.0.0.1:48118 #1
+2026-12-25 14:40:45.692+01:00 [INFO ] IBD: Processed 99 blocks (49%) last block timestamp: 2026-12-25 14:40:35.000:+0100
+2026-12-25 14:40:45.694+01:00 [INFO ] IBD: Processed 200 blocks (100%)
+2026-12-25 14:40:45.694+01:00 [INFO ] IBD with peer 127.0.0.1:28111 completed successfully
+2026-12-25 14:40:45.888+01:00 [INFO ] GRPC, end connection eba07d1c-c065-4783-b52d-fe23285f3a51@127.0.0.1:48118 #1
+^SIGTERM - shutting down...
+2026-12-25 14:40:46.557+01:00 [INFO ] WRPC Server stopped on: 127.0.0.1:28320
+2026-12-25 14:40:46.557+01:00 [INFO ] WRPC Server stopped on: 127.0.0.1:28220
+2026-12-25 14:40:46.557+01:00 [INFO ] GRPC Server stopped on: 127.0.0.1:28120
+2026-12-25 14:40:47.063+01:00 [INFO ] Kaspad has stopped...

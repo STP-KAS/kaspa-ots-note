@@ -1,0 +1,44 @@
+=== PASS 18: ComputeBudget Griefing, Invalid-Sig Mempool DoS & Mempool-vs-Consensus Matrix ===
+RPC: grpc://127.0.0.1:28110 | kaspad PID: 1440030
+Mining 1045 blocks for coinbase maturity...
+Matured 44 coinbases (virtual_daa=1045).
+
+--- PART 18A: ComputeBudget Off-by-1 Boundaries & Block-Stuffing Griefing ---
+  1x OpWotsC used_units=140906 -> exact ComputeBudget(14)
+  ComputeBudget(0)       (val= 0): mempool=Err("Rejected transaction eba0b7694a689f880b181956cd489e8a2e9ffac2dc243266b67f1bda1a51c1cc: failed to verify the signature script: script units exceeded the amount committed in the input: used=140905, limit=9999")
+  req_budget - 1         (val=13): mempool=Err("Rejected transaction f121de1177ac03c5a1b05ed80496f82530cddc32668a4da84aae90f5ed49f89e: failed to verify the signature script: script units exceeded the amount committed in the input: used=140905, limit=139999")
+  req_budget (exact)     (val=14): mempool=Ok("ACCEPTED")
+  req_budget + 1         (val=15): mempool=Ok("ACCEPTED")
+
+--- PART 18A-2: Over-Commit Block-Stuffing Griefing Test ---
+  Over-commit Schnorr tx: bytes=246 ComputeBudget(4950) C=495626 T=1064 fee=50,000,000 sompi (0.50 tKAS = 100 sompi/mass) -> mempool=Ok("ACCEPTED")
+  Honest txs admitted to mempool: 0/10 | get_block_template packed non-cb txs: 1 | over-commit tx included: true
+
+--- PART 18B: Invalid-Signature Mempool CPU DoS Audit (submit_transaction) ---
+  Shake256f_5chk_last_bad        chk= 5 flip=last  ->  21.69 ms | Some(General("Rejected transaction 21a15fd6583b73456846b99ee38d40fee5b
+  Shake256f_5chk_first_bad       chk= 5 flip=first ->   5.87 ms | Some(General("Rejected transaction aa5f80ce5fc4610dc6e5a1682de903a4cf5
+  Shake192f_5chk_last_bad        chk= 5 flip=last  ->  28.00 ms | Some(General("Rejected transaction fea2e744163e6e08f9d40e4589fdc80b73c
+  Sha2_128s_15chk_last_bad       chk=15 flip=last  ->   4.25 ms | Some(General("Rejected transaction fcea47c50d43fb617b1dc71d28e2a32da24
+  OpWotsC_15chk_last_bad         chk=15 flip=last  ->   1.71 ms | Some(General("Rejected transaction 3bee700af8b0d2f8f815b30d1e8bc1780c8
+  Repeat EXACT same invalid Shake192f ->   3.18 ms (if ~= 23ms, NO rejection cache!)
+  Running 50 sequential + 104 concurrent (8-task) invalid Shake192f_5chk mempool flood...
+  50 sequential invalid Shake192f: 1.15s (43.6 rej/s, 22.93 ms/tx) | kaspad peak RSS=165.2MB CPU=99.8%
+  104 concurrent (8-task) invalid Shake192f: 0.32s (329.1 rej/s) | kaspad peak RSS=183.9MB CPU=239.3%
+
+--- PART 18C: Mempool-vs-Consensus Asymmetry Matrix ---
+  P2SH_Sha2_128s_1chk                | mempool=ACCEPT | consensus=ACCEPT | MATCH
+  P2SH_Sha2_128s_15chk               | mempool=ACCEPT | consensus=ACCEPT | MATCH
+  P2SH_Sha2_128s_16chk               | mempool=REJECT | consensus=ACCEPT | ASYMMETRIC
+  P2SH_Sha2_128s_20chk               | mempool=REJECT | consensus=ACCEPT | ASYMMETRIC
+  P2SH_OpWotsC_1chk                  | mempool=ACCEPT | consensus=ACCEPT | MATCH
+  P2SH_OpWotsC_15chk                 | mempool=ACCEPT | consensus=ACCEPT | MATCH
+  P2SH_OpWotsC_16chk                 | mempool=REJECT | consensus=ACCEPT | ASYMMETRIC
+  P2SH_OpWotsC_100chk                | mempool=REJECT | consensus=ACCEPT | ASYMMETRIC
+  P2SH_OpSigHash_10x                 | mempool=ACCEPT | consensus=ACCEPT | MATCH
+  P2SH_OpSigHash_100x                | mempool=ACCEPT | consensus=ACCEPT | MATCH
+  P2SH_OpSigHash_1000x               | mempool=ACCEPT | consensus=ACCEPT | MATCH
+  Bare_NonP2SH_OpWotsC               | mempool=REJECT | consensus=ACCEPT | ASYMMETRIC
+  KIP-0009 dust (1,000 sompi) + ComputeBudget(2000): contextual_mass=Some(ContextualMasses { storage_mass: 1000001666 })
+  Dust_1000sompi_HighBudget          | mempool=REJECT | consensus=REJECT | MATCH
+
+PASS 18 COMPLETE. Final virtual_daa=1081 blocks=1081

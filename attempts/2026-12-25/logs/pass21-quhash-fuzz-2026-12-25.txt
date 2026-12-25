@@ -1,0 +1,6 @@
+=== PASS 21: Deep QuHash Cryptographic, Queue, Reorg, Bucket (#1210) & Wire-Decoder (#1211) Fuzz Audit ===
+  [Suite 1] Queue + Drain + Reorg Invertibility: 25500 cases, 0 panics, 86.48 ms, RSS=41.5 MB
+  [Suite 2] Event-Bucket (#1210) & UTXO Domain:  25000 cases, 0 panics, 13.00 ms, RSS=41.7 MB
+  [Suite 3] Wire metadata authentication & FrameDecoder:     60000 cases, 0 panics, 76.80 ms, RSS=41.7 MB
+  [Suite 4] 8-Thread Parallel Determinism:       1000 cases, 0 panics, 10.27 ms, RSS=42.4 MB
+PASS 21 COMPLETE: 111500 total adversarial cases, 0 panics, 0.19 s, RSS 9.4 -> 42.4 MB (+33.0 MB)

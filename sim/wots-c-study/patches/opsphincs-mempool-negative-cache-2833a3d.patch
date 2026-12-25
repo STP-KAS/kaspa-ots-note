@@ -1,0 +1,156 @@
+diff --git a/mining/src/mempool/mod.rs b/mining/src/mempool/mod.rs
+index e98a3df..1a39a11 100644
+--- a/mining/src/mempool/mod.rs
++++ b/mining/src/mempool/mod.rs
+@@ -19,6 +19,58 @@ use kaspa_consensus_core::{
+ use kaspa_core::time::Stopwatch;
+ use std::sync::Arc;
+ 
++use kaspa_consensus_core::errors::tx::TxRuleError;
++use kaspa_hashes::Hash;
++use parking_lot::Mutex;
++use std::collections::{HashMap, VecDeque};
++use std::time::{Duration, Instant};
++
++const REJECTED_TX_CACHE_CAPACITY: usize = 4_096;
++const REJECTED_TX_CACHE_TTL: Duration = Duration::from_secs(60);
++
++/// Bounded, TTL-scoped negative cache keyed by the witness-inclusive full transaction hash
++/// (`kaspa_consensus_core::hashing::tx::hash`, covering `signature_script` and `compute_commit`).
++/// Keying by the full witness hash prevents witness-malleation poisoning of valid `TransactionId`s
++/// while short-circuiting repeated invalid PQ script submissions (e.g., `OpSphincs`) in O(1).
++pub(crate) struct RejectedTxCache {
++    entries: HashMap<Hash, (Instant, TxRuleError)>,
++    order: VecDeque<Hash>,
++    capacity: usize,
++    ttl: Duration,
++}
++
++impl RejectedTxCache {
++    pub(crate) fn new(capacity: usize, ttl: Duration) -> Self {
++        Self { entries: HashMap::with_capacity(capacity.min(1024)), order: VecDeque::new(), capacity, ttl }
++    }
++
++    pub(crate) fn get(&mut self, full_tx_hash: &Hash) -> Option<TxRuleError> {
++        let now = Instant::now();
++        if let Some((inserted_at, err)) = self.entries.get(full_tx_hash) {
++            if now.duration_since(*inserted_at) <= self.ttl {
++                return Some(err.clone());
++            }
++            self.entries.remove(full_tx_hash);
++        }
++        None
++    }
++
++    pub(crate) fn insert(&mut self, full_tx_hash: Hash, err: TxRuleError) {
++        let now = Instant::now();
++        if self.entries.insert(full_tx_hash, (now, err)).is_none() {
++            self.order.push_back(full_tx_hash);
++            while self.entries.len() > self.capacity {
++                if let Some(oldest) = self.order.pop_front() {
++                    self.entries.remove(&oldest);
++                } else {
++                    break;
++                }
++            }
++        }
++    }
++}
++
++
+ pub(crate) mod check_transaction_limits;
+ pub(crate) mod check_transaction_standard;
+ pub mod config;
+@@ -51,6 +103,7 @@ pub(crate) struct Mempool {
+     transaction_pool: TransactionsPool,
+     orphan_pool: OrphanPool,
+     accepted_transactions: AcceptedTransactions,
++    rejected_tx_cache: Mutex<RejectedTxCache>,
+     counters: Arc<MiningCounters>,
+ }
+ 
+@@ -59,7 +112,8 @@ impl Mempool {
+         let transaction_pool = TransactionsPool::new(config.clone());
+         let orphan_pool = OrphanPool::new(config.clone());
+         let accepted_transactions = AcceptedTransactions::new(config.clone());
+-        Self { config, transaction_pool, orphan_pool, accepted_transactions, counters }
++        let rejected_tx_cache = Mutex::new(RejectedTxCache::new(REJECTED_TX_CACHE_CAPACITY, REJECTED_TX_CACHE_TTL));
++        Self { config, transaction_pool, orphan_pool, accepted_transactions, rejected_tx_cache, counters }
+     }
+ 
+     pub(crate) fn get_transaction(&self, transaction_id: &TransactionId, query: TransactionQuery) -> Option<MutableTransaction> {
+@@ -233,3 +287,36 @@ pub mod tx {
+         Mandatory,
+     }
+ }
++
++#[cfg(test)]
++mod rejected_tx_cache_tests {
++    use super::*;
++    use kaspa_consensus_core::hashing::tx::hash as full_tx_hash;
++    use kaspa_consensus_core::tx::{Transaction, TransactionInput, TransactionOutpoint, TransactionOutput, ScriptPublicKey};
++
++    #[test]
++    fn test_rejected_tx_cache_witness_inclusive_and_bounded() {
++        let mut cache = RejectedTxCache::new(2, Duration::from_secs(60));
++        let op = TransactionOutpoint::new(Hash::from_bytes([1; 32]), 0);
++        let spk = ScriptPublicKey::from_vec(0, vec![0x51]);
++        let tx_bad = Transaction::new(1, vec![TransactionInput::new(op, vec![0xaa; 64], 0, 0)], vec![TransactionOutput::new(1000, spk.clone())], 0, Default::default(), 0, vec![]);
++        let tx_good = Transaction::new(1, vec![TransactionInput::new(op, vec![0xbb; 64], 0, 0)], vec![TransactionOutput::new(1000, spk)], 0, Default::default(), 0, vec![]);
++        // Same txid (witness-excluded), DIFFERENT witness-inclusive full hash!
++        assert_eq!(tx_bad.id(), tx_good.id());
++        let h_bad = full_tx_hash(&tx_bad);
++        let h_good = full_tx_hash(&tx_good);
++        assert_ne!(h_bad, h_good);
++
++        let err = TxRuleError::TooBigSignatureScript(1, 0);
++        cache.insert(h_bad, err.clone());
++        assert_eq!(cache.get(&h_bad), Some(err.clone()));
++        // Valid witness with identical txid MUST NOT be poisoned!
++        assert_eq!(cache.get(&h_good), None);
++
++        // Capacity bound (2): inserting 2 more hashes evicts h_bad
++        cache.insert(Hash::from_bytes([2; 32]), err.clone());
++        cache.insert(Hash::from_bytes([3; 32]), err.clone());
++        assert_eq!(cache.get(&h_bad), None);
++        assert!(cache.get(&Hash::from_bytes([3; 32])).is_some());
++    }
++}
+diff --git a/mining/src/mempool/validate_and_insert_transaction.rs b/mining/src/mempool/validate_and_insert_transaction.rs
+index d286938..0e329a2 100644
+--- a/mining/src/mempool/validate_and_insert_transaction.rs
++++ b/mining/src/mempool/validate_and_insert_transaction.rs
+@@ -12,6 +12,8 @@ use crate::mempool::{
+ use kaspa_consensus_core::{
+     api::ConsensusApi,
+     constants::UNACCEPTED_DAA_SCORE,
++    errors::tx::TxRuleError,
++    hashing::tx::hash as full_tx_hash,
+     tx::{MutableTransaction, Transaction, TransactionId, TransactionOutpoint, UtxoEntry},
+ };
+ use kaspa_core::{debug, info};
+@@ -29,6 +31,10 @@ impl Mempool {
+         }
+         self.validate_transaction_unacceptance(transaction_id)?;
+         self.validate_transaction_not_duplicate(transaction_id)?;
++        let witness_hash = full_tx_hash(&transaction.tx);
++        if let Some(cached_err) = self.rejected_tx_cache.lock().get(&witness_hash) {
++            return Err(RuleError::RejectTxRule(cached_err));
++        }
+         // Populate non-contextual masses up front, they will be used in multiple places throughout validation and insertion.
+         transaction.calculated_non_contextual_masses = Some(consensus.calculate_transaction_non_contextual_masses(&transaction.tx)?);
+         self.validate_transaction_limits_in_isolation(&transaction)?;
+@@ -67,6 +73,13 @@ impl Mempool {
+                 self.orphan_pool.try_add_orphan(virtual_daa_score, transaction, priority)?;
+                 return Ok(TransactionPostValidation::default());
+             }
++            Err(RuleError::RejectTxRule(tx_err)) => {
++                // Cache deterministic validation/script failures (never transient maturity/locktime/finality errors)
++                if matches!(tx_err, TxRuleError::SignatureInvalid(_) | TxRuleError::SignatureEmpty(_)) {
++                    self.rejected_tx_cache.lock().insert(full_tx_hash(&transaction.tx), tx_err.clone());
++                }
++                return Err(RuleError::RejectTxRule(tx_err));
++            }
+             Err(err) => {
+                 return Err(err);
+             }

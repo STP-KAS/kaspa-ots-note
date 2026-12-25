@@ -1,0 +1,17 @@
+INIT OK: DAA=1080 sink=c7a1e476656cbdd62d7172b845767133057e76fc67ac006526027132e0c1ecd0 utxo_commitment=c414c40495f1e639a72d86454c92cde820ae07254afcc6fb2692f4d9bbb62b4b
+--- Clean Restart Cycle 1 ---
+CHURN OK: accepted=12 DAA=1092 sink=7901d5b98ffbae8bdca7d2388f1ff350feb6ef1459aaf1edd5e895fd499afc6e utxo_commitment=20ae3d661808131d3108d67fa54707b878edd0117bfb8c4beda81d6611b9834d
+--- Clean Restart Cycle 2 ---
+CHURN OK: accepted=12 DAA=1104 sink=5e38eb5ccebfb798248c5a90f06c987bd126973d937ccad533a6da010aba544b utxo_commitment=eb97d088f7c1d8d0404b3e7d1e80af0f1e86bea162b411290c41523cc2bf0bf4
+--- Clean Restart Cycle 3 ---
+CHURN OK: accepted=12 DAA=1116 sink=0bb6375190dabce696fe280548b45f2a2c2c4a7ede21d23f8f982d808272b38b utxo_commitment=6f91ed24d837726bf14db531ae1a1c2f4876551df716bed42c32bddb32d7ce2c
+--- Abrupt SIGKILL Crash-Recovery Cycle 1 ---
+CHURN INTERRUPTED (SIGKILL): accepted_before_kill=1
+CHURN OK: accepted=8 DAA=1125 sink=7b84052a448d53dc9bf1073341708c3cc053325be017f2ecdd239283b7d783b0 utxo_commitment=8b52647ff2d9b0bb52c8dade11449b1f078a92cb977e6bc158514f065a44df71
+--- Abrupt SIGKILL Crash-Recovery Cycle 2 ---
+CHURN INTERRUPTED (SIGKILL): accepted_before_kill=2
+CHURN OK: accepted=8 DAA=1135 sink=dc7742d29cf8d8028b5bd3f1cfaca755126a6076f41b4475b396dc9642e9125e utxo_commitment=122603bccaa8592dd81886d4634774ce71ff3b548e9edecd3b39c760ec08448f
+--- Abrupt SIGKILL Crash-Recovery Cycle 3 ---
+CHURN INTERRUPTED (SIGKILL): accepted_before_kill=5
+CHURN OK: accepted=8 DAA=1148 sink=14a4959a003e567071bca12accb7118699efb36a4f629a45db5f8a3c0231238e utxo_commitment=18da0096dfd60e3d128452c6c2204cda2a29f7fde07ed27d9ec687adc97380f5
+VERIFY BIT-EXACT MATCH: DAA=1148 sink=14a4959a003e567071bca12accb7118699efb36a4f629a45db5f8a3c0231238e utxo_commitment=18da0096dfd60e3d128452c6c2204cda2a29f7fde07ed27d9ec687adc97380f5

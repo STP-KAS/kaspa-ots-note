@@ -1,0 +1,120 @@
+2026-12-25 14:40:04.811+01:00 [INFO ] kaspad v2.3.0-2833a3d
+2026-12-25 14:40:04.811+01:00 [INFO ] Application directory: /workspace/ots-study/tmp/tn14-p25-a
+2026-12-25 14:40:04.811+01:00 [INFO ] Data directory: /workspace/ots-study/tmp/tn14-p25-a/kaspa-testnet-14/datadir
+2026-12-25 14:40:04.811+01:00 [INFO ] Logs directory: /workspace/ots-study/tmp/tn14-p25-a/kaspa-testnet-14/logs
+2026-12-25 14:40:04.811+01:00 [INFO ] Utxoindex Data directory /workspace/ots-study/tmp/tn14-p25-a/kaspa-testnet-14/datadir/utxoindex
+2026-12-25 14:40:04.825+01:00 [INFO ] Resyncing the utxoindex...
+2026-12-25 14:40:04.827+01:00 [INFO ] GRPC Server starting on: 127.0.0.1:28110
+2026-12-25 14:40:04.827+01:00 [INFO ] P2P Server starting on: 127.0.0.1:28111
+2026-12-25 14:40:04.827+01:00 [INFO ] WRPC Server starting on: 127.0.0.1:28210
+2026-12-25 14:40:04.827+01:00 [INFO ] WRPC Server starting on: 127.0.0.1:28310
+2026-12-25 14:40:05.069+01:00 [INFO ] GRPC, new incoming connection 4e392e1f-e3bd-47a6-9c50-442093994df0@127.0.0.1:45968 #1
+2026-12-25 14:40:06.176+01:00 [INFO ] Accepted 7 blocks ...cec10251ca5e5b4282bc07c49f3ad483de24f23fd8dc35e0c4948d7bc8bae8b1 via submit block
+2026-12-25 14:40:07.197+01:00 [INFO ] Accepted 11 blocks ...acce54b244687d360b31cc2fccdcd8a441f27f9cef9d37d207e6575a8a70a5aa via submit block
+2026-12-25 14:40:08.313+01:00 [INFO ] Accepted 10 blocks ...78fdb2026fff22dbfbd8dc66d1ecb64b4561b005c06f085b87d9beef40575f2c via submit block
+2026-12-25 14:40:09.322+01:00 [INFO ] Accepted 10 blocks ...ff1b43161d520a683f10dfe50a5414ebedb2a049e76af938fa3164078b4ac7e8 via submit block
+2026-12-25 14:40:10.406+01:00 [INFO ] Accepted 16 blocks ...4e903e46ee73a4bf64db6849bfb93214f377254b00e9eac99e395e06c66d3b7c via submit block
+2026-12-25 14:40:11.647+01:00 [INFO ] Accepted 11 blocks ...bec12b4e6a699d2a32481061d7f70c90ca2cef3fd17b1b62711ead98a044e1d7 via submit block
+2026-12-25 14:40:12.751+01:00 [INFO ] Accepted 11 blocks ...d95dd61f5463209c3e3654e485327837ade06690e4f2862e00122c68de1624c8 via submit block
+2026-12-25 14:40:13.981+01:00 [INFO ] Accepted 13 blocks ...b6f5866fd2ceca18781ff6e429e86f7624bdebff3017998723fb838311cb645f via submit block
+2026-12-25 14:40:14.828+01:00 [INFO ] Processed 90 blocks and 90 headers in the last 10.00s (390 transactions; 90 UTXO-validated blocks; 1.00 parents; 1.00 mergeset; 4.33 TPB; mass: 10478.9s/6793.3c/4240.0t; 1.8 lanes/mergeset)
+2026-12-25 14:40:14.828+01:00 [INFO ] Tx throughput stats: 30.00 u-tps, 100.00% e-tps (in: 0 via RPC, 0 via P2P, out: 300 via accepted blocks)
+2026-12-25 14:40:15.079+01:00 [INFO ] Accepted 2 blocks ...9ba3ac41f7637e27fe20ebe63da57ab98eb27955fb333e3486733301bf72c6a4 via submit block
+2026-12-25 14:40:16.100+01:00 [INFO ] Accepted 7 blocks ...8be29a5315b5ce0c79b23ae1b4545730bc025d907733ec214eb4c5c579ba1357 via submit block
+2026-12-25 14:40:17.169+01:00 [INFO ] Accepted 12 blocks ...7d539c0f2c6f0145c8f0754c35ec9a37de3fb4947283400b20a0ab99a9d499a3 via submit block
+2026-12-25 14:40:18.234+01:00 [INFO ] Accepted 16 blocks ...1bd43526b2b3b714c8cf6c50a539fe71efcf3b2f8a3a2012a04535267e8352a3 via submit block
+2026-12-25 14:40:19.310+01:00 [INFO ] Accepted 8 blocks ...2ca6fe9e3acf258100689e84da378519b3b1e6528ebf07ba1d082e56d6883313 via submit block
+2026-12-25 14:40:20.444+01:00 [INFO ] Accepted 10 blocks ...2be4981b4fd35836426d68e36dc2cbbb25d64173c15a933eeebc40e5f647ab57 via submit block
+2026-12-25 14:40:21.506+01:00 [INFO ] Accepted 16 blocks ...9a4f31dd9e951eb08029d7f004e1b7a65f965e2523eb0bd13f6eea4f600345e3 via submit block
+2026-12-25 14:40:22.682+01:00 [INFO ] Accepted 13 blocks ...d8076ca1939320b18aa3573992bc9716e5f19cd39de02acc0a15d15c18e73d55 via submit block
+2026-12-25 14:40:23.930+01:00 [INFO ] Accepted 5 blocks ...2fbdfa4220c114c9e25087f78a1c0af6fe3241383ef01e51b89ea9f4fa1ff25e via submit block
+2026-12-25 14:40:24.828+01:00 [INFO ] Processed 96 blocks and 96 headers in the last 10.00s (480 transactions; 96 UTXO-validated blocks; 1.00 parents; 1.00 mergeset; 5.00 TPB; mass: 12334.3s/8152.0c/5088.0t; 2.0 lanes/mergeset)
+2026-12-25 14:40:24.829+01:00 [INFO ] Tx throughput stats: 38.39 u-tps, 100.00% e-tps (in: 0 via RPC, 0 via P2P, out: 384 via accepted blocks)
+2026-12-25 14:40:25.111+01:00 [INFO ] Accepted 14 blocks ...a16bcc53c3eeb9ed2ff485e70b3e1fed20d16b9843a870640a550783629b1df2 via submit block
+2026-12-25 14:40:26.159+01:00 [INFO ] Accepted 13 blocks ...a0d02007157454f6904a2cc085f7e91f67ebcdaed967ef20f7adf3d8bd039a2e via submit block
+2026-12-25 14:40:27.209+01:00 [INFO ] Accepted 15 blocks ...7896af3f7f67fe1749f609ebd12d5b7a1ff1ac30d2e537e83a68a14e6a79b877 via submit block
+2026-12-25 14:40:28.261+01:00 [INFO ] Accepted 5 blocks ...f70456910688cea34625e4979f9e76c06c1590d749fb6bb87ba25d0f14588fd9 via submit block
+2026-12-25 14:40:29.325+01:00 [INFO ] Accepted 12 blocks ...b1d26b7f5f47e20c74133e30bc9fa1b5e353e601a32f73a4cd5cdfd74f9cef56 via submit block
+2026-12-25 14:40:30.351+01:00 [INFO ] Accepted 11 blocks ...43c9191ea6739a2b644b821dfb29b3613a1884986cfe8ac246b8a3f612356c87 via submit block
+2026-12-25 14:40:31.474+01:00 [INFO ] Accepted 11 blocks ...3171d7f39433c28e209971bd743454cbc9a95e32afaa0010da92bd7c90bc4b7a via submit block
+2026-12-25 14:40:32.650+01:00 [INFO ] Accepted 10 blocks ...7f6dbb1d171c105de09f592a020e1aa626e85319c3009c090d9ef3b1eae0931c via submit block
+2026-12-25 14:40:33.663+01:00 [INFO ] Accepted 8 blocks ...9d952c552f3323bb21839a0f0f8d0d73c3cc9ba18bcb1200140be28b50945c20 via submit block
+2026-12-25 14:40:34.701+01:00 [INFO ] Accepted 13 blocks ...6b0f5550b931a58fe3256b225a3217178157c63f896b0988274e70448e378d72 via submit block
+2026-12-25 14:40:34.830+01:00 [INFO ] Processed 107 blocks and 107 headers in the last 10.00s (535 transactions; 107 UTXO-validated blocks; 1.00 parents; 1.00 mergeset; 5.00 TPB; mass: 12927.1s/8152.0c/5088.0t; 2.0 lanes/mergeset)
+2026-12-25 14:40:34.831+01:00 [INFO ] Tx throughput stats: 42.79 u-tps, 100.00% e-tps (in: 0 via RPC, 0 via P2P, out: 428 via accepted blocks)
+2026-12-25 14:40:35.169+01:00 [INFO ] Periodic pruning point movement: advancing from e57e61e05713a0c6a91e09caf97d43659a3e8e422db73135f4be4d75f2f3a842 to 9f006309d8fb898badff3841e544984130adabca3c055019b0449ab27ab27be6
+2026-12-25 14:40:35.171+01:00 [INFO ] Verifying the new pruning point QuHash commitment (sanity test)
+2026-12-25 14:40:35.176+01:00 [INFO ] Pruning point QuHash commitment was verified correctly (sanity test)
+2026-12-25 14:40:35.176+01:00 [INFO ] Updated the pruning point UTXO set
+2026-12-25 14:40:35.176+01:00 [INFO ] Header and Block pruning: preparing proof and anticone data...
+2026-12-25 14:40:35.202+01:00 [INFO ] Built headers proof with overall 725 headers (62 unique)
+2026-12-25 14:40:35.203+01:00 [INFO ] Header and Block pruning: waiting for consensus write permissions...
+2026-12-25 14:40:35.203+01:00 [INFO ] Starting Header and Block pruning...
+2026-12-25 14:40:35.203+01:00 [INFO ] Header and Block pruning: updated ghostdag data for 0 blocks
+2026-12-25 14:40:35.203+01:00 [INFO ] Header and Block pruning: starting traversal from: e57e61e05713a0c6a91e09caf97d43659a3e8e422db73135f4be4d75f2f3a842 (genesis: e57e61e05713a0c6a91e09caf97d43659a3e8e422db73135f4be4d75f2f3a842)
+2026-12-25 14:40:35.205+01:00 [INFO ] Header and Block pruning completed: traversed: 100, pruned 0
+2026-12-25 14:40:35.205+01:00 [INFO ] Header and Block pruning stats: proof size: 725, pruning point and anticone: 1, unique headers in proof and windows: 101, pruning points in history: 1
+2026-12-25 14:40:35.205+01:00 [INFO ] Rebuilding the pruning proof after pruning data (sanity test)
+2026-12-25 14:40:35.212+01:00 [INFO ] Proof was rebuilt successfully following pruning
+2026-12-25 14:40:35.212+01:00 [INFO ] Rebuilding pruning point trusted data (sanity test)
+2026-12-25 14:40:35.212+01:00 [INFO ] Trusted data was rebuilt successfully following pruning
+2026-12-25 14:40:35.212+01:00 [INFO ] SMT pruning: cutoff_blue_score=0
+2026-12-25 14:40:35.212+01:00 [INFO ] SMT pruning complete: 0 chunks, 0 lane version deletes, 0 branch version deletes (cutoff=0)
+2026-12-25 14:40:35.212+01:00 [INFO ] Rebuilding pruning point SMT root after pruning data (sanity test)
+2026-12-25 14:40:35.212+01:00 [INFO ] SMT root was rebuilt successfully following pruning
+2026-12-25 14:40:35.704+01:00 [INFO ] Accepted 15 blocks ...5d68f374fbb0555f86b575ac96d469fd0170bf106e07c4e4f714b4e90e0223ce via submit block
+2026-12-25 14:40:36.707+01:00 [INFO ] Accepted 11 blocks ...aa01570d7bf4a844d6fc462ce6d3895b926560a1cb593a2972b46131e6e8eba2 via submit block
+2026-12-25 14:40:37.739+01:00 [INFO ] Accepted 9 blocks ...0aab5c48fc3a459326250d36a5f38681a5272bac95e0fd94adf9585c66405ccf via submit block
+2026-12-25 14:40:38.791+01:00 [INFO ] Accepted 9 blocks ...14de7a9d51ec83b24d34ab883624664c4f4affe6ee34f092e9cc952e314500a1 via submit block
+2026-12-25 14:40:39.841+01:00 [INFO ] Accepted 6 blocks ...c5de908c49427f4a0f5a01d4762e4f6d7238cb1c2fd71a554295b7b12cd1e8d8 via submit block
+2026-12-25 14:40:40.864+01:00 [INFO ] Accepted 10 blocks ...3da867b70833aa98c704e207fac7850eeb87262fc8923348d1a1662067f2a664 via submit block
+2026-12-25 14:40:41.922+01:00 [INFO ] Accepted 16 blocks ...26ad45e3fb1403c7bcbe9f4cffca559f216b2e36d764141e3a48fb31ad5d0d18 via submit block
+2026-12-25 14:40:42.931+01:00 [INFO ] Accepted 8 blocks ...cadf7fed1d4029101ace1d1758c99d1198bb4f44e18e6ada410e60e888871066 via submit block
+2026-12-25 14:40:44.179+01:00 [INFO ] Accepted 16 blocks ...9490d80c403957901e7a73ebf4496c9929c6d280378ad195ecbc15a075747aca via submit block
+2026-12-25 14:40:44.831+01:00 [INFO ] Processed 103 blocks and 103 headers in the last 10.00s (515 transactions; 103 UTXO-validated blocks; 1.00 parents; 1.00 mergeset; 5.00 TPB; mass: 12524.6s/8152.0c/5088.0t; 2.0 lanes/mergeset)
+2026-12-25 14:40:44.831+01:00 [INFO ] Tx throughput stats: 41.20 u-tps, 100.00% e-tps (in: 0 via RPC, 0 via P2P, out: 412 via accepted blocks)
+2026-12-25 14:40:45.285+01:00 [INFO ] Accepted 9 blocks ...961c413712bc3b434ba42592f71abf5baf0dedba2a8ed191ffb2be2fea89ab3b via submit block
+2026-12-25 14:40:45.346+01:00 [INFO ] Periodic pruning point movement: advancing from 9f006309d8fb898badff3841e544984130adabca3c055019b0449ab27ab27be6 to 03946921afa3793df9cc0ba7db3d0785d80683940296fb8d3c9762f726034dee
+2026-12-25 14:40:45.348+01:00 [INFO ] Verifying the new pruning point QuHash commitment (sanity test)
+2026-12-25 14:40:45.354+01:00 [INFO ] Pruning point QuHash commitment was verified correctly (sanity test)
+2026-12-25 14:40:45.354+01:00 [INFO ] Updated the pruning point UTXO set
+2026-12-25 14:40:45.355+01:00 [INFO ] Header and Block pruning: preparing proof and anticone data...
+2026-12-25 14:40:45.365+01:00 [INFO ] GRPC, end connection 4e392e1f-e3bd-47a6-9c50-442093994df0@127.0.0.1:45968 #1
+2026-12-25 14:40:45.382+01:00 [INFO ] Built headers proof with overall 756 headers (90 unique)
+2026-12-25 14:40:45.383+01:00 [INFO ] Header and Block pruning: waiting for consensus write permissions...
+2026-12-25 14:40:45.383+01:00 [INFO ] Starting Header and Block pruning...
+2026-12-25 14:40:45.383+01:00 [INFO ] Header and Block pruning: updated ghostdag data for 1 blocks
+2026-12-25 14:40:45.383+01:00 [INFO ] Header and Block pruning: starting traversal from: e57e61e05713a0c6a91e09caf97d43659a3e8e422db73135f4be4d75f2f3a842 (genesis: e57e61e05713a0c6a91e09caf97d43659a3e8e422db73135f4be4d75f2f3a842)
+2026-12-25 14:40:45.391+01:00 [INFO ] Header and Block pruning completed: traversed: 200, pruned 73
+2026-12-25 14:40:45.391+01:00 [INFO ] Header and Block pruning stats: proof size: 756, pruning point and anticone: 1, unique headers in proof and windows: 128, pruning points in history: 2
+2026-12-25 14:40:45.391+01:00 [INFO ] Rebuilding the pruning proof after pruning data (sanity test)
+2026-12-25 14:40:45.399+01:00 [INFO ] Proof was rebuilt successfully following pruning
+2026-12-25 14:40:45.399+01:00 [INFO ] Rebuilding pruning point trusted data (sanity test)
+2026-12-25 14:40:45.399+01:00 [INFO ] Trusted data was rebuilt successfully following pruning
+2026-12-25 14:40:45.399+01:00 [INFO ] SMT pruning: cutoff_blue_score=99
+2026-12-25 14:40:45.400+01:00 [INFO ] SMT pruning complete: 1 chunks, 182 lane version deletes, 514 branch version deletes (cutoff=99)
+2026-12-25 14:40:45.400+01:00 [INFO ] Rebuilding pruning point SMT root after pruning data (sanity test)
+2026-12-25 14:40:45.400+01:00 [INFO ] SMT root was rebuilt successfully following pruning
+2026-12-25 14:40:45.402+01:00 [INFO ] Registering p2p flows for peer 127.0.0.1:60432 for protocol version 12
+2026-12-25 14:40:45.402+01:00 [INFO ] P2P Connected to incoming peer 127.0.0.1:60432 (inbound: 1)
+2026-12-25 14:40:45.501+01:00 [INFO ] Sent trusted data chunk #1: 34 DAA blocks, estimated size 18881 bytes
+2026-12-25 14:40:45.605+01:00 [INFO ] Finished sending SMT state for pruning point 03946921afa3793df9cc0ba7db3d0785d80683940296fb8d3c9762f726034dee: 2 lanes in 1 chunks
+2026-12-25 14:40:45.630+01:00 [INFO ] GRPC, new incoming connection 9f1dcb58-7abd-4829-9b60-daf20df085c4@127.0.0.1:59058 #1
+2026-12-25 14:40:45.889+01:00 [INFO ] GRPC, end connection 9f1dcb58-7abd-4829-9b60-daf20df085c4@127.0.0.1:59058 #1
+2026-12-25 14:40:45.927+01:00 [INFO ] Registering p2p flows for peer 127.0.0.1:60460 for protocol version 12
+2026-12-25 14:40:45.927+01:00 [INFO ] P2P Connected to incoming peer 127.0.0.1:60460 (inbound: 2)
+2026-12-25 14:40:46.028+01:00 [INFO ] Sent trusted data chunk #1: 34 DAA blocks, estimated size 18881 bytes
+2026-12-25 14:40:46.032+01:00 [INFO ] P2P, network error: connection reset from peer 127.0.0.1:60460
+2026-12-25 14:40:46.058+01:00 [INFO ] Registering p2p flows for peer 127.0.0.1:60472 for protocol version 12
+2026-12-25 14:40:46.058+01:00 [INFO ] P2P Connected to incoming peer 127.0.0.1:60472 (inbound: 2)
+2026-12-25 14:40:46.156+01:00 [INFO ] Sent trusted data chunk #1: 34 DAA blocks, estimated size 18881 bytes
+2026-12-25 14:40:46.249+01:00 [INFO ] Finished sending SMT state for pruning point 03946921afa3793df9cc0ba7db3d0785d80683940296fb8d3c9762f726034dee: 2 lanes in 1 chunks
+2026-12-25 14:40:46.295+01:00 [INFO ] GRPC, new incoming connection 2cf9038a-d54e-4543-8126-1b9304736d57@127.0.0.1:59070 #1
+2026-12-25 14:40:46.347+01:00 [INFO ] Accepted block 40b3316b2c93806f6a51d41fe89b3c0355cda81574ba01a22c0a9cffe42c364e via submit block
+2026-12-25 14:40:46.553+01:00 [INFO ] GRPC, end connection 2cf9038a-d54e-4543-8126-1b9304736d57@127.0.0.1:59070 #1
+^SIGTERM - shutting down...
+2026-12-25 14:40:46.557+01:00 [INFO ] P2P Server stopped: 127.0.0.1:28111
+2026-12-25 14:40:46.557+01:00 [INFO ] WRPC Server stopped on: 127.0.0.1:28210
+2026-12-25 14:40:46.557+01:00 [INFO ] WRPC Server stopped on: 127.0.0.1:28310
+2026-12-25 14:40:46.557+01:00 [INFO ] GRPC Server stopped on: 127.0.0.1:28110
+2026-12-25 14:40:47.063+01:00 [INFO ] Kaspad has stopped...

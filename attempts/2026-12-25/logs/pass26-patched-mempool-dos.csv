@@ -1,0 +1,7 @@
+case,checks,flip_pos,submit_ms,err
+Shake256f_5chk_last_bad,5,last,21.69,Some(General('Rejected transaction 21a15fd6583b73456846b99ee38d40fee5b05deb0a0c125c91fcef202cf4fcb8: failed to verify the signature script: script units exceeded the amount committed in the input: used=44800341; limit=44609999'))
+Shake256f_5chk_first_bad,5,first,5.87,Some(General('Rejected transaction aa5f80ce5fc4610dc6e5a1682de903a4cf581821ce29392f311a0f61307b2fc8: transaction compute mass of 500934 is larger than max allowed size of 500000'))
+Shake192f_5chk_last_bad,5,last,28.00,Some(General('Rejected transaction fea2e744163e6e08f9d40e4589fdc80b73c8ed027cfdfa90f3d733184f4061db: failed to verify the signature script: script ran, but verification failed'))
+Sha2_128s_15chk_last_bad,15,last,4.25,Some(General('Rejected transaction fcea47c50d43fb617b1dc71d28e2a32da24bc830af8b1e5a4049db159934b708: failed to verify the signature script: script ran, but verification failed'))
+OpWotsC_15chk_last_bad,15,last,1.71,Some(General('Rejected transaction 3bee700af8b0d2f8f815b30d1e8bc1780c85b49d336bd6dc42e218c57840b952: failed to verify the signature script: script ran, but verification failed'))
+Shake192f_5chk_exact_repeat,5,last,3.18,repeat

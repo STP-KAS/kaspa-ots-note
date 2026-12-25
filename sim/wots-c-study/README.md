@@ -93,3 +93,13 @@ Record the exact PID of the node you started and stop only that PID (`kill <PID>
 - `pass19`: Sustained 25-block live TN14 burst of `OpSigHash_P2SH_SINGLE_4000B_70k` (unpatched `2.87 BPS` vs patched `100.62 BPS`) + single-block & 6-flag cycling verification.
 - `pass20`: Final live TN14 covenant & stack-memory CPU/RSS sweep (`OpCat`, `OpDup`, `OpTxOutputSpkSubstr`, `OpTxInputSpkSubstr`, `OpTxPayloadSubstr`).
 - [patches/opsighash-cache-and-pricing-045eb46a.patch](patches/opsighash-cache-and-pricing-045eb46a.patch): local 86-line proof-of-fix patch adding a 6-slot per-input `sighash_cache` and cache-miss Blake2b pricing to `OpSigHash` (not submitted upstream).
+
+## Waves 9–11 subcommands (Passes 21–26, `pq` HEAD `2833a3d`)
+
+- `pass21`: 111,500-case QuHash queue, bucket, reorg and wire-decoder fuzz.
+- `pass22`: `Hash384` hasher comparison, honest and offline-collision workloads.
+- `pass23`: live TN14 UTXO churn, sibling conflicts, combined PQ burst, two-node commitment match.
+- `pass24`: clean restart and `SIGKILL` persistence check (`PASS24_STEP`).
+- `pass25`: pruning-point sync verification (`PASS25_STEP`).
+- `pass18` was reused for Pass 26 before/after mempool measurements.
+- [patches/opsphincs-mempool-negative-cache-2833a3d.patch](patches/opsphincs-mempool-negative-cache-2833a3d.patch): local bounded mempool negative cache (not submitted upstream).

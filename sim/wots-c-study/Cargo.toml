@@ -10,7 +10,11 @@ kaspa-addresses = { path = "../rusty-kaspa/crypto/addresses" }
 kaspa-consensus-core = { path = "../rusty-kaspa/consensus/core" }
 kaspa-grpc-client = { path = "../rusty-kaspa/rpc/grpc/client" }
 kaspa-hashes = { path = "../rusty-kaspa/crypto/hashes" }
+hashbrown = "0.15"
 kaspa-pow = { path = "../rusty-kaspa/consensus/pow" }
+kaspa-quhash = { path = "../rusty-kaspa/crypto/quhash", features = ["parallel"] }
+kaspa-quhash-store = { path = "../rusty-kaspa/consensus/quhash-store", features = ["test-utils"] }
+rocksdb = "0.24.0"
 kaspa-rpc-core = { path = "../rusty-kaspa/rpc/core" }
 kaspa-txscript = { path = "../rusty-kaspa/crypto/txscript" }
 kaspa-txscript-errors = { path = "../rusty-kaspa/crypto/txscript/errors", features = ["std"] }

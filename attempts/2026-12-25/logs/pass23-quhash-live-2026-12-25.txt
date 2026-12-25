@@ -1,0 +1,20 @@
+=== PASS 23: Heavy Live TN14 QuHash Stress (10k+ UTXO Churn, 60-Blk Burst, Live Reorg, Combined Full-PQ) ===
+Node A RPC: grpc://127.0.0.1:28110 (PID 1405005) | Node B RPC: Some("grpc://127.0.0.1:28120")
+Mining 1,540 blocks for coinbase maturity...
+Matured 539 coinbases (virtual_daa=1540). Baseline RSS=175.8 MB
+
+--- 23A-1: Building 10,000 live UTXOs (100 blocks x 100 creates/block, 1-in/20-out) ---
+  23A-1 (10,000 UTXOs created, 100 blks): submit_total=0.291s | BPS=343.13 | min=2.11 p50=2.80 p95=3.94 max=5.02ms | RSS=197.0MB CPU=4.8%
+
+--- 23A-2: Sustained 60-Block UTXO Create/Spend Storm (200 net QuHash events/blk, 10,000+ live UTXOs) ---
+  23A-2 (60-blk UTXO storm, 12,000 events): submit_total=0.395s | BPS=152.04 | min=5.41 p50=6.51 p95=7.98 p99=8.10 max=9.18ms | lag=+0.00s | RSS=223.2MB CPU=12.3%
+
+--- 23B: Live DAG Sibling Forks & Conflicting-Spend Blue/Red Merges (20 blocks) ---
+  23B (10 conflicting-spend sibling merges, 20 fork blks): min=1.14 p50=1.79 max=4.40ms | RSS=226.1MB
+
+--- 23C: Combined Full-PQ 25-Block Sustained Burst (QuHash churn + OpWotsC + OpSphincs Sha2_128s + OpSigHash) ---
+  23C (25-blk Full-PQ + QuHash burst): submit_total=0.140s | BPS=178.04 | min=4.58 p50=5.52 p95=6.88 max=8.28ms | lag=+0.00s | RSS=237.3MB CPU=3.2%
+
+Node A final sink: b8e1a39c7a8d532b87ddf9f9d44db9fa2681ac1c7f12997dd25d8fd402170bc1 | DAA=1780 | utxo_commitment (QuHash)=88d21e1015b4f59d43a6fb2f5a34c81c8492e7caf9900f75312eb57b83112184
+Node B CONVERGED: sink=b8e1a39c7a8d532b87ddf9f9d44db9fa2681ac1c7f12997dd25d8fd402170bc1 | DAA=1780 | utxo_commitment=88d21e1015b4f59d43a6fb2f5a34c81c8492e7caf9900f75312eb57b83112184 (BIT-EXACT MATCH!)
+PASS 23 COMPLETE.

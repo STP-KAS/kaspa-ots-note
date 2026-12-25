@@ -1,0 +1,5 @@
+phase,blocks,events_total,submit_total_s,sustained_bps,min_ms,p50_ms,p95_ms,p99_ms,max_ms,lag_s,rss_mb,cpu_pct
+23A1_fanout_10k_utxos,100,10500,0.291,343.13,2.11,2.80,3.94,4.64,5.02,0.00,197.0,4.8
+23A2_churn_60blk_12k_events,60,12000,0.395,152.04,5.41,6.51,7.98,8.10,9.18,0.00,223.2,12.3
+23B_dag_conflicting_siblings,20,40,0.038,528.02,1.14,1.79,2.93,4.40,4.40,0.00,226.1,0.0
+23C_combined_full_pq_25blk,25,2100,0.140,178.04,4.58,5.52,6.88,8.28,8.28,0.00,237.3,3.2

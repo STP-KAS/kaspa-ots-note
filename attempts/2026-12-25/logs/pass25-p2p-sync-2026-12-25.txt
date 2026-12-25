@@ -1,0 +1,8 @@
+  [PP Move #1] block=300 DAA=300 pp=9f006309d8fb898badff3841e544984130adabca3c055019b0449ab27ab27be6 pp_quhash=3a9e088a21a2eb1f15f504c83cfdbcce62694e13b81b7567669f2cae20b1f4b6
+  [PP Move #2] block=400 DAA=400 pp=03946921afa3793df9cc0ba7db3d0785d80683940296fb8d3c9762f726034dee pp_quhash=9aead7b7cd720c94e0781abda7536dcbac5d9ba4fd4b630471af824390b402bb
+NODE A READY (40.29s): blocks=400 churn_txs=1540 live_utxos=1939 pp_moves=2 DAA=400 pp=03946921afa3793df9cc0ba7db3d0785d80683940296fb8d3c9762f726034dee pp_quhash=9aead7b7cd720c94e0781abda7536dcbac5d9ba4fd4b630471af824390b402bb tip_quhash=009fd1b4f0512196a0c02fc30e2fcbec9dfff5b2eccf8fd7556262c0554d8138
+--- 25A: Normal Verifiable P2P v12 QuHash Pruning-Point Sync (Node B) ---
+25A_NodeB_Normal VERIFIED (0.25s): DAA=400 pp=03946921afa3793df9cc0ba7db3d0785d80683940296fb8d3c9762f726034dee pp_quhash=9aead7b7cd720c94e0781abda7536dcbac5d9ba4fd4b630471af824390b402bb tip_quhash=009fd1b4f0512196a0c02fc30e2fcbec9dfff5b2eccf8fd7556262c0554d8138 (BIT-EXACT MATCH!)
+--- 25B: Interrupted SIGKILL Mid-Sync + Resume (Node C) ---
+Node C SIGKILLed mid-IBD; restarting on same appdir...
+25B_NodeC_SIGKILL_Resumed VERIFIED (0.25s): DAA=400 pp=03946921afa3793df9cc0ba7db3d0785d80683940296fb8d3c9762f726034dee pp_quhash=9aead7b7cd720c94e0781abda7536dcbac5d9ba4fd4b630471af824390b402bb tip_quhash=009fd1b4f0512196a0c02fc30e2fcbec9dfff5b2eccf8fd7556262c0554d8138 (BIT-EXACT MATCH!)

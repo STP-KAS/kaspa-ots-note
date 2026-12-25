@@ -30,6 +30,12 @@ Native `OpWotsC` (`0xdd`) on `kaspanet/rusty-kaspa` branch `pq` (PR #1201, commi
 | 00 attempt 5 | Across 10,000 signing trials and 500 seeds over `w ∈ {16, 32, 64, 256}`, what is the full WOTS+C Pareto frontier, 10-BPS DAG conflict-race bit drop, and `k = 6..10` live forgery cliff? | [00/5](2026-12-25/00/5.md) |
 | 00 attempt 6 | Across a full 20-hop `OpWotsC` covenant vault lifecycle, how do mass and bytes evolve, where does KIP-0009 storage mass kill hop 20, and how do 4 intermediate-hop attacks behave? | [00/6](2026-12-25/00/6.md) |
 | 00 attempt 7 | In a 100-block (10 s @ 10 BPS) mixed-traffic & fee-market simulator, what TPS, bandwidth, mempool backlog, and 1-thread vs 8-core validation times emerge? | [00/7](2026-12-25/00/7.md) |
+| 12 attempt 26 | Does a bounded mempool negative cache reduce repeated invalid `OpSphincs` submissions on `2833a3d`, and is `OpSigHash` still uncached? | [12/26](2026-12-25/12/26.md) |
+| 12 attempt 25 | Do normal and interrupted pruning-point syncs converge to the same QuHash roots after two pruning-point moves? | [12/25](2026-12-25/12/25.md) |
+| 12 attempt 24 | Does QuHash storage reopen cleanly after clean restarts and mid-ingestion `SIGKILL`? | [12/24](2026-12-25/12/24.md) |
+| 12 attempt 23 | Does live TN14 QuHash validation stay inside the 10-BPS budget under UTXO churn, sibling conflicts and combined PQ load? | [12/23](2026-12-25/12/23.md) |
+| 12 attempt 22 | Does an unseeded identity hasher speed up `Hash384` maps safely under offline collision grinding? | [12/22](2026-12-25/12/22.md) |
+| 12 attempt 21 | Do QuHash queue, event-bucket and wire-decoder paths panic or accept corrupted sync bytes across 111,500 cases? | [12/21](2026-12-25/12/21.md) |
 | 12 attempt 20 | Do `OpCat`, `OpDup`, or `OpTx*Substr` hide any remaining CPU or RSS DoS on `045eb46a`, and what is the final 8-wave security matrix (Passes 1–20)? | [12/20](2026-12-25/12/20.md) |
 | 12 attempt 19 | What is the live 25-block sustained BPS of unpatched `OpSigHash` (`0xdc`) on `045eb46a`, and does a per-input sighash cache + Blake2b pricing patch restore >10 BPS? | [12/19](2026-12-25/12/19.md) |
 | 12 attempt 18 | How do `ComputeBudget` griefing, invalid-signature mempool CPU burn, and mempool-vs-consensus asymmetries behave on live TN14 `kaspad` (`045eb46a`)? | [12/18](2026-12-25/12/18.md) |

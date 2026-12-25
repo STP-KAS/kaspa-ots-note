@@ -1,0 +1,5 @@
+suite,cases,passed,panics,elapsed_ms,rss_mb
+queue_and_reorg,25500,25500,0,86.48,41.5
+event_bucket_and_utxo,25000,25000,0,13.00,41.7
+wire_decoder_fuzz,60000,60000,0,76.80,41.7
+parallel_determinism,1000,1000,0,10.27,42.4

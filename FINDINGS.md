@@ -556,3 +556,51 @@ No mainnet transaction was sent. No second issue was opened. Upstream has no com
 **Why.** Byte-proportional script-unit charges and transient-mass limits already bound the remaining covenant and stack-memory opcodes cleanly, closing the 8-wave (Passes 1–20, Findings 29–48) TN14 PQ security study.
 
 **How.** [25 December 12 attempt 20](attempts/2026-12-25/12/20.md) (**A**, includes the full 8-Wave Executive Security Matrix).
+
+## 49. QuHash queue, bucket and wire-decoder fuzz on `pq` `2833a3d`: 111,500 cases, 0 panics
+
+**What.** In-process release harness over `kaspa-quhash` and `kaspa-quhash-store` at `2833a3d` (QuHash #1208 `ecc77c8b`, #1209 `b8461100`, #1210 `09e0976b`, #1211 `08c68625`; #1207 `2833a3dd` is the field-tower commit on top). 25,500 queue/drain/reorg cases, 25,000 event-bucket cases, 60,000 `metadata authentication`/`FrameDecoder` mutations, and 1,000 parallel determinism cases: **111,500** total, **0** panics. Upstream QuHash unit tests passed (17 + 27 + 3 + 21).
+
+**Why.** No decoder panic or queue-position invariant break was observed. This does not replace a live adversarial P2P peer.
+
+**How.** [25 December 12 attempt 21](attempts/2026-12-25/12/21.md) (**A**).
+
+## 50. An unseeded identity hasher on `Hash384` keys is 41.1× slower under offline collision grinding; current QuHash hashers are not
+
+**What.** On 100,000 honest `Hash384` keys, insert+lookup+remove took 20.32 ms (`std` SipHash), 8.56 ms (FoldHash), 4.83 ms (unseeded identity) and 4.82 ms (seeded mix). 4,096 real UTXO digests were ground in 8.48 s so their identity-hash bucket collided. On that set the unseeded identity hasher took 2.74 ms, against 0.07 ms for the seeded mix, 0.09 ms for FoldHash and 0.27 ms for SipHash.
+
+**Why.** `Hash384` is derived from spender-chosen UTXO data, so identity hashing is grindable without proof of work. The maps currently in QuHash use SipHash or FoldHash. A seeded fast hasher keeps the honest speedup.
+
+**How.** [25 December 12 attempt 22](attempts/2026-12-25/12/22.md) (**A** microbenchmark, **B** for node-level impact).
+
+## 51. Live TN14 QuHash validation under 10,000-UTXO churn, sibling conflicts and a combined PQ burst stays under 10 ms p50
+
+**What.** On isolated TN14 `kaspad` `2833a3d`: 10,000-UTXO build p50 **2.80 ms** (343.13 BPS); 60-block create/spend storm p50 **6.51 ms**, max **9.18 ms**, **152.04 BPS**, lag **+0.00 s**; 20 sibling-conflict blocks p50 **1.79 ms**; 25-block combined QuHash + `OpWotsC` + `OpSphincs` + `OpSigHash` burst p50 **5.52 ms**, **178.04 BPS**, lag **+0.00 s**. A second node matched the sink commitment. 0 disqualified blocks, 0 panics.
+
+**Why.** These workloads stayed inside the 100 ms 10-BPS budget. The sibling test is repeated one-block conflicts, not a deep reorg.
+
+**How.** [25 December 12 attempt 23](attempts/2026-12-25/12/23.md) (**A**).
+
+## 52. QuHash state reopens cleanly after 3 clean restarts and 3 mid-ingestion `SIGKILL` cycles and matches a fresh replay
+
+**What.** After 3 `SIGTERM` restarts and 3 `SIGKILL` cycles during churn, Node A reopened and continued. Final DAA 1148 commitment `18da0096…80f5` matched a fresh Node B bit-for-bit. 0 corruption lines.
+
+**Why.** Persistent QuHash storage survived the tested restart and kill cycles.
+
+**How.** [25 December 12 attempt 24](attempts/2026-12-25/12/24.md) (**A**).
+
+## 53. Pruning-point sync from a node past two pruning-point moves matches bit-for-bit, including after one interrupted IBD
+
+**What.** With shortened test pruning parameters (`pruning_depth = 200`), Node A advanced through two pruning-point moves (400 blocks, 1,540 churn txs). Node B synced normally. Node C was `SIGKILL`ed after IBD headers-proof started and restarted on the same data directory. Both matched Node A's pruning point, pruning-point QuHash `9aead7b7…02bb` and tip QuHash `009fd1b4…8138`.
+
+**Why.** Normal sync and this one interrupted IBD converged. The interrupt is not shown to have landed inside a QuHash chunk.
+
+**How.** [25 December 12 attempt 25](attempts/2026-12-25/12/25.md) (**A**).
+
+## 54. `OpSigHash` is still uncached on `2833a3d`; a bounded negative cache cuts an exact invalid-`OpSphincs` repeat from 22.33 ms to 3.18 ms but not a distinct-transaction flood
+
+**What.** Source on `2833a3d` still recomputes `OpSigHash` with no cache. A local mempool negative cache (witness-inclusive full hash, 4,096 entries, 60 s TTL; `kaspa-mining` 53/53 tests) reduced the exact repeat of one invalid `Shake192f` submission from **22.33 ms** to **3.18 ms**. The 50-transaction sequential flood, which changes `lock_time` each time, stayed at **22.60** vs **22.93 ms/tx**.
+
+**Why.** Keying by the full transaction hash avoids poisoning a valid witness that shares a transaction id, and it also means a flood that changes any hashed field misses the cache.
+
+**How.** [25 December 12 attempt 26](attempts/2026-12-25/12/26.md) (**A**). Patch: [sim/wots-c-study/patches/opsphincs-mempool-negative-cache-2833a3d.patch](sim/wots-c-study/patches/opsphincs-mempool-negative-cache-2833a3d.patch).

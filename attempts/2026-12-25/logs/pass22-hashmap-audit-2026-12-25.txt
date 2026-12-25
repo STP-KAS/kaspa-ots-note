@@ -1,0 +1,15 @@
+=== PASS 22: Maxim Biryukov HashMap Review Audit — Honest Speedup vs Offline Hash384 Collision-Grinding DoS ===
+--- 1. Honest Workload (100,000 Hash384 keys: insert + lookup + remove) ---
+  std_SipHash13 (view.rs/import)     ins=  7.68ms  get=  6.09ms  rem=  6.55ms  tot= 20.32ms
+  hashbrown_FoldHash (SpendSet)      ins=  3.60ms  get=  2.17ms  rem=  2.79ms  tot=  8.56ms
+  Unseeded_Identity (BlockHasher)    ins=  1.40ms  get=  1.11ms  rem=  2.32ms  tot=  4.83ms
+  Seeded_MixHasher (recommended)     ins=  1.45ms  get=  1.27ms  rem=  2.10ms  tot=  4.82ms
+
+--- 2. Adversarial Offline Hash384 Collision-Grinding (4,096 real UTXOs, 0 PoW required) ---
+  Grinded 4096 colliding real UTXO Hash384s (33662289 BLAKE2b hashes) in 8.48 s (ZERO PoW!)
+  std_SipHash13                      ins=   0.14ms  get=   0.12ms  tot=   0.27ms
+  hashbrown_FoldHash                 ins=   0.05ms  get=   0.04ms  tot=   0.09ms
+  Unseeded_Identity (VULNERABLE!)    ins=   1.49ms  get=   1.24ms  tot=   2.74ms
+  Seeded_MixHasher (SAFE+FAST)       ins=   0.03ms  get=   0.04ms  tot=   0.07ms
+  Slowdown of Unseeded_Identity vs Seeded_MixHasher under 4,096 offline-grinded UTXOs: 41.1x!
+PASS 22 COMPLETE.

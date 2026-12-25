@@ -1,0 +1,9 @@
+workload,hasher,n_keys,insert_ms,lookup_ms,remove_ms,total_ms
+honest_100k,std_SipHash13,100000,7.68,6.09,6.55,20.32
+honest_100k,hashbrown_FoldHash,100000,3.60,2.17,2.79,8.56
+honest_100k,Unseeded_Identity,100000,1.40,1.11,2.32,4.83
+honest_100k,Seeded_MixHasher,100000,1.45,1.27,2.10,4.82
+adversarial_4096_colliding,std_SipHash13,4096,0.14,0.12,0.00,0.27
+adversarial_4096_colliding,hashbrown_FoldHash,4096,0.05,0.04,0.00,0.09
+adversarial_4096_colliding,Unseeded_Identity,4096,1.49,1.24,0.00,2.74
+adversarial_4096_colliding,Seeded_MixHasher,4096,0.03,0.04,0.00,0.07
