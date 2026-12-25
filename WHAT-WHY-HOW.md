@@ -924,3 +924,8 @@ Sorry for the time.
 
 - [Attempt 15](attempts/2026-12-25/11/15.md): Live TN14 `kaspad` verification of merged upstream PR #1214 (`045eb46a`) across all 12 FIPS 205 `OpSphincs` sets (18.45–26.40 ms p50; 34.31 BPS 25-block `Shake256f` burst; +0.00 s lag).
 - [Attempt 16](attempts/2026-12-25/11/16.md): RustCrypto `slh-dsa 0.2.0` maturity & safety audit (0 `unsafe`, 0 panics across 56,204 adversarial `TxScriptEngine` cases, flat RSS, pre-verification unit charging).
+
+### Wave 7 (25 December 2026, Passes 17–18)
+
+- [Attempt 17](attempts/2026-12-25/12/17.md): Adversarial audit of `OpWotsC` (54,368 cases, 0 panics), `OpSigHash` (**live consensus 10-BPS break: 176.75–348.85 ms** via uncached `SIG_HASH_SINGLE` output SPK), and hash opcodes (all < 20 ms).
+- [Attempt 18](attempts/2026-12-25/12/18.md): `ComputeBudget` off-by-1 & 0.50 tKAS block-stuffing griefing, 22.8 ms unbilled invalid-`OpSphincs` mempool CPU burn (no rejection cache), and mempool-vs-consensus asymmetry matrix.

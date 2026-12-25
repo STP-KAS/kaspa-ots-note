@@ -331,3 +331,8 @@ Ethereum Foundation, 6 December, BN254. The post his opcode note quotes.
 
 - **Live TN14 verification of merged upstream PR #1214 ([Pass 15](attempts/2026-12-25/11/15.md), Finding 43, **A**):** On merged `pq` HEAD `045eb46a` (`661k–8.91M` units), the old 196-check `Shake192f` block is rejected (`Reject(BlockInvalid)`), all 12 FIPS 205 sets validate in **18.45–26.40 ms p50** (1.43× spread), and a 25-block `Shake256f` burst sustains **34.31 BPS** (+0.00 s lag, 0 disqualified blocks).
 - **At-scale RustCrypto `slh-dsa 0.2.0` audit ([Pass 16](attempts/2026-12-25/11/16.md), Finding 44, **A**):** **0** `unsafe` blocks, **0** panics across **56,204** adversarial `TxScriptEngine` cases, `12/12` + `132/132` cross-set isolation, pre-verification script-unit charging on malformed keys/sigs, and flat RSS (+0.1 MB on 11,000 49 KB `Shake256f` payloads).
+
+### Wave 7 additions (25 December 2026, Passes 17–18)
+
+- **Live consensus 10-BPS break in `OpSigHash` (`0xdc`) on `pq` HEAD `045eb46a` ([Pass 17](attempts/2026-12-25/12/17.md), Finding 45, **A**):** Unpriced/uncached `OpSigHash(SIG_HASH_SINGLE)` reaches **176.75 ms p50** (1.5 KB output SPK) and **348.85 ms p50** (4.0 KB output SPK, `2.87 BPS`) in valid consensus blocks; `OpWotsC` (54,368 fuzz cases, 0 panics), hash opcodes (< 16 ms), and mixed PQ blocks (26.61 ms) are clean.
+- **Mempool CPU burn & `ComputeBudget` boundaries ([Pass 18](attempts/2026-12-25/12/18.md), Finding 46, **A**):** Over-commit stuffing costs `0.50 tKAS` for 99.1% compute mass; invalid-at-end `Shake192f`/`Shake256f` burns `22.5–22.8 ms` unbilled CPU per submission with no rejection cache (99.7–139.6% CPU under flood); `p2sh_sig_scanner` does not count `OpSigHash`.

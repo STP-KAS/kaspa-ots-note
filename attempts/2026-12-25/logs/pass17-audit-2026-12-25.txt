@@ -1,0 +1,37 @@
+=== PASS 17: Adversarial Audit of OpWotsC, OpSigHash, & Hash Opcodes (pq HEAD 045eb46a) ===
+Initial RSS: 5.60 MB (VmHWM: 5.60 MB)
+
+--- PART 17A: OpWotsC (0xdd) Charge-Ordering & 52,000+ Adversarial Fuzz Suite ---
+  Valid OpWotsC (tag=0, pk=32B, sig=1728B): used_units=139001 -> Ok(())
+  Missing stack items (0 items)          -> used_units=      0 err=InvalidStackOperation(1, 0)
+  Invalid tag (-1)                       -> used_units=      0 err=InvalidWotsCParameterSet(-1)
+  Invalid tag (1)                        -> used_units=      0 err=InvalidWotsCParameterSet(1)
+  Wrong msg_hash len (31B)               -> used_units=      0 err=InvalidState("message hash must be 32 bytes")
+  Wrong pubkey len (31B)                 -> used_units=      0 err=InvalidWotsCPublicKeyLength(31)
+  Wrong sig len (len-1)                  -> used_units=      0 err=InvalidWotsCSignatureLength(1727)
+  Valid lens, bad counter/sum            -> used_units= 139000 err=EvalFalse
+  Valid lens, bad chain word             -> used_units= 139000 err=EvalFalse
+  17A-1 Tag & underflow:       cases=  2000 panics=0 unexp_ok=0 dt=    1.1ms RSS=6.8MB
+  17A-2 Length boundaries:     cases= 10368 panics=0 unexp_ok=0 dt=   12.0ms RSS=6.9MB
+  17A-3 Degenerate & bitflips: cases= 18000 panics=0 unexp_ok=0 dt=  353.5ms RSS=7.4MB
+  17A-4 Random valid-len:      cases= 24000 panics=0 unexp_ok=0 dt=   23.3ms RSS=7.4MB
+  OpWotsC fuzz summary: TOTAL=54368 PANICS=0 UNEXP_OK=0 RSS=5.60->7.38MB (HWM=7.38MB)
+
+--- PART 17B-1: OpSigHash (0xdc) 256-Byte Flag Sweep ---
+  256-byte sweep: panics=0 valid_flags=6 -> [(1, 32), (2, 32), (4, 32), (129, 32), (130, 32), (132, 32)]
+
+--- PART 17B-2 & 17C: Live Isolated TN14 kaspad Amplification Matrix (grpc://127.0.0.1:28110) ---
+Mining 1035 blocks for coinbase maturity...
+Matured 34 coinbases (virtual_daa=1035).
+  Total matured coinbases available: 64
+  OpSigHash_P2SH_ALL_35B_out_75k         calls= 75000 units=  2925041 C=254769 T= 900836 | VM=  58.00ms | live min=  60.14 p50=  60.84 max=  61.23ms -> ELEVATED_>=50MS
+  OpSigHash_P2SH_SINGLE_1500B_70k        calls= 70000 units=  2730041 C=253995 T= 846700 | VM= 175.81ms | live min= 176.66 p50= 176.75 max= 177.86ms -> BREAKS_100MS_DOS
+  OpSigHash_P2SH_SINGLE_4000B_70k        calls= 70000 units=  2730041 C=281495 T= 856700 | VM= 346.74ms | live min= 348.85 p50= 348.85 max= 349.53ms -> BREAKS_100MS_DOS
+  OpBlake3_0B_floor_75k                  calls= 75000 units=  2850039 C=254068 T= 900832 | VM=  11.60ms | live min=  14.11 p50=  14.17 max=  15.27ms -> SAFE_<50MS
+  OpSHA256_0B_floor_75k                  calls= 75000 units=  2850039 C=254068 T= 900832 | VM=  13.15ms | live min=  15.90 p50=  15.96 max=  16.05ms -> SAFE_<50MS
+  OpBlake3WithKey_0B_floor_60k           calls= 60000 units=  4200105 C=222601 T= 720964 | VM=  12.12ms | live min=  13.55 p50=  13.63 max=  14.48ms -> SAFE_<50MS
+  OpBlake3_200KB_x60                     calls=    60 units= 24002317 C=440749 T= 801556 | VM=   2.32ms | live min=   6.21 p50=   6.39 max=   6.80ms -> SAFE_<50MS
+  OpSHA256_200KB_x60                     calls=    60 units= 24002317 C=440749 T= 801556 | VM=   8.30ms | live min=  12.60 p50=  12.67 max=  12.83ms -> SAFE_<50MS
+  Mixed_4xShake256f_60xWotsC_10xSigH     calls=    74 units= 44288655 C=495408 T= 208992 | VM=  17.19ms | live min=  26.49 p50=  26.61 max=  26.93ms -> SAFE_<50MS
+
+PASS 17 COMPLETE in 123.69s.

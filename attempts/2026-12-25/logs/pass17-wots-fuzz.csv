@@ -1,0 +1,5 @@
+category,cases,panics,unexpected_ok,elapsed_ms,rss_mb,hwm_mb
+17A1_tag_underflow,2000,0,0,1.12,6.82,6.82
+17A2_length_boundaries,10368,0,0,11.99,6.88,6.88
+17A3_degenerate_bitflips,18000,0,0,353.45,7.38,7.38
+17A4_random_valid_len,24000,0,0,23.27,7.38,7.38

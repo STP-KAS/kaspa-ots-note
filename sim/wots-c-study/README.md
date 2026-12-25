@@ -82,3 +82,8 @@ Record the exact PID of the node you started and stop only that PID (`kill <PID>
 
 - `pass15`: Live isolated TN14 `kaspad` verification of merged upstream PR #1214 (`045eb46a`) across all 12 FIPS 205 `OpSphincs` sets + 25-block sustained burst on the slowest set (`Shake256f`).
 - `pass16`: In-process RustCrypto `slh-dsa 0.2.0` conformance, 12×12 cross-set matrix, 8-thread determinism, PR #1214 charge-ordering check, and 56,204-case adversarial `TxScriptEngine` stress/fuzz suite.
+
+## Wave 7 subcommands (Passes 17–18, `pq` HEAD `045eb46a`)
+
+- `pass17`: `OpWotsC` 54,368-case adversarial fuzz suite, `OpSigHash` 256-byte flag sweep, and live isolated TN14 amplification matrix (`OpSigHash`, `OpBlake3`, `OpSHA256`, `OpBlake3WithKey`, mixed PQ).
+- `pass18`: Live `ComputeBudget` off-by-1 & block-stuffing griefing test, invalid-sig mempool CPU flood, and mempool-vs-consensus asymmetry matrix.

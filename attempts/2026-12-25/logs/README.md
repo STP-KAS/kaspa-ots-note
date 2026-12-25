@@ -20,3 +20,5 @@ Copied unchanged from the study's log directory. Synthetic loopback tests only: 
 | `pass14-hybrid-vault-2026-12-25.txt`, `pass14-hybrid-vault.csv`, `pass14-tn14-stock-kaspad.log` | Pass 14 (0 disqualified blocks) |
 | `pass15-pr1214-live-2026-12-25.txt`, `pass15-pr1214-12set-table.csv`, `pass15-pr1214-live.csv`, `pass15-tn14-pr1214-kaspad.log` | Pass 15 — merged PR #1214 (`045eb46a`) live 12-set matrix & 25-block `Shake256f` burst (0 disqualified blocks) |
 | `pass16-slhdsa-audit-2026-12-25.txt`, `pass16-slhdsa-fuzz.csv` | Pass 16 — RustCrypto `slh-dsa 0.2.0` 56,204-case adversarial audit |
+| `pass17-audit-2026-12-25.txt`, `pass17-wots-fuzz.csv`, `pass17-live-amp.csv`, `pass17-tn14-kaspad.log` | Pass 17 — `OpWotsC` 54,368-case fuzz + live `OpSigHash` 348.85 ms consensus DoS + hash/mixed matrix |
+| `pass18-mempool-2026-12-25.txt`, `pass18-mempool-dos.csv`, `pass18-asymmetry.csv`, `pass18-tn14-kaspad.log` | Pass 18 — `ComputeBudget` griefing, invalid-sig mempool flood & mempool-vs-consensus matrix |
