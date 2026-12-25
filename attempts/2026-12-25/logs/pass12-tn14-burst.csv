@@ -1,0 +1,4 @@
+burst,blocks,total_s,eff_bps,min_ms,p50_ms,p95_ms,max_ms,lag_25blk_s,extrap_100blk_lag_s,peak_rss_mb,peak_cpu_pct,daa_delta
+Burst_Adv_Shake192f_1in,25,18.862,1.33,743.18,750.60,777.79,781.18,16.36,65.45,190.4,109.9,25
+Burst_Adv_OpWotsC_1in,25,0.683,36.58,26.34,27.33,28.06,28.86,0.00,0.00,190.9,69.9,25
+Burst_Honest_OpWotsC_123tx,25,0.538,46.50,20.05,21.26,24.49,25.44,0.00,0.00,214.3,59.9,25

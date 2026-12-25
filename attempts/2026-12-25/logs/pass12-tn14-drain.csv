@@ -1,0 +1,4 @@
+batch,tx_count,admit_ms,admit_tps,drain_blocks,txs_per_block,gbt_p50_ms,gbt_max_ms,drain_total_ms
+Drain_Honest_OpWotsC_400,400,145.9,2740.9,4,126+126+126+22,20.57,22.56,981.2
+Drain_Honest_Sha2_128s_80,80,72.1,1109.2,3,30+30+20,25.40,26.09,443.9
+Drain_Honest_Shake128f_40,40,166.2,240.7,3,14+14+12,29.76,30.48,383.5

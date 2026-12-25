@@ -1,0 +1,48 @@
+mod audit;
+mod bench;
+mod covenant;
+mod forge;
+mod pass5;
+mod pass6;
+mod pass7;
+mod pass8;
+mod pass9;
+mod pass10;
+mod wave4;
+mod wots;
+
+fn main() {
+    let arg = std::env::args().nth(1).unwrap_or_else(|| "all".to_string());
+    match arg.as_str() {
+        "audit" => audit::run_audit(),
+        "bench" => bench::run_bench(),
+        "forge" => forge::run_forge(),
+        "covenant" => covenant::run_covenant(),
+        "pass5" => pass5::run_pass5(),
+        "pass6" => pass6::run_pass6(),
+        "pass7" => pass7::run_pass7(),
+        "pass8" => pass8::run_pass8(),
+        "pass9" => pass9::run_pass9(),
+        "pass10" => pass10::run_pass10(),
+        "wave4" => wave4::run_wave4(),
+        "wave2" => {
+            pass5::run_pass5();
+            println!();
+            pass6::run_pass6();
+            println!();
+            pass7::run_pass7();
+            println!();
+            pass8::run_pass8();
+        }
+        "all" => {
+            audit::run_audit();
+            println!();
+            bench::run_bench();
+            println!();
+            forge::run_forge();
+            println!();
+            covenant::run_covenant();
+        }
+        other => panic!("unknown subcommand: {other}"),
+    }
+}

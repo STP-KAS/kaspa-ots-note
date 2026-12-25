@@ -1,0 +1,101 @@
+=== PASS 1: OpWotsC (0xdd) CORRECTNESS, SEMANTICS & EDGE-CASE AUDIT ===
+[PASS] valid_wots_c_verify: res=Ok(()), used_script_units=139001, used_sig_ops=0, sign_tries=142
+[PASS] exact_script_unit_boundary: limit=139001 -> Ok(()); limit=139000 -> Err(ExceededCommittedScriptUnits { used: 139001, limit: 139000 })
+[PASS] pq_activation_gating: pq_enabled=false -> Err(InvalidOpcode("Opcode<0xdd>{ data:[] }")), used_units=0
+[PASS] parameter_set_tag_validation_before_charge: all 8 non-zero tags rejected with InvalidWotsCParameterSet before 139,000-unit charge
+[PASS] missing_tag_rejected: missing tag -> Err(NumberTooBig("numeric value encoded as [af, 2, 98, be, be, 22, d1, 59, 4d, 7d, f2, a1, 1, c7, 60, 6b, b1, c8, 51, 52, 43, c3, 6a, 9f, 35, 3e, 37, 2e, cb, 79, 8b, b6] is 32 bytes which exceeds the max allowed of 8"))
+[PASS] stack_underflow_0_to_3_items: n=0 -> InvalidStackOperation(1,0); n=1,2,3 -> InvalidStackOperation(3,0/1/2)
+[PASS] malformed_lengths_rejected_before_charge: sig(0,1,1727,1729), pk(0,31,33), msg(0,31,33) all rejected before 139,000-unit charge
+[PASS] off_by_one_digit_sums_rejected: sum=805 -> Err(EvalFalse) (u=139000), sum=807 -> Err(EvalFalse) (u=139000)
+[PASS] chain_51_domain_and_sum_distribution: 100k samples: chain[51] in {0: 49921, 16: 50079, other: 0}; mean_sum=798.380 (theory 798.500); hits(806)=615 (p=0.00615, avg_tries=162.6)
+[PASS] stack_preservation_underneath_opwotsc: res=Ok(())
+[PASS] p2sh_opsighash_opwotsc_and_tamper_reject: redeem_len=37 B, sig_script_len=1769 B, used_units=139140, p2sh_sig_scanner_count=1, valid=Ok(()), tampered=Err(EvalFalse)
+[PASS] stateless_opcode_accepts_replay: two identical OpWotsC calls in one script -> Ok(()), used_units=278002 (one-time discipline remains at UTXO/covenant layer)
+=== PASS 1 SUMMARY: 12 passed, 0 failed ===
+
+=== PASS 2: VERIFICATION LATENCY, MASS BREAKDOWN & BLOCK CAPACITY ===
+
+--- 1. Single-Verification Latency (release mode, Linux 8-core box) ---
+  Direct WOTS+C w=16 (l=64, 2112B)            : median=  44.14 us, mean=  44.26 us, p95=  44.31 us
+  Direct WOTS+C w=32 (l=52, 1728B) [OpWotsC]  : median=  70.53 us, mean=  70.74 us, p95=  70.97 us
+  Direct WOTS+C w=64 (l=43, 1440B)            : median= 119.49 us, mean= 119.96 us, p95= 120.37 us
+  Direct WOTS+C w=256 (l=32, 1088B)           : median= 356.03 us, mean= 357.16 us, p95= 361.81 us
+  Direct Schnorr (secp256k1)              : median=  29.28 us, mean=  30.75 us, p95=  45.43 us
+  Direct SLH-DSA-SHA2-128s (7,856B)       : median= 173.15 us, mean= 173.67 us, p95= 177.93 us
+  VM OpWotsC (0xdd, w=32, 139k units)     : median=  71.12 us, mean=  71.32 us, p95=  71.77 us
+  VM OpCheckSigFromStack (Schnorr)        : median=  34.00 us, mean=  34.19 us, p95=  34.37 us
+  VM OpSphincs (0xdb, Shake128f, 200k u)  : median=2097.19 us, mean=2097.24 us, p95=2122.21 us
+
+--- 2. Mass Breakdown & Full-Block Capacity (500k compute / 1M transient / 500k storage) ---
+  Schnorr P2PK (2-in/1-out)            | sigScript=  66B | units=     0 | C= 2746 T= 1544 S=    0 | txs/blk=182 (checks=364, binds=compute  ) | totC=499772 totT= 281008 | 1-thread blk=13.69 ms
+  WOTS+C + OpSigHash P2SH (2-in/1-out) | sigScript=1769B | units=278280 | C= 6752 T=15168 S=    0 | txs/blk= 65 (checks=130, binds=transient) | totC=438880 totT= 985920 | 1-thread blk= 9.54 ms
+  WOTS+C + OpSigHash P2SH (1-in/2-out) | sigScript=1769B | units=139140 | C= 4041 T= 8084 S=15001 | txs/blk= 33 (checks= 33, binds=storage  ) | totC=133353 totT= 266772 | 1-thread blk= 2.44 ms
+  WOTS+C Covenant Vault (1-in/2-out)   | sigScript=1786B | units=139244 | C= 4103 T= 8292 S=12001 | txs/blk= 41 (checks= 41, binds=storage  ) | totC=168223 totT= 339972 | 1-thread blk= 3.07 ms
+
+--- 3. Max-Checks Fixed-Hash Block Bound (verifying 139,000-unit pricing) ---
+  Fixed-hash 1-tx 350 checks: units=49278719, budget=4927, compute=496458 (FITS), transient=13592, 1-thread=24.80 ms
+  Fixed-hash 1-tx 351 checks: units=49419520, budget=4941, compute=497862 (FITS), transient=13608, 1-thread=24.93 ms
+  Fixed-hash 1-tx 352 checks: units=49560321, budget=4956, compute=499366 (FITS), transient=13624, 1-thread=24.95 ms
+  Fixed-hash 1-tx 353 checks: units=49701122, budget=4970, compute=500770 (EXCEEDS 500k), transient=13640, 1-thread=25.03 ms
+
+=== PASS 3: OpWotsC (w=32, l=52) MULTI-WITNESS KEY REUSE & LIVE FORGERY ===
+
+--- 1. Seed 0x5a*32 Envelope Curve (k = 1..=24 published signatures) ---
+  Sanity k=1: count=1.0, work=256.000000 bits (exact theory = 256.000000)
+  Easiest pair among 24 signatures (seed 0x5a): (12, 22) at 48.69 bits
+  k= 1: sum(min_d)=806, work=256.00 bits
+  k= 2: sum(min_d)=520, work= 61.05 bits
+  k= 3: sum(min_d)=409, work= 41.75 bits
+  k= 4: sum(min_d)=314, work= 29.96 bits
+  k= 5: sum(min_d)=272, work= 25.34 bits
+  k= 6: sum(min_d)=237, work= 22.09 bits
+  k= 7: sum(min_d)=214, work= 20.32 bits
+  k= 8: sum(min_d)=190, work= 18.40 bits
+  k= 9: sum(min_d)=179, work= 17.63 bits
+  k=10: sum(min_d)=152, work= 15.79 bits
+  k=12: sum(min_d)=138, work= 14.88 bits
+  k=16: sum(min_d)=103, work= 12.67 bits
+  k=20: sum(min_d)= 82, work= 11.49 bits
+  k=24: sum(min_d)= 56, work= 10.05 bits
+
+--- 2. 40-Seed Crossing Sweep: OpWotsC (w=32, l=52) vs KOC2 (w=16, l=64) ---
+  k  | OpWotsC w=32 (min / med / max bits) | KOC2 w=16 (min / med / max bits)
+   2 |  52.88 /  63.11 /  83.02              |  61.65 /  71.68 /  85.17
+   3 |  33.43 /  40.87 /  50.44              |  36.72 /  43.62 /  51.16
+   4 |  22.59 /  29.57 /  36.57              |  25.81 /  32.21 /  40.53
+   6 |  16.08 /  20.89 /  25.39              |  18.05 /  21.47 /  25.20
+   8 |  14.03 /  16.90 /  19.58              |  13.63 /  16.70 /  19.32
+  12 |  11.16 /  12.89 /  14.79              |  10.45 /  12.11 /  15.04
+  16 |   9.91 /  11.26 /  12.84              |   8.75 /  10.15 /  11.70
+  24 |   8.76 /   9.50 /  10.90              |   7.47 /   8.26 /   9.47
+
+  Threshold crossings (40 seeds, k needed to reach <= threshold bits):
+  <= 40.0 bits: OpWotsC w=32: 40/40 crossed (min=3, med=4, max=4) | KOC2 w=16: 40/40 crossed (min=3, med=4, max=5)
+  <= 32.0 bits: OpWotsC w=32: 40/40 crossed (min=4, med=4, max=6) | KOC2 w=16: 40/40 crossed (min=4, med=5, max=5)
+  <= 24.0 bits: OpWotsC w=32: 40/40 crossed (min=4, med=6, max=7) | KOC2 w=16: 40/40 crossed (min=5, med=6, max=7)
+  <= 20.0 bits: OpWotsC w=32: 40/40 crossed (min=5, med=7, max=8) | KOC2 w=16: 40/40 crossed (min=6, med=7, max=8)
+
+--- 3. Live Forgery Without Secret Key -> Verified by Real OpWotsC (0xdd) VM ---
+  Using seed 0x5a's first k=9 published signatures ONLY (envelope=17.63 bits, ~203100 expected tries)...
+  FORGED in 26799 counter tries (160 sum-806 hits) in 6.30 ms!
+  Forged counter (last 8B): 00000000000068ae
+  Target msg_hash:          4dbf2cb60a97fb0dc180b45cf7f2ce8572e4da7ca783d2a458f71f569421c8e8
+  Public key:               af0298bebe22d1594d7df2a101c7606bb1c8515243c36a9f353e372ecb798bb6
+  Real rusty-kaspa OpWotsC (0xdd) VM result: Ok(()) (used_units=139001)
+
+=== PASS 4: NATIVE OpWotsC + OpSigHash COVENANT VAULT COMPOSITION ===
+Vault redeem script size: 54 bytes (vs 7,073 bytes script-level KOC2, 38 bytes bare P2SH)
+Vault signature script size: 1786 bytes
+Valid spend execution: Ok(()) (used_script_units=139244, sign_tries=218)
+Masses (5 tKAS -> 4 tKAS cov-cont + 1 tKAS pay): compute=4303, transient=8292, storage=12001
+Negative 1 (wrong covenant_id on output 0): Err(VerifyError)
+Negative 2 (continuation below 1 tKAS floor): Err(VerifyError)
+Negative 3 (recipient amount tampered by 1 sompi -> OpSigHash mismatch): Err(EvalFalse)
+Negative 4 (pq_opcodes_enabled=false, i.e. TN10/mainnet): Err(InvalidOpcode("Opcode<0xdc>{ data:[] }"))
+
+--- Covenant Vault Storage Mass Sweep (1-in/2-out, covenant output plurality=2) ---
+  5 tKAS -> 4 tKAS cov + 1 tKAS pay: compute=4303, transient=8292, storage=12001, norm_max=12001, block_fit=41
+  2 tKAS -> 1 tKAS cov + 1 tKAS pay: compute=4303, transient=8292, storage=30001, norm_max=30001, block_fit=16
+  1.01 tKAS -> 0.01 tKAS (1M sompi) cov + 1 tKAS pay: compute=4303, transient=8292, storage=3970399, norm_max=3970399, block_fit=0
+  1.1 tKAS -> 0.1 tKAS (10M sompi) cov + 1 tKAS pay: compute=4303, transient=8292, storage=373639, norm_max=373639, block_fit=1
+  100 tKAS -> 90 tKAS cov + 10 tKAS pay: compute=4303, transient=8292, storage=1044, norm_max=4303, block_fit=116

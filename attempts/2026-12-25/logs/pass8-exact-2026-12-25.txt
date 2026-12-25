@@ -1,0 +1,7 @@
+=== PASS 8: ADVERSARIAL WORST-CASE BLOCK & CPU-DOS STRESS SIMULATION ===
+  1. Schnorr P2PK 2-in/1-out                 | txs=182 inputs=364 checks=364 | C=499772 T= 281008 | 1-thr: med= 13.35 max= 14.36 ms | 8-core: med=  1.77 max=  2.26 ms | vs 100ms: SAFE  
+  2. Honest OpWotsC P2SH 1-in/2-out          | txs=123 inputs=123 checks=123 | C=497043 T= 994332 | 1-thr: med=  9.09 max=  9.10 ms | 8-core: med=  1.25 max=  1.29 ms | vs 100ms: SAFE  
+  3. Adv OpWotsC 1-input 352-check           | txs=  1 inputs=  1 checks=352 | C=499366 T=  13624 | 1-thr: med= 25.01 max= 25.12 ms | 8-core: med= 24.99 max= 25.12 ms | vs 100ms: SAFE  
+  4. Adv OpWotsC late-fail (bad pubkey)      | txs=125 inputs=125 checks=125 | C=482500 T=1000000 | 1-thr: med=  9.04 max=  9.14 ms | 8-core: med=  1.24 max=  1.41 ms | vs 100ms: SAFE  
+  5. Adv OpSphincs Shake128f 1-in max        | txs=  1 inputs=  1 checks=221 | C=498302 T=  72968 | 1-thr: med=451.08 max=452.85 ms | 8-core: med=450.57 max=451.17 ms | vs 100ms: EXCEED
+  6. Honest OpSphincs Sha2-128s P2SH         | txs= 30 inputs= 30 checks= 30 | C=326070 T= 977880 | 1-thr: med=  5.40 max=  5.42 ms | 8-core: med=  0.88 max=  1.16 ms | vs 100ms: SAFE  

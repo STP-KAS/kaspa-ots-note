@@ -1,0 +1,25 @@
+=== PASS 2: VERIFICATION LATENCY, MASS BREAKDOWN & BLOCK CAPACITY ===
+
+--- 1. Single-Verification Latency (release mode, Linux 8-core box) ---
+  Direct WOTS+C w=16 (l=64, 2112B)            : median=  44.16 us, mean=  44.37 us, p95=  44.33 us
+  Direct WOTS+C w=32 (l=52, 1728B) [OpWotsC]  : median=  70.51 us, mean=  70.75 us, p95=  70.96 us
+  Direct WOTS+C w=64 (l=43, 1440B)            : median= 119.44 us, mean= 119.70 us, p95= 120.18 us
+  Direct WOTS+C w=256 (l=32, 1088B)           : median= 355.89 us, mean= 356.57 us, p95= 360.76 us
+  Direct Schnorr (secp256k1)              : median=  30.38 us, mean=  30.49 us, p95=  30.58 us
+  Direct SLH-DSA-SHA2-128s (7,856B)       : median= 173.17 us, mean= 174.10 us, p95= 181.09 us
+  VM OpWotsC (0xdd, w=32, 139k units)     : median=  71.10 us, mean=  71.25 us, p95=  71.61 us
+  VM OpCheckSigFromStack (Schnorr)        : median=  35.04 us, mean=  35.55 us, p95=  39.96 us
+  VM OpSphincs (0xdb, Shake128f, 200k u)  : median=2099.18 us, mean=2114.05 us, p95=2149.57 us
+
+--- 2. Mass Breakdown & Full-Block Capacity (500k compute / 1M transient / 500k storage) ---
+  Schnorr P2PK (2-in/1-out)            | sigScript=  66B | units=     0 | C= 2746 T= 1544 S=    0 | txs/blk=182 (checks=364, binds=compute  ) | totC=499772 totT= 281008 | 1-thread blk=13.28 ms
+  WOTS+C + OpSigHash P2SH (2-in/1-out) | sigScript=1769B | units=278280 | C= 6752 T=15168 S=    0 | txs/blk= 65 (checks=130, binds=transient) | totC=438880 totT= 985920 | 1-thread blk= 9.51 ms
+  WOTS+C P2SH 1-in/2-out (50 KAS out)  | sigScript=1769B | units=139140 | C= 4041 T= 8084 S=  300 | txs/blk=123 (checks=123, binds=transient) | totC=497043 totT= 994332 | 1-thread blk= 9.08 ms
+  WOTS+C P2SH 1-in/2-out (1 KAS out)   | sigScript=1769B | units=139140 | C= 4041 T= 8084 S=15001 | txs/blk= 33 (checks= 33, binds=storage  ) | totC=133353 totT= 266772 | 1-thread blk= 2.44 ms
+  WOTS+C Covenant Vault (1-in/2-out)   | sigScript=1786B | units=139244 | C= 4103 T= 8292 S=12001 | txs/blk= 41 (checks= 41, binds=storage  ) | totC=168223 totT= 339972 | 1-thread blk= 3.07 ms
+
+--- 3. Max-Checks Fixed-Hash Block Bound (verifying 139,000-unit pricing) ---
+  Fixed-hash 1-tx 350 checks: units=49278719, budget=4927, compute=496458 (FITS), transient=13592, 1-thread=24.81 ms
+  Fixed-hash 1-tx 351 checks: units=49419520, budget=4941, compute=497862 (FITS), transient=13608, 1-thread=24.89 ms
+  Fixed-hash 1-tx 352 checks: units=49560321, budget=4956, compute=499366 (FITS), transient=13624, 1-thread=24.93 ms
+  Fixed-hash 1-tx 353 checks: units=49701122, budget=4970, compute=500770 (EXCEEDS 500k), transient=13640, 1-thread=25.01 ms

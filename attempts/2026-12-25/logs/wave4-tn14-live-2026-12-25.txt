@@ -1,0 +1,37 @@
+=== WAVE 4 (PASSES 11 & 12): LIVE ISOLATED TN14 kaspad AT-SCALE STRESS STUDY (kaspad PID=1164516) ===
+Connected to grpc://127.0.0.1:28110: network=testnet-14, blocks=0, virtual_daa=0
+  Bootstrap mined 250/1125 blocks (27.61 s)...
+  Bootstrap mined 500/1125 blocks (54.98 s)...
+  Bootstrap mined 750/1125 blocks (83.25 s)...
+  Bootstrap mined 1000/1125 blocks (112.91 s)...
+[PASS] Mined 1125 real kHeavyHash PoW blocks in 126.64 s (virtual_daa=1125)
+  Matured coinbases available: 124 (total 5456.0 tKAS)
+
+--- Pre-funding UTXOs for Pass 11 & Pass 12 ---
+  Pre-funded all UTXOs in 13.63 s (remaining coinbases=9)
+
+=== PASS 11: LIVE TN14 kaspad SINGLE-BLOCK ADVERSARIAL MATRIX & CORE-SCALING PROOF ===
+  Control_Empty_Coinbase               | txs=  0 chk=  0 C=     0 T=      0 | n=5 min=  1.24ms p50=  2.37ms max=  2.56ms (0.02x) SAFE
+  Control_Schnorr_100tx                | txs=100 chk=100 C=162600 T= 106400 | n=3 min=  5.15ms p50=  5.19ms max=  6.14ms (0.05x) SAFE
+  Honest_OpWotsC_123tx                 | txs=123 chk=123 C=446367 T= 968748 | n=3 min= 20.46ms p50= 24.41ms max= 24.47ms (0.24x) SAFE
+  Adv_1in_OpWotsC_352chk               | txs=  1 chk=352 C=499366 T=  13624 | n=3 min= 27.64ms p50= 27.64ms max= 28.46ms (0.28x) SAFE
+  Adv_1in_OpSphincs_Sha2_128s_235chk   | txs=  1 chk=235 C=497926 T=  36264 | n=3 min= 55.48ms p50= 55.87ms max= 57.26ms (0.56x) SAFE
+  Adv_1in_OpSphincs_Shake128f_221chk   | txs=  1 chk=221 C=498302 T=  72968 | n=3 min=575.82ms p50=582.22ms max=584.35ms (5.82x) EXCEED
+  Adv_1in_OpSphincs_Shake256f_179chk   | txs=  1 chk=179 C=498134 T= 203496 | n=3 min=703.08ms p50=705.23ms max=706.86ms (7.05x) EXCEED
+  Adv_1in_OpSphincs_Shake192f_196chk   | txs=  1 chk=196 C=498794 T= 146936 | n=3 min=748.96ms p50=750.00ms max=758.76ms (7.50x) EXCEED
+  Par_6tx_OpSphincs_Shake192f_114chk   | txs=  6 chk=114 C=484710 T= 864600 | n=3 min= 98.62ms p50=143.14ms max=144.85ms (1.43x) EXCEED
+  Par_8tx_OpSphincs_Shake128f_160chk   | txs=  8 chk=160 C=487976 T= 557984 | n=3 min= 68.06ms p50= 74.56ms max= 85.78ms (0.75x) SAFE
+  [PARALLELISM PROOF] Shake192f: 1-in/196chk (750.00 ms, 3.83 ms/chk) vs 6-tx/114chk (143.14 ms, 1.26 ms/chk) => 5.24x raw / 3.05x per-check core scaling
+  [PARALLELISM PROOF] Shake128f: 1-in/221chk (582.22 ms, 2.63 ms/chk) vs 8-tx/160chk (74.56 ms, 0.47 ms/chk) => 7.81x raw / 5.65x per-check core scaling
+
+=== PASS 12 PART A: SUSTAINED 25-BLOCK BACK-TO-BACK BURSTS ON LIVE TN14 kaspad ===
+  Burst_Adv_Shake192f_1in      | N=25 val= 18.86s eff= 1.33 BPS | min=743.18 p50=750.60 p95=777.79 max=781.18ms | lag25=+16.36s (100blk=+65.45s) | RSS=190.4MB CPU=109.9% DAA=+25
+  Burst_Adv_OpWotsC_1in        | N=25 val=  0.68s eff=36.58 BPS | min= 26.34 p50= 27.33 p95= 28.06 max= 28.86ms | lag25=+ 0.00s (100blk=+ 0.00s) | RSS=190.9MB CPU= 69.9% DAA=+25
+  Burst_Honest_OpWotsC_123tx   | N=25 val=  0.54s eff=46.50 BPS | min= 20.05 p50= 21.26 p95= 24.49 max= 25.44ms | lag25=+ 0.00s (100blk=+ 0.00s) | RSS=214.3MB CPU= 59.9% DAA=+25
+
+=== PASS 12 PART B: LIVE MEMPOOL FLOOD & get_block_template PQ DRAIN ===
+  Drain_Honest_OpWotsC_400   | n=400 admit=  145.9ms (2740.9 tx/s) | drain=4 blks [126+126+126+22] (981.2ms) | GBT p50=20.57ms max=22.56ms
+  Drain_Honest_Sha2_128s_80  | n= 80 admit=   72.1ms (1109.2 tx/s) | drain=3 blks [30+30+20] (443.9ms) | GBT p50=25.40ms max=26.09ms
+  Drain_Honest_Shake128f_40  | n= 40 admit=  166.2ms ( 240.7 tx/s) | drain=3 blks [14+14+12] (383.5ms) | GBT p50=29.76ms max=30.48ms
+
+=== WAVE 4 COMPLETE (final virtual_daa=1368) ===

@@ -1,0 +1,18 @@
+# Raw logs, 25 December 2026 `OpWotsC` / `OpSphincs` study
+
+Copied unchanged from the study's log directory. Synthetic loopback tests only: no seeds, private keys, mnemonics or wallet files. The two `kaspad` logs name the temporary data directories under `/workspace/ots-study/`, which were deleted after each run. The harness that produced them is [sim/wots-c-study/](../../../sim/wots-c-study/README.md).
+
+| File | Pass |
+| --- | --- |
+| `all-passes-2026-12-25.txt` | Passes 1–4 |
+| `pass2-bench-2026-12-25.txt` | Pass 2 |
+| `wave2-passes-5-to-8-2026-12-25.txt` | Passes 5–8 |
+| `pass5-500seed-reuse.csv` | Pass 5 |
+| `pass6-20hop-vault.csv` | Pass 6 |
+| `pass8-exact-2026-12-25.txt` | Pass 8 |
+| `pass9-sphincs-matrix-2026-12-25.txt`, `pass9-sphincs-matrix.csv` | Pass 9 |
+| `pass10-tn14-e2e-2026-12-25.txt`, `pass10-tn14-kaspad.log` | Pass 10 |
+| `wave4-tn14-live-2026-12-25.txt` | Passes 11–12, full run |
+| `pass11-tn14-adv-matrix-2026-12-25.txt`, `pass11-tn14-adv-matrix.csv` | Pass 11 |
+| `pass12-tn14-burst-2026-12-25.txt`, `pass12-tn14-burst.csv`, `pass12-tn14-drain.csv` | Pass 12 |
+| `pass11-12-tn14-kaspad.log` | Passes 11–12, `kaspad` log (0 disqualified blocks, 0 rejected transactions) |

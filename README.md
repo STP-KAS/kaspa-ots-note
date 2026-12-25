@@ -86,3 +86,5 @@ Recovery is still a design note. No contract file contains that transition. The 
 | The local packer | [sim/pack.mjs](sim/pack.mjs) |
 
 The desk ran the locked test suite and the measurement programs locally. A later pass built the same vault against the running TN10 node. The node and the miner were left running. One funding output was spent into a vault, and two competing pays were submitted. The page records which one the node kept.
+
+To reproduce the 25 December `OpWotsC` / `OpSphincs` passes, the harness source is [sim/wots-c-study/](sim/wots-c-study/README.md) and the raw logs are in [attempts/2026-12-25/logs/](attempts/2026-12-25/logs/README.md).

@@ -1,0 +1,32 @@
+=== PASS 10: ISOLATED LOCAL TN14 (pq) kaspad END-TO-END MEMPOOL & MINING TEST ===
+Connected to grpc://127.0.0.1:28110: network=testnet-14, blocks=0, virtual_daa=0
+  Mined 250/1015 blocks (31.43 s)...
+  Mined 500/1015 blocks (57.45 s)...
+  Mined 750/1015 blocks (85.49 s)...
+  Mined 1000/1015 blocks (111.90 s)...
+[PASS] Mined 1015 real kHeavyHash PoW blocks on TN14 in 112.99 s (virtual_daa=1015)
+  Found 14 matured coinbase UTXOs (first amount=4400000000 sompi)
+
+--- Test 1: Live TN14 Mempool + Block Confirmation of OpWotsC (0xdd) P2SH Spend ---
+  Funded OpWotsC P2SH UTXO: txid=8e933c7e3e9e0a8e40c8db0c4ebb7fc2fc3b9ab39ad46dd8742d7e673814c91d, block=393093c7fd8e5ffa09a00fe9668b5456759f4d6e86790504d3d2c36af1452318 (txs=2)
+  [PASS] Live TN14 mempool tampered OpWotsC spend rejected: Err(General("Rejected transaction bab32de9e9f892a0a31731ddd03a5a1f803f4356b79db1a8b68b6cc30a345410: failed to verify the signature script: false stack entry at end of script execution"))
+  [PASS] Live TN14 mempool ACCEPTED & block CONFIRMED OpWotsC P2SH spend: txid=3bc26b4abd0236709fe8c431a2396db6e78d8d502fd89ba1300297e311076cb9, block=b2f029f98a9e982f4620bb8bd2addd7e0abfd4a8c88dd09a8a468f6ca6aceb54 (txs=2)
+
+--- Test 2: Live TN14 3-Hop 54-Byte OpWotsC Covenant Vault + Stale Replay + Storage-Mass Cliff ---
+  [PASS] Mined TN14 Covenant Vault Genesis: txid=7b7b2e42d3286845fd2dd22c0bd6307e8f72aa73a391fe8bead6386a1d914173, cov_id=6c9124bdae94505e8ac7827eef917d1e6e712f5202b95f81d48d67571ace2aa2, block=05e8faadb023874a5724fe78e5f2d84edcab8247f929afe75beed20eeb263078 (txs=2)
+  [PASS] Live TN14 Covenant Vault Hop 1 confirmed: txid=758c09690f0735696e33a08a10a7258970c4e893a2974e5941e6973d9b2cbcd4, cont=14.98 tKAS, block=5b90ac234c4d74a11c48539578d43b9946302c61b6f53b0807bebcb56cdd3f49 (txs=2)
+  [PASS] Live TN14 mempool stale-witness replay on hop 2 rejected: Err(General("Rejected transaction 1e5b0b438ad5e62ebd338637955b8ccbf6fc877aec5c5f9a47cdc1e55c830fd2: failed to verify the signature script: false stack entry at end of script execution"))
+  [PASS] Live TN14 Covenant Vault Hop 2 confirmed: txid=1e5b0b438ad5e62ebd338637955b8ccbf6fc877aec5c5f9a47cdc1e55c830fd2, cont=9.96 tKAS, block=6a90200a9a1a7df895a3b06ed691059e0b5ca948dc942d143549790f8d50acb8 (txs=2)
+  [PASS] Live TN14 mempool stale-witness replay on hop 3 rejected: Err(General("Rejected transaction 67e5801c10dbe59117ecd952f7a3f0e3ccca004eede27022ee37a5fd81be06ca: failed to verify the signature script: false stack entry at end of script execution"))
+  [PASS] Live TN14 mempool 0.01 KAS covenant continuation rejected (KIP-0009 storage mass): Err(General("Rejected transaction aa08fb5bd899baf227a8f3aa899a87d9a0ca8c1a66507b8ea6d9586183164314: transaction storage mass of 3996991 is larger than max allowed size of 500000"))
+  [PASS] Live TN14 Covenant Vault Hop 3 confirmed: txid=67e5801c10dbe59117ecd952f7a3f0e3ccca004eede27022ee37a5fd81be06ca, cont=4.94 tKAS, block=ec52b9bd3c9b68e6ea1e02a9c2641f04df1794888d11b8a2be82ee16abcd39b6 (txs=2)
+
+--- Test 3: Live TN14 Mempool vs Consensus Boundary (16 OpWotsC checks in P2SH) ---
+  16-OpWotsC spend built: units=2251185, C=24921, T=8244
+  [PASS] Live TN14 mempool REJECTED 16-OpWotsC P2SH tx (MAX_STANDARD_P2SH_SIG_OPS=15): Err(General("Rejected transaction f9927d6c7a2087ca0dfe3cd38d54952981700ce3f4d64eaebef3c864c3b30f2d: transaction f9927d6c7a2087ca0dfe3cd38d54952981700ce3f4d64eaebef3c864c3b30f2d is not standard: transaction input #0 has 16 signature operations which is more than the allowed max amount of 15"))
+  [PASS] Live TN14 CONSENSUS block submission of 16-OpWotsC tx: hash=cf105b1ac90ce2fe8d6db7239daf7991ca0a6ab3cd3e85948ec61baddeede5d4, report=Success
+
+--- Test 4: Live TN14 Mempool + Block Confirmation of OpSphincs (0xdb, Sha2_128s) P2SH Spend ---
+  [PASS] Live TN14 mempool ACCEPTED & block CONFIRMED OpSphincs (0xdb, Sha2_128s, 7856 B sig) P2SH spend: txid=ceb3d156fa8f40d20f84671342af6faab2743ab7764e9a57a91dde28696f1384, units=200140, C=10869, T=32596, block=00d0615eac1d86fee20937f70d70c45ade6c23a126750887631cc4c610f8ef83 (txs=2)
+
+=== PASS 10 COMPLETE: ALL LIVE TN14 DAEMON TESTS PASSED (final virtual_daa=1026) ===

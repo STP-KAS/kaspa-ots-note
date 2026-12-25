@@ -17,6 +17,8 @@ The landing page is [the note](../README.md). Newest day first. Each table below
 
 ## 25 December
 
+Reproduction: harness source [sim/wots-c-study/](../sim/wots-c-study/README.md), raw logs [2026-12-25/logs/](2026-12-25/logs/README.md).
+
 Native `OpWotsC` (`0xdd`) on `kaspanet/rusty-kaspa` branch `pq` (PR #1201, commit `e5fdb3e5`, merged 24 Dec 2026). Four logged release-mode passes in `/workspace/ots-study/wots-c-study` against the real `kaspa-txscript` VM and `MassCalculator` (`TESTNET14_PARAMS`), cross-checked read-only against `STP-KAS/kaspa-master-file` and `STP-KAS/tn-master`. Eight logged release-mode passes (Findings 29–36 in [FINDINGS.md](../FINDINGS.md)).
 
 | Pass | Question | Page |

@@ -1,0 +1,14 @@
+=== PASS 11: LIVE TN14 kaspad SINGLE-BLOCK ADVERSARIAL MATRIX & CORE-SCALING PROOF ===
+  Control_Empty_Coinbase               | txs=  0 chk=  0 C=     0 T=      0 | n=5 min=  1.24ms p50=  2.37ms max=  2.56ms (0.02x) SAFE
+  Control_Schnorr_100tx                | txs=100 chk=100 C=162600 T= 106400 | n=3 min=  5.15ms p50=  5.19ms max=  6.14ms (0.05x) SAFE
+  Honest_OpWotsC_123tx                 | txs=123 chk=123 C=446367 T= 968748 | n=3 min= 20.46ms p50= 24.41ms max= 24.47ms (0.24x) SAFE
+  Adv_1in_OpWotsC_352chk               | txs=  1 chk=352 C=499366 T=  13624 | n=3 min= 27.64ms p50= 27.64ms max= 28.46ms (0.28x) SAFE
+  Adv_1in_OpSphincs_Sha2_128s_235chk   | txs=  1 chk=235 C=497926 T=  36264 | n=3 min= 55.48ms p50= 55.87ms max= 57.26ms (0.56x) SAFE
+  Adv_1in_OpSphincs_Shake128f_221chk   | txs=  1 chk=221 C=498302 T=  72968 | n=3 min=575.82ms p50=582.22ms max=584.35ms (5.82x) EXCEED
+  Adv_1in_OpSphincs_Shake256f_179chk   | txs=  1 chk=179 C=498134 T= 203496 | n=3 min=703.08ms p50=705.23ms max=706.86ms (7.05x) EXCEED
+  Adv_1in_OpSphincs_Shake192f_196chk   | txs=  1 chk=196 C=498794 T= 146936 | n=3 min=748.96ms p50=750.00ms max=758.76ms (7.50x) EXCEED
+  Par_6tx_OpSphincs_Shake192f_114chk   | txs=  6 chk=114 C=484710 T= 864600 | n=3 min= 98.62ms p50=143.14ms max=144.85ms (1.43x) EXCEED
+  Par_8tx_OpSphincs_Shake128f_160chk   | txs=  8 chk=160 C=487976 T= 557984 | n=3 min= 68.06ms p50= 74.56ms max= 85.78ms (0.75x) SAFE
+  [PARALLELISM PROOF] Shake192f: 1-in/196chk (750.00 ms, 3.83 ms/chk) vs 6-tx/114chk (143.14 ms, 1.26 ms/chk) => 5.24x raw / 3.05x per-check core scaling
+  [PARALLELISM PROOF] Shake128f: 1-in/221chk (582.22 ms, 2.63 ms/chk) vs 8-tx/160chk (74.56 ms, 0.47 ms/chk) => 7.81x raw / 5.65x per-check core scaling
+

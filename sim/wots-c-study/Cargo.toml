@@ -1,0 +1,20 @@
+[package]
+name = "wots-c-study"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+blake3 = "1.8.3"
+hex = "0.4.3"
+kaspa-addresses = { path = "../rusty-kaspa/crypto/addresses" }
+kaspa-consensus-core = { path = "../rusty-kaspa/consensus/core" }
+kaspa-grpc-client = { path = "../rusty-kaspa/rpc/grpc/client" }
+kaspa-hashes = { path = "../rusty-kaspa/crypto/hashes" }
+kaspa-pow = { path = "../rusty-kaspa/consensus/pow" }
+kaspa-rpc-core = { path = "../rusty-kaspa/rpc/core" }
+kaspa-txscript = { path = "../rusty-kaspa/crypto/txscript" }
+kaspa-txscript-errors = { path = "../rusty-kaspa/crypto/txscript/errors", features = ["std"] }
+rayon = "1.8.0"
+secp256k1 = { version = "0.29.0", features = ["std", "global-context"] }
+slh-dsa = { version = "=0.2.0" }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time"] }

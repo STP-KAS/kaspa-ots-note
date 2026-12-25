@@ -1,0 +1,11 @@
+=== PASS 12 PART A: SUSTAINED 25-BLOCK BACK-TO-BACK BURSTS ON LIVE TN14 kaspad ===
+  Burst_Adv_Shake192f_1in      | N=25 val= 18.86s eff= 1.33 BPS | min=743.18 p50=750.60 p95=777.79 max=781.18ms | lag25=+16.36s (100blk=+65.45s) | RSS=190.4MB CPU=109.9% DAA=+25
+  Burst_Adv_OpWotsC_1in        | N=25 val=  0.68s eff=36.58 BPS | min= 26.34 p50= 27.33 p95= 28.06 max= 28.86ms | lag25=+ 0.00s (100blk=+ 0.00s) | RSS=190.9MB CPU= 69.9% DAA=+25
+  Burst_Honest_OpWotsC_123tx   | N=25 val=  0.54s eff=46.50 BPS | min= 20.05 p50= 21.26 p95= 24.49 max= 25.44ms | lag25=+ 0.00s (100blk=+ 0.00s) | RSS=214.3MB CPU= 59.9% DAA=+25
+
+=== PASS 12 PART B: LIVE MEMPOOL FLOOD & get_block_template PQ DRAIN ===
+  Drain_Honest_OpWotsC_400   | n=400 admit=  145.9ms (2740.9 tx/s) | drain=4 blks [126+126+126+22] (981.2ms) | GBT p50=20.57ms max=22.56ms
+  Drain_Honest_Sha2_128s_80  | n= 80 admit=   72.1ms (1109.2 tx/s) | drain=3 blks [30+30+20] (443.9ms) | GBT p50=25.40ms max=26.09ms
+  Drain_Honest_Shake128f_40  | n= 40 admit=  166.2ms ( 240.7 tx/s) | drain=3 blks [14+14+12] (383.5ms) | GBT p50=29.76ms max=30.48ms
+
+=== WAVE 4 COMPLETE (final virtual_daa=1368) ===

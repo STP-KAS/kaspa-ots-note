@@ -1,0 +1,139 @@
+=== PASS 5: 10,000-SAMPLE SIGNING TAIL, 500-SEED PARETO FRONTIER & MULTI-K LIVE FORGERIES ===
+
+--- 1. Full Signing Latency & Rejection-Sampling Tail (incl. chain hashing) ---
+  w=16 (l=64, 2112B)       (n=10000, target= 480) | tries: mean=  93.0, p50=  65, p90= 214, p99=  418, p99.9=  630, max=  918 | sign_us: mean=   61.7, p50=   55.7, p90=   87.7, p99=  130.4, p99.9=  174.0, max=  233.2
+  w=32 (l=52, 1728B) OpWotsC (n=10000, target= 806) | tries: mean= 170.0, p50= 118, p90= 395, p99=  766, p99.9= 1147, max= 1593 | sign_us: mean=  108.1, p50=   96.7, p90=  157.7, p99=  240.2, p99.9=  322.4, max=  421.3
+  w=64 (l=43, 1440B)       (n= 2000, target=1354) | tries: mean= 308.1, p50= 212, p90= 712, p99= 1414, p99.9= 1778, max= 2043 | sign_us: mean=  181.9, p50=  162.4, p90=  264.9, p99=  411.2, p99.9=  485.4, max=  542.5
+  w=256 (l=32, 1088B)      (n=  500, target=4080) | tries: mean=1018.4, p50= 697, p90=2408, p99= 4652, p99.9= 5353, max= 5353 | sign_us: mean=  514.4, p50=  464.3, p90=  732.7, p99= 1077.1, p99.9= 1187.3, max= 1187.3
+
+--- 2. 500-Seed Key-Reuse Envelope Across w in {16, 32, 64, 256} (k=1..=20) ---
+  500-seed sweep for w=16 (l=64, KOC2):
+    k= 1: min=256.00, p5=256.00, med=256.00, max=256.00 bits
+    k= 2: min= 57.33, p5= 62.30, med= 71.90, max= 94.08 bits
+    k= 3: min= 32.13, p5= 36.94, med= 43.77, max= 58.44 bits
+    k= 4: min= 23.59, p5= 26.75, med= 31.92, max= 44.91 bits
+    k= 5: min= 19.32, p5= 21.36, med= 25.06, max= 33.73 bits
+    k= 6: min= 15.28, p5= 17.60, med= 20.99, max= 27.10 bits
+    k= 7: min= 13.50, p5= 15.50, med= 18.16, max= 24.45 bits
+    k= 8: min= 12.22, p5= 13.93, med= 16.27, max= 21.33 bits
+    k=10: min= 10.40, p5= 11.67, med= 13.61, max= 18.21 bits
+    k=12: min=  9.56, p5= 10.35, med= 11.97, max= 16.14 bits
+    k=16: min=  8.05, p5=  8.80, med=  9.92, max= 13.54 bits
+    k=20: min=  7.57, p5=  7.96, med=  8.85, max= 11.04 bits
+  500-seed sweep for w=32 (l=52, OpWotsC):
+    k= 1: min=256.00, p5=256.00, med=256.00, max=256.00 bits
+    k= 2: min= 48.15, p5= 55.78, med= 65.56, max= 84.85 bits
+    k= 3: min= 27.38, p5= 34.14, med= 40.03, max= 52.62 bits
+    k= 4: min= 21.61, p5= 25.51, med= 29.93, max= 40.23 bits
+    k= 5: min= 19.03, p5= 20.67, med= 24.14, max= 31.84 bits
+    k= 6: min= 16.16, p5= 17.81, med= 20.64, max= 27.92 bits
+    k= 7: min= 14.07, p5= 16.00, med= 18.28, max= 23.53 bits
+    k= 8: min= 13.14, p5= 14.60, med= 16.57, max= 20.47 bits
+    k=10: min= 11.66, p5= 12.66, med= 14.22, max= 17.16 bits
+    k=12: min= 10.57, p5= 11.55, med= 12.81, max= 15.29 bits
+    k=16: min=  9.58, p5= 10.12, med= 11.11, max= 13.19 bits
+    k=20: min=  8.69, p5=  9.35, med= 10.13, max= 11.99 bits
+  500-seed sweep for w=64 (l=43):
+    k= 1: min=256.00, p5=256.00, med=256.00, max=256.00 bits
+    k= 2: min= 44.05, p5= 49.12, med= 58.91, max= 78.54 bits
+    k= 3: min= 26.65, p5= 31.52, med= 37.35, max= 51.88 bits
+    k= 4: min= 21.09, p5= 23.78, med= 28.28, max= 38.62 bits
+    k= 5: min= 16.77, p5= 19.53, med= 23.30, max= 31.33 bits
+    k= 6: min= 15.37, p5= 17.25, med= 20.17, max= 25.30 bits
+    k= 7: min= 13.73, p5= 15.77, med= 18.21, max= 23.78 bits
+    k= 8: min= 13.01, p5= 14.65, med= 16.67, max= 23.21 bits
+    k=10: min= 11.29, p5= 13.18, med= 14.57, max= 19.26 bits
+    k=12: min= 11.15, p5= 12.06, med= 13.34, max= 15.86 bits
+    k=16: min= 10.50, p5= 10.92, med= 11.85, max= 14.19 bits
+    k=20: min=  9.72, p5= 10.31, med= 10.98, max= 12.73 bits
+  500-seed sweep for w=256 (l=32):
+    k= 1: min=256.00, p5=256.00, med=256.00, max=256.00 bits
+    k= 2: min= 35.73, p5= 41.35, med= 49.46, max= 64.28 bits
+    k= 3: min= 23.82, p5= 27.30, med= 32.65, max= 44.17 bits
+    k= 4: min= 19.17, p5= 21.86, med= 25.45, max= 34.75 bits
+    k= 5: min= 16.92, p5= 18.76, med= 21.66, max= 28.18 bits
+    k= 6: min= 14.84, p5= 17.30, med= 19.51, max= 25.07 bits
+    k= 7: min= 14.41, p5= 15.88, med= 17.89, max= 22.98 bits
+    k= 8: min= 13.45, p5= 15.00, med= 16.71, max= 21.57 bits
+    k=10: min= 12.53, p5= 13.86, med= 15.17, max= 18.14 bits
+    k=12: min= 11.96, p5= 12.99, med= 14.21, max= 16.34 bits
+    k=16: min= 11.60, p5= 12.22, med= 13.09, max= 14.84 bits
+    k=20: min= 11.35, p5= 11.70, med= 12.42, max= 14.18 bits
+
+--- 3. Live VM-Verified OpWotsC (0xdd) Forgeries Across k = 6, 7, 8, 9, 10 ---
+  Selected seed #0 (c61566e0d63448b9): k=6 envelope = 19.18 bits
+  k= 6 | envelope=19.18 bits | tries=  218621 | grind=  50.44 ms | real OpWotsC VM=Ok(()) (units=139001)
+  k= 7 | envelope=17.14 bits | tries=   13748 | grind=   3.29 ms | real OpWotsC VM=Ok(()) (units=139001)
+  k= 8 | envelope=15.54 bits | tries=    1916 | grind=   0.45 ms | real OpWotsC VM=Ok(()) (units=139001)
+  k= 9 | envelope=13.91 bits | tries=    5108 | grind=   1.22 ms | real OpWotsC VM=Ok(()) (units=139001)
+  k=10 | envelope=13.91 bits | tries=    4003 | grind=   0.95 ms | real OpWotsC VM=Ok(()) (units=139001)
+
+=== PASS 6: 20-HOP COVENANT VAULT LIFECYCLE & ADVERSARIAL ATTACK SIMULATION ===
+  hop | in_tKAS | cont_tKAS | pay_tKAS | tx_B | units  | compute | transient | storage   | block? | verify_us
+    1 |  20.150 |   19.1499 |   1.0000 | 2072 | 139242 |    4102 |      8288 |     10104 | YES    |    93.1
+    2 |  19.150 |   18.1498 |   1.0000 | 2072 | 139242 |    4102 |      8288 |     10115 | YES    |    76.6
+    3 |  18.150 |   17.1497 |   1.0000 | 2072 | 139242 |    4102 |      8288 |     10130 | YES    |    75.1
+    4 |  17.150 |   16.1496 |   1.0000 | 2072 | 139242 |    4102 |      8288 |     10144 | YES    |    74.9
+    5 |  16.150 |   15.1495 |   1.0000 | 2072 | 139242 |    4102 |      8288 |     10164 | YES    |    77.3
+    6 |  15.149 |   14.1494 |   1.0000 | 2072 | 139242 |    4102 |      8288 |     10186 | YES    |    75.3
+    7 |  14.149 |   13.1493 |   1.0000 | 2072 | 139242 |    4102 |      8288 |     10215 | YES    |    75.3
+    8 |  13.149 |   12.1492 |   1.0000 | 2072 | 139242 |    4102 |      8288 |     10252 | YES    |    74.9
+    9 |  12.149 |   11.1491 |   1.0000 | 2072 | 139242 |    4102 |      8288 |     10295 | YES    |    75.2
+   10 |  11.149 |   10.1490 |   1.0000 | 2072 | 139242 |    4102 |      8288 |     10355 | YES    |    73.4
+   11 |  10.149 |    9.1489 |   1.0000 | 2072 | 139242 |    4102 |      8288 |     10432 | YES    |    73.6
+   12 |   9.149 |    8.1488 |   1.0000 | 2072 | 139242 |    4102 |      8288 |     10536 | YES    |    77.5
+   13 |   8.149 |    7.1487 |   1.0000 | 2072 | 139242 |    4102 |      8288 |     10687 | YES    |    74.8
+   14 |   7.149 |    6.1486 |   1.0000 | 2072 | 139242 |    4102 |      8288 |     10911 | YES    |    73.9
+   15 |   6.149 |    5.1485 |   1.0000 | 2072 | 139242 |    4102 |      8288 |     11265 | YES    |    73.6
+   16 |   5.149 |    4.1484 |   1.0000 | 2072 | 139242 |    4102 |      8288 |     11874 | YES    |    73.5
+   17 |   4.148 |    3.1483 |   1.0000 | 2072 | 139242 |    4102 |      8288 |     13063 | YES    |    73.8
+   18 |   3.148 |    2.1482 |   1.0000 | 2072 | 139242 |    4102 |      8288 |     15916 | YES    |    74.1
+   19 |   2.148 |    1.1481 |   1.0000 | 2072 | 139242 |    4102 |      8288 |     26220 | YES    |    73.5
+   20 |   1.148 |    0.0100 |   1.1380 | 2072 | 139241 |    4102 |      8288 |   3973947 | NO(>S) |    73.6
+
+--- Adversarial Attacks Summary ---
+  [VERIFIED] Attack A (hop 6 stale-witness replay from hop 5): Err(EvalFalse)
+  [VERIFIED] Attack B (hop 9 recipient address swap after signing): Err(EvalFalse)
+  [VERIFIED] Attack C (hop 12 drop continuation output): Err(VerifyError)
+  [VERIFIED] Attack D (key-reuse vault theft after 9 reused hops, forged in 34121 tries / 7.46 ms -> steals 9.9989 tKAS): Ok(())
+
+=== PASS 7: 10-BPS 100-BLOCK MIXED-TRAFFIC & MEMPOOL-PACKING SIMULATION ===
+  Template table:
+    [0] Schnorr2In1      | bytes=  386 | C= 2746 T= 1544 S=    0 | norm_max= 2746
+    [1] Wots1In2(50K)    | bytes= 2021 | C= 4041 T= 8084 S=  300 | norm_max= 4042
+    [2] Wots2In1(50K)    | bytes= 3792 | C= 6752 T=15168 S=    0 | norm_max= 7584
+    [3] WotsSmall(1K)    | bytes= 2021 | C= 4041 T= 8084 S=15001 | norm_max=15001
+    [4] WotsVault(90K)   | bytes= 2073 | C= 4103 T= 8292 S= 1044 | norm_max= 4146
+    [5] SphincsShake128f | bytes=17381 | C=20101 T=69524 S=  300 | norm_max=34762
+
+  Regime: 1. 100% OpWotsC P2SH (1-in/2-out, 50 KAS)
+    100 blocks (10 s @ 10 BPS): total_txs=12300 (1230.0 TPS), bandwidth=2.49 MB/s
+    Avg block mass: C=497043/500k (99.4%), T=994332/1M (99.4%), S=36900/500k (7.4%)
+    1-thread block validate: median=9.09 ms, p99=10.38 ms (vs 100 ms budget)
+    8-core   block validate: median=1.24 ms, p99=1.95 ms (vs 100 ms budget)
+    End mempool backlog: 700 txs (1.41 MB peak backlog)
+    Packed mix: Schnorr2in1=0, Wots1in2=12300, Wots2in1=0, WotsSmallOut=0, WotsVault=0, Sphincs=0
+
+  Regime: 2. Mixed PQ Transition (50% Schnorr / 25% WOTS+C / 15% Vault / 10% SLH-DSA)
+    100 blocks (10 s @ 10 BPS): total_txs=9135 (913.5 TPS), bandwidth=2.50 MB/s
+    Avg block mass: C=456333/500k (91.3%), T=998980/1M (99.9%), S=23832/500k (4.8%)
+    1-thread block validate: median=24.72 ms, p99=26.64 ms (vs 100 ms budget)
+    8-core   block validate: median=4.41 ms, p99=5.79 ms (vs 100 ms budget)
+    End mempool backlog: 2865 txs (7.99 MB peak backlog)
+    Packed mix: Schnorr2in1=4581, Wots1in2=2280, Wots2in1=0, WotsSmallOut=0, WotsVault=1367, Sphincs=907
+
+  Regime: 3. Congested 2x-Demand Fee Market (Schnorr fee=20, Vault fee=18, WOTS+C fee=12, SmallOut fee=15, SLH-DSA fee=8)
+    100 blocks (10 s @ 10 BPS): total_txs=15500 (1550.0 TPS), bandwidth=1.52 MB/s
+    Avg block mass: C=499577/500k (99.9%), T=608151/1M (60.8%), S=212343/500k (42.5%)
+    1-thread block validate: median=11.34 ms, p99=12.41 ms (vs 100 ms budget)
+    8-core   block validate: median=1.57 ms, p99=3.09 ms (vs 100 ms budget)
+    End mempool backlog: 14500 txs (75.42 MB peak backlog)
+    Packed mix: Schnorr2in1=10000, Wots1in2=0, Wots2in1=0, WotsSmallOut=1110, WotsVault=4390, Sphincs=0
+
+=== PASS 8: ADVERSARIAL WORST-CASE BLOCK & CPU-DOS STRESS SIMULATION ===
+  1. Schnorr P2PK 2-in/1-out                 | txs=182 inputs=364 checks=364 | C=499772 T= 281008 | 1-thr: med= 13.38 max= 14.42 ms | 8-core: med=  1.78 max=  2.52 ms | vs 100ms: SAFE  
+  2. Honest OpWotsC P2SH 1-in/2-out          | txs=123 inputs=123 checks=123 | C=497043 T= 994332 | 1-thr: med=  9.08 max=  9.09 ms | 8-core: med=  1.24 max=  1.37 ms | vs 100ms: SAFE  
+  3. Adv OpWotsC 1-input 352-check           | txs=  1 inputs=  1 checks=352 | C=499366 T=  13624 | 1-thr: med= 24.96 max= 24.99 ms | 8-core: med= 24.94 max= 24.97 ms | vs 100ms: SAFE  
+  4. Adv OpWotsC late-fail (bad pubkey)      | txs=125 inputs=125 checks=125 | C=482500 T=1000000 | 1-thr: med=  9.01 max=  9.04 ms | 8-core: med=  1.22 max=  1.40 ms | vs 100ms: SAFE  
+  5. Adv OpSphincs Shake128f 1-in max        | txs=  1 inputs=  1 checks=240 | C=539678 T=  73272 | 1-thr: med=490.83 max=499.73 ms | 8-core: med=491.81 max=497.33 ms | vs 100ms: EXCEED
+  6. Honest OpSphincs Sha2-128s P2SH         | txs= 30 inputs= 30 checks= 30 | C=326070 T= 977880 | 1-thr: med=  5.50 max=  5.54 ms | 8-core: med=  0.80 max=  0.99 ms | vs 100ms: SAFE  
