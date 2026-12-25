@@ -1,0 +1,41 @@
+=== PASS 16: RustCrypto slh-dsa 0.2.0 (OpSphincs Backend) Maturity & Adversarial Safety Audit ===
+Initial RSS: 4.93 MB (VmHWM: 4.93 MB)
+
+--- 1. FIPS 205 Structural Conformance (All 12 Parameter Sets) ---
+  tag= 0 Sha2_128s  pk=32B sig= 7856B pr1214_units=   661001 -> OK
+  tag= 1 Shake128s  pk=32B sig= 7856B pr1214_units=  2602001 -> OK
+  tag= 2 Sha2_128f  pk=32B sig=17088B pr1214_units=  1694001 -> OK
+  tag= 3 Shake128f  pk=32B sig=17088B pr1214_units=  7559001 -> OK
+  tag= 4 Sha2_192s  pk=48B sig=16224B pr1214_units=  1049001 -> OK
+  tag= 5 Shake192s  pk=48B sig=16224B pr1214_units=  3620001 -> OK
+  tag= 6 Sha2_192f  pk=48B sig=35664B pr1214_units=  2603001 -> OK
+  tag= 7 Shake192f  pk=48B sig=35664B pr1214_units=  8723001 -> OK
+  tag= 8 Sha2_256s  pk=64B sig=29792B pr1214_units=  1508001 -> OK
+  tag= 9 Shake256s  pk=64B sig=29792B pr1214_units=  5050001 -> OK
+  tag=10 Sha2_256f  pk=64B sig=49856B pr1214_units=  2820001 -> OK
+  tag=11 Shake256f  pk=64B sig=49856B pr1214_units=  8910001 -> OK
+
+--- 2. 12x12 Cross-Parameter-Set Confusion Matrix (144 Pairs) ---
+  12x12 matrix: diag_ok=12/12 off_diag_rejected=132/132 panics=0
+
+--- 3. Strict Multi-Thread Determinism (8 Threads x 50 Iter) ---
+  8 threads complete: valid_ok=400 invalid_eval_false=400 mismatches=0
+
+--- 4. Script-Unit Charge Ordering on Malformed Inputs (PR #1214) ---
+  Missing stack items (0 items)        -> used_units=        0 err=InvalidStackOperation(1, 0)
+  Invalid tag (-1)                     -> used_units=        0 err=InvalidSphincsPlusParameterSet(-1)
+  Invalid tag (12)                     -> used_units=        0 err=InvalidSphincsPlusParameterSet(12)
+  Wrong msg_hash len (31B, tag=11)     -> used_units=        0 err=InvalidState("message hash must be 32 bytes")
+  Wrong pubkey len (31B, tag=11)       -> used_units=  8910000 err=InvalidSphincsPlusPublicKey
+  Wrong sig len (49855B, tag=11)       -> used_units=  8910000 err=InvalidSphincsPlusSignature
+  Valid lens, bad sig (tag=11)         -> used_units=  8910000 err=EvalFalse
+
+--- 5. High-Volume Adversarial Stress / Fuzz Suite (55,000+ Cases via TxScriptEngine) ---
+  5A Tag boundaries & underflow:      cases=  2000 panics=0 unexp_ok=0 dt=    1.1ms RSS=9.4MB
+  5B PK/Msg/Sig length boundaries:    cases= 11004 panics=0 unexp_ok=0 dt=  182.6ms RSS=9.5MB
+  5C Degenerate valid-length (12x30): cases=   360 panics=0 unexp_ok=0 dt=  459.5ms RSS=9.5MB
+  5D Targeted bit-flips (8 threads):  cases= 15840 panics=0 unexp_ok=0 dt=  870.9ms RSS=10.0MB
+  5E Randomized valid-len (8 thr):    cases= 16000 panics=0 unexp_ok=0 dt=  385.0ms RSS=10.0MB
+  5F Shake256f 49KB alloc-bomb:       cases= 11000 panics=0 unexp_ok=0 dt=  474.9ms RSS=10.0->10.1MB (HWM=15.9MB)
+
+PASS 16 COMPLETE in 7.34s | TOTAL ADVERSARIAL CASES: 56204 | PANICS: 0 | UNEXPECTED_OK: 0 | RSS: 4.93 -> 10.09 MB (delta +5.17 MB, VmHWM: 15.91 MB)

@@ -1,0 +1,41 @@
+=== PASS 15: Live TN14 kaspad Audit of Merged Upstream PR #1214 (pq HEAD 045eb46a) ===
+RPC: grpc://127.0.0.1:28110 | kaspad PID: 1251535
+Connected: network=testnet-14 virtual_daa=0 blocks=0
+Mining 1045 blocks for coinbase maturity...
+Matured 44 coinbases (virtual_daa=1045).
+
+--- 12-Set Pricing & Honest Capacity Comparison (Old Flat vs Pass 13 vs Merged PR #1214) ---
+  Sha2_128s  tag= 0 | old=200k p13=   420000 pr1214=   661000 (1.57x) | max_1in_chk= 73 C=496978 | honest txs/blk: old=30 p13=30 pr1214=28
+  Shake128s  tag= 1 | old=200k p13=  1400000 pr1214=  2602000 (1.86x) | max_1in_chk= 18 C=478257 | honest txs/blk: old=30 p13=20 pr1214=13
+  Sha2_128f  tag= 2 | old=200k p13=  1090000 pr1214=  1694000 (1.55x) | max_1in_chk= 28 C=496729 | honest txs/blk: old=14 p13=14 pr1214=13
+  Shake128f  tag= 3 | old=200k p13=  4080000 pr1214=  7559000 (1.85x) | max_1in_chk=  6 C=472041 | honest txs/blk: old=14 p13= 8 pr1214= 5
+  Sha2_192s  tag= 4 | old=200k p13=   670000 pr1214=  1049000 (1.57x) | max_1in_chk= 45 C=496250 | honest txs/blk: old=15 p13=15 pr1214=15
+  Shake192s  tag= 5 | old=200k p13=  2240000 pr1214=  3620000 (1.62x) | max_1in_chk= 13 C=489421 | honest txs/blk: old=15 p13=12 pr1214= 9
+  Sha2_192f  tag= 6 | old=200k p13=  1750000 pr1214=  2603000 (1.49x) | max_1in_chk= 17 C=484577 | honest txs/blk: old= 6 p13= 6 pr1214= 6
+  Shake192f  tag= 7 | old=200k p13=  6120000 pr1214=  8723000 (1.43x) | max_1in_chk=  5 C=473829 | honest txs/blk: old= 6 p13= 5 pr1214= 3
+  Sha2_256s  tag= 8 | old=200k p13=   980000 pr1214=  1508000 (1.54x) | max_1in_chk= 30 C=491573 | honest txs/blk: old= 8 p13= 8 pr1214= 8
+  Shake256s  tag= 9 | old=200k p13=  3020000 pr1214=  5050000 (1.67x) | max_1in_chk=  9 C=487289 | honest txs/blk: old= 8 p13= 7 pr1214= 6
+  Sha2_256f  tag=10 | old=200k p13=  1890000 pr1214=  2820000 (1.49x) | max_1in_chk= 15 C=480477 | honest txs/blk: old= 4 p13= 4 pr1214= 4
+  Shake256f  tag=11 | old=200k p13=  6240000 pr1214=  8910000 (1.43x) | max_1in_chk=  5 C=498037 | honest txs/blk: old= 4 p13= 4 pr1214= 3
+
+--- Consensus Reject Verification: Old 196-Check Shake192f Block on PR #1214 ---
+  Old 196-check Shake192f block (capped u16::MAX C=6590594): report=Reject(BlockInvalid)
+
+--- TEST 15A: Live PR #1214 Single-Block Adversarial Matrix (ALL 12 FIPS 205 Sets, 3 Blocks Each) ---
+  Sha2_128s  chk= 73 C=496978 | min=19.39ms p50=19.67ms max=19.72ms ( 19.7% of 100ms) -> SAFE (<100ms)
+  Shake128s  chk= 18 C=478257 | min=18.21ms p50=18.45ms max=18.78ms ( 18.5% of 100ms) -> SAFE (<100ms)
+  Sha2_128f  chk= 28 C=496729 | min=21.62ms p50=21.79ms max=23.59ms ( 21.8% of 100ms) -> SAFE (<100ms)
+  Shake128f  chk=  6 C=472041 | min=18.93ms p50=19.06ms max=19.33ms ( 19.1% of 100ms) -> SAFE (<100ms)
+  Sha2_192s  chk= 45 C=496250 | min=20.63ms p50=20.82ms max=20.85ms ( 20.8% of 100ms) -> SAFE (<100ms)
+  Shake192s  chk= 13 C=489421 | min=20.44ms p50=20.70ms max=21.33ms ( 20.7% of 100ms) -> SAFE (<100ms)
+  Sha2_192f  chk= 17 C=484577 | min=22.51ms p50=22.69ms max=24.10ms ( 22.7% of 100ms) -> SAFE (<100ms)
+  Shake192f  chk=  5 C=473829 | min=23.74ms p50=24.14ms max=27.02ms ( 24.1% of 100ms) -> SAFE (<100ms)
+  Sha2_256s  chk= 30 C=491573 | min=21.31ms p50=21.54ms max=21.77ms ( 21.5% of 100ms) -> SAFE (<100ms)
+  Shake256s  chk=  9 C=487289 | min=22.21ms p50=23.19ms max=23.29ms ( 23.2% of 100ms) -> SAFE (<100ms)
+  Sha2_256f  chk= 15 C=480477 | min=22.75ms p50=23.88ms max=25.81ms ( 23.9% of 100ms) -> SAFE (<100ms)
+  Shake256f  chk=  5 C=498037 | min=25.52ms p50=26.40ms max=26.63ms ( 26.4% of 100ms) -> SAFE (<100ms)
+
+--- TEST 15B: Sustained 25-Block Adversarial Burst on Slowest Set: Shake256f (5 checks/blk, C=498037) ---
+  25-block burst (Shake256f): DAA=+25 | submit_total=0.729s | sustained_BPS=34.31 | min=25.25ms p50=26.78ms p95=37.58ms max=39.76ms | lag=+0.00s | peak_RSS=162.0MB peak_CPU=79.8%
+
+PASS 15 COMPLETE. Final virtual_daa=1135 blocks=1135

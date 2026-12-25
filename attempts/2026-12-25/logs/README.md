@@ -18,3 +18,5 @@ Copied unchanged from the study's log directory. Synthetic loopback tests only: 
 | `pass11-12-tn14-kaspad.log` | Passes 11–12, `kaspad` log (0 disqualified blocks, 0 rejected transactions) |
 | `pass13-reprice-live-2026-12-25.txt`, `pass13-reprice-live.csv`, `pass13-reprice-tradeoff.csv`, `pass13-tn14-patched-kaspad.log` | Pass 13 (0 disqualified blocks, 0 rejected txs) |
 | `pass14-hybrid-vault-2026-12-25.txt`, `pass14-hybrid-vault.csv`, `pass14-tn14-stock-kaspad.log` | Pass 14 (0 disqualified blocks) |
+| `pass15-pr1214-live-2026-12-25.txt`, `pass15-pr1214-12set-table.csv`, `pass15-pr1214-live.csv`, `pass15-tn14-pr1214-kaspad.log` | Pass 15 — merged PR #1214 (`045eb46a`) live 12-set matrix & 25-block `Shake256f` burst (0 disqualified blocks) |
+| `pass16-slhdsa-audit-2026-12-25.txt`, `pass16-slhdsa-fuzz.csv` | Pass 16 — RustCrypto `slh-dsa 0.2.0` 56,204-case adversarial audit |

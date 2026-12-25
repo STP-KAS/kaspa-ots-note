@@ -77,3 +77,8 @@ Record the exact PID of the node you started and stop only that PID (`kill <PID>
 ## Research patch prototype
 
 - [patches/opsphincs-per-set-repricing-e5fdb3e5.patch](patches/opsphincs-per-set-repricing-e5fdb3e5.patch): local research prototype for Pass 13 (not submitted upstream).
+
+## Wave 6 subcommands (Passes 15–16, PR #1214 `045eb46a`)
+
+- `pass15`: Live isolated TN14 `kaspad` verification of merged upstream PR #1214 (`045eb46a`) across all 12 FIPS 205 `OpSphincs` sets + 25-block sustained burst on the slowest set (`Shake256f`).
+- `pass16`: In-process RustCrypto `slh-dsa 0.2.0` conformance, 12×12 cross-set matrix, 8-thread determinism, PR #1214 charge-ordering check, and 56,204-case adversarial `TxScriptEngine` stress/fuzz suite.

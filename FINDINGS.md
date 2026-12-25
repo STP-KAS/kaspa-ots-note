@@ -508,3 +508,19 @@ No mainnet transaction was sent. No second issue was opened. Upstream has no com
 **Why.** Solves WOTS+C's operational Achilles heel (key reuse after wallet crash or 10-BPS DAG conflict race) on stock TN14 without consensus changes, at a cost of just +40 bytes in the redeem script.
 
 **How.** [25 December, 11 attempt 14](attempts/2026-12-25/11/14.md). **A** for all live txids, block hashes, and timings on stock `e5fdb3e5`.
+
+## 43. Merged upstream PR #1214 (`045eb46a`) closes the 10-BPS `OpSphincs` break across all 12 FIPS 205 sets on live TN14 `kaspad` (18.45–26.40 ms p50; 34.31 BPS sustained burst, +0.00 s lag)
+
+**What.** Wild timing — Ori merged PR #1214 (https://github.com/kaspanet/rusty-kaspa/pull/1214) into pq at 10:51 CET right after our morning check, replacing the exact flat 200,000 OpSphincs charge we just proved breaks 10-BPS. Chronological record: our independent commits landed at `00:25:29 CET` (`cf5c618`), `00:53:21 CET` (`f579f30`), and `09:36:00 CET` (`e1e7832`); PR #1214 was posted at `10:06 CET` and merged into `pq` at `10:50:41 CET` (`045eb46a`). Ori's merged per-tag charges (`661,000` for `Sha2_128s` up to `8,910,000` for `Shake256f`) are `1.43×–1.86×` tighter than our Pass 13 prototype. Rebuilding `kaspad` on `045eb46a` (`162/162` `kaspa-txscript` tests passing) and testing all 12 FIPS 205 sets live on isolated TN14 confirmed: (1) the old 196-check `Shake192f` block is rejected by consensus (`Reject(BlockInvalid)`), (2) every single one of the 12 sets stays inside **18.45–26.40 ms p50** (3.8×–5.4× below 100 ms; `Shake192f` dropped 31.1× from 750.00 to 24.14 ms), and (3) a sustained 25-block burst on the slowest set (`Shake256f`, 5 checks/blk, `C = 498,037`) ran at **34.31 BPS** (`0.729 s`, p50 `26.78 ms`, max `39.76 ms`, **+0.00 s lag**, 162.0 MB RSS, 0 disqualified blocks).
+
+**Why.** Calibrating `OpSphincs` per parameter set to a uniform single-thread target equalizes worst-case block validation time across all 12 FIPS 205 sets (1.43× min-to-max spread vs 13.4× under flat 200k).
+
+**How.** [25 December 11 attempt 15](attempts/2026-12-25/11/15.md) (**A**).
+
+## 44. RustCrypto `slh-dsa 0.2.0` (`OpSphincs` backend) passes a 56,204-case adversarial `TxScriptEngine` audit with 0 `unsafe`, 0 panics, flat RSS, and pre-verification unit charging
+
+**What.** Static and dynamic audit of `slh-dsa 0.2.0` and `sphincs_plus.rs` on `045eb46a`: **0** `unsafe` blocks, **0** panics and **0** unexpected acceptances across **56,204** adversarial cases through real `TxScriptEngine` (tag boundaries, stack underflow, PK/msg/sig length boundaries across all 12 tags, 12×12 cross-set confusion matrix `12/12` OK / `132/132` rejected, 8-thread determinism `800/800`, degenerate inputs, 15,840 targeted regional bit-flips, 16,000 random valid-length cases, and an 11,000-case 49 KB `Shake256f` allocation-bomb loop with RSS `10.0 -> 10.1 MB`, VmHWM `15.91 MB`). Under PR #1214, malformed pubkeys and malformed signatures charge the full `parameter_set.script_units()` *before* `verify()`, eliminating free-spam DoS.
+
+**Why.** For consensus verification, zero-FFI pure-Rust `slh-dsa` avoids OpenSSL ABI/version-divergence risk while demonstrating zero-panic memory safety at scale; pre-1.0 `0.2.0` status, lack of a formal third-party audit, and pure-Rust SHAKE speed remain the main items to track before mainnet.
+
+**How.** [25 December 11 attempt 16](attempts/2026-12-25/11/16.md) (**A** for static/fuzz/charge-ordering measurements; **B** for mainnet maturity judgment).
