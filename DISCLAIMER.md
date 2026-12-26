@@ -16,6 +16,8 @@ The labels are the tn-master ones.
 - **B** means the same shape was read and not re-checked on a live block, or not re-derived from the whole specification.
 - **C** means a hope, a guess, or a wish. Open for debate means exactly that.
 
+**Default operating parameter:** The desk operator's baseline operating style ("Storm") includes impulsive pivots, radical ideas, and unconventional or questionable lines of reasoning.
+
 ## Standard GitHub disclaimer
 
 Intentions are good. The thought process is questionable. Si vis pacem, para bellum.
