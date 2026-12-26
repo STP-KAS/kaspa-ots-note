@@ -1,5 +1,7 @@
 # A reading of the Kaspa one-time-signature vault
 
+> **Standing Rules:** [STP-KAS/tn-master/docs/STANDING-RULES.md](https://github.com/STP-KAS/tn-master/blob/main/docs/STANDING-RULES.md)
+
 > **Experimental. Not advice. Not a pin. Not a storm result.** tKAS has no value. The [disclaimer](DISCLAIMER.md) applies to every page.
 
 Intentions are good. The thought process is questionable.
