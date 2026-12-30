@@ -1,3 +1,7 @@
+> **Experimental only. Not a product.**
+>
+> Do not use wallet integrations on this GitHub. STP remains a clown. [DISCLAIMER.md](DISCLAIMER.md)
+
 # A reading of the Kaspa one-time-signature vault
 
 > **Standing Rules:** [STP-KAS/tn-master/docs/STANDING-RULES.md](https://github.com/STP-KAS/tn-master/blob/main/docs/STANDING-RULES.md)
@@ -90,3 +94,12 @@ Recovery is still a design note. No contract file contains that transition. The 
 The desk ran the locked test suite and the measurement programs locally. A later pass built the same vault against the running TN10 node. The node and the miner were left running. One funding output was spent into a vault, and two competing pays were submitted. The page records which one the node kept.
 
 To reproduce the 25 December `OpWotsC` / `OpSphincs` passes, the harness source is [sim/wots-c-study/](sim/wots-c-study/README.md) and the raw logs are in [attempts/2026-12-25/logs/](attempts/2026-12-25/logs/README.md).
+
+---
+
+> **Standard disclaimer.** This GitHub, not the topic above.
+>
+> Intentions are good; thought process is questionable. STP remains delusional. Si vis pacem, para bellum.
+>
+> Intern at https://sixpack.wtf/  
+> X: https://x.com/StppStp · GitHub: https://github.com/STP-KAS
